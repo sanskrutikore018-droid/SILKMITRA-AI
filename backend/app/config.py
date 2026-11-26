@@ -14,7 +14,7 @@ class Settings(BaseModel):
     tagline: str = "Your Intelligent Companion for Sericulture"
     app_env: str = os.getenv("APP_ENV", "development")
     host: str = os.getenv("HOST", "127.0.0.1")
-    port: int = int(os.getenv("PORT", 8000))
+    port: int = int(os.getenv("PORT", 8001))
     
     # CORS
     cors_origins: list[str] = [
