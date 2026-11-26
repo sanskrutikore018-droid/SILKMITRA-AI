@@ -1,0 +1,153 @@
+{
+  "model_name": "Multi-Class Support Vector Machine (RBF Kernel)",
+  "model_type": "Pipeline[StandardScaler, SVC]",
+  "training_date": "2026-11-26 18:37:29",
+  "dataset_source": "Kaggle nahiduzzaman13/mulberry-leaf-dataset (BSDB Rajshahi, Bangladesh)",
+  "total_unique_samples": 1074,
+  "deduplicated_samples_excluded": 17,
+  "classes": [
+    "Healthy",
+    "Leaf Rust",
+    "Leaf Spot"
+  ],
+  "class_mapping": {
+    "Disease Free leaves": 0,
+    "Leaf Rust": 1,
+    "Leaf spot": 2
+  },
+  "features_count": 48,
+  "feature_names": [
+    "hsv_h_mean",
+    "hsv_h_std",
+    "hsv_h_skew",
+    "hsv_s_mean",
+    "hsv_s_std",
+    "hsv_s_skew",
+    "hsv_v_mean",
+    "hsv_v_std",
+    "hsv_v_skew",
+    "lab_l_mean",
+    "lab_l_std",
+    "lab_l_skew",
+    "lab_a_mean",
+    "lab_a_std",
+    "lab_a_skew",
+    "lab_b_mean",
+    "lab_b_std",
+    "lab_b_skew",
+    "glcm_d1_contrast_mean",
+    "glcm_d1_contrast_range",
+    "glcm_d1_dissimilarity_mean",
+    "glcm_d1_dissimilarity_range",
+    "glcm_d1_homogeneity_mean",
+    "glcm_d1_homogeneity_range",
+    "glcm_d1_energy_mean",
+    "glcm_d1_energy_range",
+    "glcm_d2_contrast_mean",
+    "glcm_d2_contrast_range",
+    "glcm_d2_dissimilarity_mean",
+    "glcm_d2_dissimilarity_range",
+    "glcm_d2_homogeneity_mean",
+    "glcm_d2_homogeneity_range",
+    "glcm_d2_energy_mean",
+    "glcm_d2_energy_range",
+    "hu_moment_1",
+    "hu_moment_2",
+    "hu_moment_3",
+    "hu_moment_4",
+    "hu_moment_5",
+    "hu_moment_6",
+    "hu_moment_7",
+    "veg_exg_mean",
+    "veg_exr_mean",
+    "veg_cive_mean",
+    "veg_ndvi_proxy",
+    "ratio_chlorophyll_green",
+    "ratio_chlorotic_yellow",
+    "ratio_necrotic_brown"
+  ],
+  "best_hyperparameters": {
+    "svm__C": 1.0,
+    "svm__gamma": "scale",
+    "svm__kernel": "rbf"
+  },
+  "cv_5fold_macro_f1": 0.9402,
+  "test_metrics": {
+    "test_sample_count": 215,
+    "accuracy": 0.9721,
+    "macro_precision": 0.9597,
+    "weighted_precision": 0.9727,
+    "macro_recall": 0.9721,
+    "weighted_recall": 0.9721,
+    "macro_f1": 0.9656,
+    "weighted_f1": 0.9722,
+    "confusion_matrix": [
+      [
+        84,
+        1,
+        0
+      ],
+      [
+        1,
+        94,
+        3
+      ],
+      [
+        0,
+        1,
+        31
+      ]
+    ],
+    "classification_report": {
+      "Healthy": {
+        "precision": 0.9882352941176471,
+        "recall": 0.9882352941176471,
+        "f1-score": 0.9882352941176471,
+        "support": 85.0
+      },
+      "Leaf Rust": {
+        "precision": 0.9791666666666666,
+        "recall": 0.9591836734693877,
+        "f1-score": 0.9690721649484536,
+        "support": 98.0
+      },
+      "Leaf Spot": {
+        "precision": 0.9117647058823529,
+        "recall": 0.96875,
+        "f1-score": 0.9393939393939394,
+        "support": 32.0
+      },
+      "accuracy": 0.9720930232558139,
+      "macro avg": {
+        "precision": 0.9597222222222221,
+        "recall": 0.9720563225290116,
+        "f1-score": 0.9655671328200134,
+        "support": 215.0
+      },
+      "weighted avg": {
+        "precision": 0.972720018239854,
+        "recall": 0.9720930232558139,
+        "f1-score": 0.972231061514207,
+        "support": 215.0
+      }
+    }
+  },
+  "pathological_reference": "Central Sericultural Research & Training Institute (CSRTI), Mysore benchmarks",
+  "advisories": {
+    "Healthy": {
+      "status": "Healthy Mulberry Foliage",
+      "safe_for_silkworms": true,
+      "action": "Safe for feeding to silkworms across all instars (chawki and late age). Maintain regular irrigation and weed management."
+    },
+    "Leaf Rust": {
+      "status": "Leaf Rust (Cerotelium fici)",
+      "safe_for_silkworms": false,
+      "action": "Do NOT feed rusted leaves to 1st-4th instar silkworms (causes digestive distress and poor silk shell ratio). Spray 0.2% Carbendazim (Bavistin) or 0.2% Mancozeb. Observe 10-14 days safe withholding period before feeding."
+    },
+    "Leaf Spot": {
+      "status": "Cercospora Leaf Spot (Cercospora moricola)",
+      "safe_for_silkworms": false,
+      "action": "Remove heavily spotted lower leaves. Spray 0.1% Carbendazim (Bavistin) solution on both upper and lower leaf surfaces. Observe 10 days safe withholding period before feeding to larvae."
+    }
+  }
+}

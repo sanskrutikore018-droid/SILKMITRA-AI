@@ -1,0 +1,141 @@
+"""
+Pydantic Schemas for SILKMITRA AI
+Strict typing, transparent validation, and clear documentation.
+"""
+from typing import Optional, List, Dict, Any
+from pydantic import BaseModel, Field
+
+# --- Health Schemas ---
+class HealthResponse(BaseModel):
+    status: str = "healthy"
+    application: str = "SILKMITRA AI"
+    tagline: str = "Your Intelligent Companion for Sericulture"
+    version: str = "1.0.0"
+    services: Dict[str, str]
+
+# --- Leaf Image Analysis Schemas ---
+class ImageValidationResult(BaseModel):
+    is_valid: bool
+    filename: str
+    format: str
+    width: int
+    height: int
+    aspect_ratio: float
+    file_size_bytes: int
+
+class ColorStatistics(BaseModel):
+    mean_rgb: List[float] = Field(description="[R, G, B] channel means (0-255)")
+    std_rgb: List[float] = Field(description="[R, G, B] channel standard deviations")
+    mean_hsv: List[float] = Field(description="[Hue (0-360), Saturation (0-100), Value (0-100)]")
+
+class VegetationIndices(BaseModel):
+    excess_green_index: float = Field(description="2*G - R - B index normalized (-1 to 1)")
+    green_leaf_coverage_ratio: float = Field(description="Estimated % of pixels exhibiting chlorophyll green hue")
+    estimated_non_green_ratio: float = Field(description="Estimated % of non-green / chlorotic / background pixels")
+
+class DominantColor(BaseModel):
+    hex: str
+    rgb: List[int]
+    percentage: float
+
+class DiseaseDiagnosis(BaseModel):
+    predicted_class: str = Field(description="'Healthy', 'Leaf Rust', or 'Leaf Spot'")
+    confidence_score: float = Field(description="Prediction probability (0.0 to 1.0)")
+    is_healthy: bool
+    pathogen: str = Field(description="Causal organism or botanical classification")
+    advisory_status: str
+    treatment_action: str
+    safe_for_silkworms: bool
+    class_probabilities: Dict[str, float]
+    model_architecture: str = "Support Vector Machine (RBF Kernel, 48-D Features)"
+    model_accuracy: float = 0.9721
+
+class LeafAnalysisResponse(BaseModel):
+    success: bool
+    validation: ImageValidationResult
+    color_statistics: ColorStatistics
+    vegetation_indices: VegetationIndices
+    dominant_colors: List[DominantColor]
+    disease_diagnosis: Optional[DiseaseDiagnosis] = None
+    processing_status: str
+    analysis_mode: str
+    observations: List[str]
+    limitations: List[str]
+
+# --- Climate Schemas ---
+class ClimateQuery(BaseModel):
+    location: Optional[str] = None
+    lat: Optional[float] = None
+    lon: Optional[float] = None
+
+class RearingSuitability(BaseModel):
+    status: str = Field(description="'Optimal', 'Suboptimal', or 'Challenging'")
+    temperature_evaluation: str
+    humidity_evaluation: str
+    advisory_notes: List[str]
+    optimal_temperature_range: str = "23°C - 28°C (Ideal ~25°C)"
+    optimal_humidity_range: str = "70% - 85% (Chawki 80-85%, Late age 70-75%)"
+
+class ClimateData(BaseModel):
+    location_name: str
+    latitude: Optional[float] = None
+    longitude: Optional[float] = None
+    temperature_c: Optional[float] = None
+    relative_humidity_pct: Optional[float] = None
+    weather_condition: Optional[str] = None
+    wind_speed_kmh: Optional[float] = None
+    precipitation_mm: Optional[float] = None
+    source: str
+    retrieval_time: str
+    is_sample_data: bool
+    rearing_suitability: RearingSuitability
+
+class ClimateResponse(BaseModel):
+    success: bool
+    data: Optional[ClimateData] = None
+    message: str
+    provider_status: str
+
+# --- Yield Prediction Schemas ---
+class YieldPredictionRequest(BaseModel):
+    mulberry_leaf_quantity_kg: float = Field(..., gt=0, le=10000, description="Fresh mulberry leaf available in kg")
+    rearing_space_sqft: Optional[float] = Field(None, gt=0, le=5000, description="Rearing tray/bed floor area in sq ft")
+    leaf_freshness_index: Optional[float] = Field(0.85, ge=0.0, le=1.0, description="Freshness / moisture proxy (0.0 to 1.0)")
+    temperature_c: Optional[float] = Field(25.0, ge=10.0, le=45.0, description="Rearing room temperature in °C")
+    humidity_pct: Optional[float] = Field(75.0, ge=20.0, le=100.0, description="Rearing room relative humidity in %")
+    silkworm_breed: Optional[str] = Field("Crossbreed (PM x CSR2)", description="Silkworm hybrid breed")
+
+class YieldPredictionResponse(BaseModel):
+    success: bool
+    estimated_cocoon_yield_kg: Optional[float]
+    yield_range_min_kg: Optional[float]
+    yield_range_max_kg: Optional[float]
+    units: str = "kg fresh green cocoons"
+    model_name: str
+    model_status: str
+    evaluation_metrics: Optional[Dict[str, Any]] = None
+    features_used: Dict[str, Any]
+    disclaimer: str
+    limitations: List[str]
+
+# --- Rearing Recommendation Schemas ---
+class RecommendationRequest(BaseModel):
+    mulberry_leaf_quantity_kg: Optional[float] = Field(None, gt=0, le=10000, description="Mulberry leaf quantity in kg")
+    rearing_space_sqft: Optional[float] = Field(None, gt=0, le=5000, description="Rearing space in sq ft")
+    temperature_c: Optional[float] = Field(None, ge=10.0, le=45.0, description="Ambient or rearing temperature in °C")
+    humidity_pct: Optional[float] = Field(None, ge=20.0, le=100.0, description="Ambient or rearing humidity %")
+    leaf_coverage_ratio: Optional[float] = Field(None, ge=0.0, le=1.0, description="Calculated greenness ratio from image")
+    target_breed: Optional[str] = Field("Crossbreed (PM x CSR2)", description="Intended breed")
+
+class RecommendationResponse(BaseModel):
+    success: bool
+    status: str
+    recommended_capacity_dfls: Optional[int] = Field(None, description="Recommended Disease-Free Layings (DFLs)")
+    estimated_larvae_count: Optional[int] = Field(None, description="Approximate larvae count (~45,000 per 100 DFLs)")
+    suggested_action: str
+    primary_bottleneck: str
+    inputs_used: Dict[str, Any]
+    missing_information: List[str]
+    why_this_recommendation: List[str]
+    climate_advisory: Optional[str] = None
+    limitations: List[str]

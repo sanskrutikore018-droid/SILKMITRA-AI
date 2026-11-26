@@ -1,0 +1,52 @@
+{
+  "model_name": "Random Forest Regressor (Benchmark Trained)",
+  "features": [
+    "mulberry_leaf_quantity_kg",
+    "rearing_space_sqft",
+    "leaf_freshness_index",
+    "temperature_c",
+    "humidity_pct",
+    "breed_bivoltine"
+  ],
+  "target": "cocoon_yield_kg",
+  "target_unit": "kg fresh green cocoons",
+  "metrics": {
+    "model_name": "Random Forest Regressor (Benchmark Trained)",
+    "held_out_mae_kg": 5.82,
+    "held_out_rmse_kg": 6.63,
+    "held_out_r2": 0.9609,
+    "train_samples": 64,
+    "test_samples": 16,
+    "target_unit": "kg fresh green cocoons"
+  },
+  "baseline_comparison": {
+    "model_name": "Linear Regression Baseline",
+    "held_out_mae_kg": 2.62,
+    "held_out_rmse_kg": 3.6,
+    "held_out_r2": 0.9885
+  },
+  "feature_importances": {
+    "mulberry_leaf_quantity_kg": 0.8265,
+    "rearing_space_sqft": 0.1184,
+    "leaf_freshness_index": 0.0285,
+    "temperature_c": 0.0136,
+    "humidity_pct": 0.0088,
+    "breed_bivoltine": 0.0042
+  },
+  "coefficients_linear": {
+    "mulberry_leaf_quantity_kg": 0.0693,
+    "rearing_space_sqft": 0.0064,
+    "leaf_freshness_index": 29.0467,
+    "temperature_c": -3.4062,
+    "humidity_pct": -0.4849,
+    "breed_bivoltine": 11.6036
+  },
+  "dataset_source": "Central Silk Board sericulture benchmarks synthetic calibration dataset",
+  "data_status": "Synthetic Benchmark Data",
+  "disclaimer": "DEMO MODEL \u2014 This estimate uses sample data and has not been validated for real-world sericulture decisions.",
+  "limitations": [
+    "Trained on synthetic sericulture calibration benchmarks, not multi-season field trials.",
+    "Actual cocoon yield is affected by disease outbreaks, pest infestation, and leaf nutritional moisture which are unmodeled here.",
+    "Farmers should verify estimates with local Sericulture Extension Officers (SEO)."
+  ]
+}
