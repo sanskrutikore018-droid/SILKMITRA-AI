@@ -19,38 +19,38 @@ export default function HowItWorksPage() {
   const detailedSteps = [
     {
       num: "01",
-      title: "Leaf Image Acquisition",
-      summary: "Farmers capture a clear top-down photo of fresh mulberry leaves using a smartphone or camera.",
-      detail: "Supports JPEG, PNG, and WebP formats up to 5 MB. Optimal results are achieved under natural indirect daylight without harsh flash glare."
+      title: t.howItWorks?.step1Title || "Leaf Image Acquisition",
+      summary: t.howItWorks?.step1Desc || "Farmers capture a clear top-down photo of fresh mulberry leaves using a smartphone or camera.",
+      detail: "Supports JPEG, PNG, and WebP formats up to 5 MB."
     },
     {
       num: "02",
-      title: "Pixel-Level Feature Extraction",
-      summary: "Non-invasive computer vision extracts Excess Green Index (ExG), green leaf coverage, and dominant color histograms.",
-      detail: "Executed via Pillow and NumPy algorithms on the FastAPI backend without uploading private farm telemetry to external third parties."
+      title: t.howItWorks?.step2Title || "Pixel-Level Feature Extraction",
+      summary: t.howItWorks?.step2Desc || "Non-invasive computer vision extracts Excess Green Index (ExG), green leaf coverage, and dominant color histograms.",
+      detail: "Executed via Pillow and NumPy algorithms on the FastAPI backend."
     },
     {
       num: "03",
-      title: "Microclimate Synchronization",
-      summary: "Live atmospheric temperature, humidity, wind, and precipitation are retrieved via Open-Meteo satellite feeds.",
-      detail: "Farmers can query by district (e.g. Ramanagara, Mysuru, Mandya) or enable browser GPS detection to assess real-time silkworm thermal stress."
+      title: t.howItWorks?.step3Title || "Microclimate Synchronization",
+      summary: t.howItWorks?.step3Desc || "Live atmospheric temperature, humidity, wind, and precipitation are retrieved via Open-Meteo satellite feeds.",
+      detail: "Farmers can query by district or enable browser GPS detection to assess real-time silkworm thermal stress."
     },
     {
       num: "04",
-      title: "Machine Learning Yield Estimation",
-      summary: "A benchmark regression model computes estimated fresh green cocoon production (kg).",
+      title: t.howItWorks?.step4Title || "Machine Learning Yield Estimation",
+      summary: t.howItWorks?.step4Desc || "A benchmark regression model computes estimated fresh green cocoon production (kg).",
       detail: "Inputs include estimated leaf biomass (kg), tray bed floor area (sq ft), silkworm breed, and ambient climate variables."
     },
     {
       num: "05",
-      title: "Explainable Agronomic Guidance",
-      summary: "Central Silk Board (CSB) rearing equations compute exact Disease-Free Layings (DFLs) and larvae capacity.",
-      detail: "Identifies whether your upcoming batch is constrained primarily by leaf supply or rearing tray area, providing prioritized action cards."
+      title: t.howItWorks?.step5Title || "Explainable Agronomic Guidance",
+      summary: t.howItWorks?.step5Desc || "Central Silk Board (CSB) rearing equations compute exact Disease-Free Layings (DFLs) and larvae capacity.",
+      detail: "Identifies whether your upcoming batch is constrained primarily by leaf supply or rearing tray area."
     },
     {
       num: "06",
-      title: "Actionable Rearing Support",
-      summary: "Clear, transparent results are presented to help farmers optimize feed, prevent disease, and maximize silk returns.",
+      title: t.howItWorks?.step6Title || "Actionable Rearing Support",
+      summary: t.howItWorks?.step6Desc || "Clear, transparent results are presented to help farmers optimize feed, prevent disease, and maximize silk returns.",
       detail: "Includes clear notices separating physical sensor observations from statistical machine learning approximations."
     }
   ];
@@ -71,7 +71,7 @@ export default function HowItWorksPage() {
                 color: '#D4EDDA'
               }}
             >
-              TRANSPARENT SYSTEM WORKFLOW
+              {t.howItWorks?.badge || "TRANSPARENT SYSTEM WORKFLOW"}
             </div>
             <h1
               style={{
@@ -82,10 +82,10 @@ export default function HowItWorksPage() {
                 marginBottom: '16px'
               }}
             >
-              How SILKMITRA AI Works
+              {t.howItWorks?.title || "How SILKMITRA AI Works"}
             </h1>
             <p style={{ maxWidth: '640px', margin: '0 auto', color: '#BAC8B7', fontSize: '1.05rem', lineHeight: 1.6 }}>
-              A 6-step transparent sericulture pipeline uniting botanical computer vision, live meteorology, and Central Silk Board agronomy.
+              {t.howItWorks?.subtitle || "A 6-step transparent sericulture pipeline uniting botanical computer vision, live meteorology, and Central Silk Board agronomy."}
             </p>
           </div>
 

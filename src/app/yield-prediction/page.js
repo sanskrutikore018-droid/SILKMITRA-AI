@@ -73,7 +73,7 @@ export default function YieldPredictionPage() {
                 color: '#D4EDDA'
               }}
             >
-              SCIKIT-LEARN REGRESSION WORKBENCH
+              {t.yieldSection?.badge || "SCIKIT-LEARN REGRESSION WORKBENCH"}
             </div>
             <h1
               style={{
@@ -84,10 +84,10 @@ export default function YieldPredictionPage() {
                 marginBottom: '16px'
               }}
             >
-              Cocoon Harvest Yield Estimation
+              {t.yieldSection?.heading || "Cocoon Harvest Yield Estimation"}
             </h1>
             <p style={{ maxWidth: '640px', margin: '0 auto', color: '#BAC8B7', fontSize: '1.05rem', lineHeight: 1.6 }}>
-              Estimate fresh green cocoon harvest output (kg) based on available mulberry leaf biomass, tray floor space, and silkworm breed.
+              {t.yieldSection?.supportingText || "Estimate fresh green cocoon harvest output (kg) based on available mulberry leaf biomass, tray floor space, and silkworm breed."}
             </p>
           </div>
 
@@ -100,7 +100,7 @@ export default function YieldPredictionPage() {
             }}
           >
             <h3 style={{ fontSize: '1.25rem', color: '#F4F4E9', marginBottom: '22px' }}>
-              Farm Biomass &amp; Rearing Parameters
+              {t.yieldSection?.paramsHeading || "Farm Biomass & Rearing Parameters"}
             </h3>
 
             <div
@@ -113,7 +113,7 @@ export default function YieldPredictionPage() {
             >
               <div>
                 <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, marginBottom: '8px', color: '#F4F4E9' }}>
-                  Available Mulberry Leaf (kg):
+                  {t.yieldSection?.leafInputLabel || "Available Mulberry Leaf (kg):"}
                 </label>
                 <input
                   type="number"
@@ -139,7 +139,7 @@ export default function YieldPredictionPage() {
 
               <div>
                 <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, marginBottom: '8px', color: '#F4F4E9' }}>
-                  Rearing Bed Floor Space (sq ft):
+                  {t.yieldSection?.spaceInputLabel || "Rearing Bed Floor Space (sq ft):"}
                 </label>
                 <input
                   type="number"
@@ -165,7 +165,7 @@ export default function YieldPredictionPage() {
 
               <div>
                 <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, marginBottom: '8px', color: '#F4F4E9' }}>
-                  Silkworm Breed:
+                  {t.yieldSection?.breedLabel || "Silkworm Breed:"}
                 </label>
                 <select
                   value={silkwormBreed}
@@ -255,14 +255,14 @@ export default function YieldPredictionPage() {
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ animation: 'spin 1s linear infinite' }}>
                       <path d="M21 12a9 9 0 1 1-6.219-8.56" />
                     </svg>
-                    Running ML Model Regression...
+                    {t.common?.loading || "Running ML Model Regression..."}
                   </>
                 ) : (
                   <>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                       <polygon points="5 3 19 12 5 21 5 3" />
                     </svg>
-                    Calculate Cocoon Yield &amp; Rearing Capacity
+                    {t.yieldSection?.calculateButton || "Calculate Predicted Cocoon Harvest"}
                   </>
                 )}
               </button>

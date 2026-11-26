@@ -354,6 +354,7 @@ export default function Navbar({ lang: propLang, setLang: propSetLang, t: propT,
 
           {/* Mobile Hamburger Toggle */}
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle Navigation Menu"
             className="mobile-nav-toggle"

@@ -68,7 +68,7 @@ export default function RecommendationsPage() {
                 color: '#D4EDDA'
               }}
             >
-              CENTRAL SILK BOARD DECISION SUPPORT
+              {t.recommendationsSection?.badge || "CENTRAL SILK BOARD DECISION SUPPORT"}
             </div>
             <h1
               style={{
@@ -79,10 +79,10 @@ export default function RecommendationsPage() {
                 marginBottom: '16px'
               }}
             >
-              Smart Rearing Guidance &amp; Capacity
+              {t.recommendationsSection?.heading || "Smart Rearing Guidance & Capacity"}
             </h1>
             <p style={{ maxWidth: '640px', margin: '0 auto', color: '#BAC8B7', fontSize: '1.05rem', lineHeight: 1.6 }}>
-              Receive step-by-step Disease-Free Layings (DFLs) calculations, pinpoint farm bottlenecks, and follow actionable rearing safety recommendations.
+              {t.recommendationsSection?.supportingText || "Receive step-by-step Disease-Free Layings (DFLs) calculations, pinpoint farm bottlenecks, and follow actionable rearing safety recommendations."}
             </p>
           </div>
 
@@ -104,7 +104,7 @@ export default function RecommendationsPage() {
             >
               <div>
                 <label style={{ display: 'block', fontSize: '0.84rem', fontWeight: 600, marginBottom: '6px', color: '#F4F4E9' }}>
-                  Mulberry Leaf (kg):
+                  {t.yieldSection?.leafInputLabel || "Mulberry Leaf (kg):"}
                 </label>
                 <input
                   type="number"
@@ -125,7 +125,7 @@ export default function RecommendationsPage() {
 
               <div>
                 <label style={{ display: 'block', fontSize: '0.84rem', fontWeight: 600, marginBottom: '6px', color: '#F4F4E9' }}>
-                  Tray Bed Space (sq ft):
+                  {t.yieldSection?.spaceInputLabel || "Tray Bed Space (sq ft):"}
                 </label>
                 <input
                   type="number"
@@ -146,7 +146,7 @@ export default function RecommendationsPage() {
 
               <div>
                 <label style={{ display: 'block', fontSize: '0.84rem', fontWeight: 600, marginBottom: '6px', color: '#F4F4E9' }}>
-                  Breed:
+                  {t.yieldSection?.breedLabel || "Breed:"}
                 </label>
                 <select
                   value={targetBreed}
@@ -218,7 +218,7 @@ export default function RecommendationsPage() {
                 fontSize: '0.94rem'
               }}
             >
-              {isLoading ? "Recalculating..." : "Update Rearing Guidance"}
+              {isLoading ? (t.common?.loading || "Recalculating...") : (t.recommendationsSection?.calculateButton || "Update Rearing Guidance")}
             </button>
           </div>
 

@@ -66,7 +66,10 @@ export const translations = {
       "solution1": "Instant computer vision leaf quality indexing without proprietary hardware.",
       "solution2": "Real meteorological synchronization via hyper-local open weather forecasts.",
       "solution3": "Central Silk Board agronomic formulas for precise DFL and spacing planning.",
-      "solution4": "100% explainable mathematical steps without unverified black-box claims."
+      "solution4": "100% explainable mathematical steps without unverified black-box claims.",
+      "techStackTitle": "Implemented Technologies",
+      "roadmapTitle": "Limitations & Future Scope",
+      "roadmapDesc": "Current image analysis evaluates surface chlorophyll reflectance and foliar texture. The yield model uses an agronomic benchmark approximation. Regional field extension guidance remains recommended."
     },
     "sericultureChronicle": {
       "badge": "SECTION 02 • THE SILK JOURNEY",
@@ -213,7 +216,9 @@ export const translations = {
       "step4Title": "4. Health & Quality Analysis",
       "step4Desc": "Interprets chlorophyll density, flags discoloration or chlorosis risks, and confirms feeding suitability for young silkworms.",
       "step5Title": "5. Explainable Guidance",
-      "step5Desc": "Review personalized recommendations detailing exact feed, spacing, and microclimate needs."
+      "step5Desc": "Review personalized recommendations detailing exact feed, spacing, and microclimate needs.",
+      "step6Title": "6. Actionable Rearing Support",
+      "step6Desc": "Clear, transparent results are presented to help farmers optimize feed, prevent disease, and maximize silk returns."
     },
     "workspace": {
       "sectionTitle": "Sericulture Analysis Workspace",
@@ -317,7 +322,9 @@ export const translations = {
       "liveTimestamp": "Live Meteorological Feed • Timestamp:",
       "gpsAcquired": "GPS Acquired:",
       "gpsError": "Location access was denied or timed out. Defaulting to selected district.",
-      "gpsNotSupported": "Geolocation is not supported by your browser. Please select district manually."
+      "gpsNotSupported": "Geolocation is not supported by your browser. Please select district manually.",
+      "selectDistrict": "Select District / Station:",
+      "stabilityHeading": "Atmospheric Stability & Thermal Safety Range"
     },
     "yieldSection": {
       "heading": "Cocoon Harvest Yield Estimation",
@@ -331,7 +338,14 @@ export const translations = {
       "breed": "Breed:",
       "benchmarkValidation": "Model Benchmark Validation (Held-out 20% Evaluation Split):",
       "testBatches": "Test Batches:",
-      "rigorNotice": "Rigor Notice:"
+      "rigorNotice": "Rigor Notice:",
+      "paramsHeading": "Farm Biomass & Rearing Parameters",
+      "leafInputLabel": "Available Mulberry Leaf (kg):",
+      "spaceInputLabel": "Rearing Bed Floor Space (sq ft):",
+      "breedLabel": "Silkworm Breed / Race:",
+      "tempLabel": "Ambient Rearing Temperature (°C):",
+      "humidityLabel": "Relative Humidity (%):",
+      "calculateButton": "Calculate Predicted Cocoon Harvest"
     },
     "recommendationsSection": {
       "heading": "Smart Rearing Guidance & Capacity",
@@ -347,7 +361,9 @@ export const translations = {
       "climateAdvisoryTitle": "Climate Advisory:",
       "traySpaceConstraint": "Limiting Constraint: Tray Space",
       "leafBiomassConstraint": "Limiting Constraint: Leaf Biomass",
-      "thermalClimateConstraint": "Limiting Constraint: Thermal Climate"
+      "thermalClimateConstraint": "Limiting Constraint: Thermal Climate",
+      "calculatorHeading": "Farm Capacity Parameters",
+      "calculateButton": "Calculate Rearing Capacity"
     },
     "results": {
       "title": "Analysis Results & Farm Intelligence",
@@ -455,7 +471,10 @@ export const translations = {
       "solution1": "बिना किसी महंगे उपकरण के तुरंत पत्ती गुणवत्ता का विश्लेषण।",
       "solution2": "स्थानीय मौसम पूर्वानुमान के साथ वास्तविक समय का समन्वय।",
       "solution3": "केंद्रीय रेशम बोर्ड (CSB) के वैज्ञानिक सूत्रों पर आधारित क्षमता नियोजन।",
-      "solution4": "100% पारदर्शी गणितीय गणनाएं बिना किसी अस्पष्ट दावे के।"
+      "solution4": "100% पारदर्शी गणितीय गणनाएं बिना किसी अस्पष्ट दावे के।",
+      "techStackTitle": "कार्यान्वित प्रौद्योगिकियां",
+      "roadmapTitle": "सीमाएं और भविष्य की रूपरेखा",
+      "roadmapDesc": "वर्तमान छवि विश्लेषण पत्तियों की सतह के क्लोरोफिल और संरचना का मूल्यांकन करता है। उपज मॉडल एक बेंचमार्क अनुमान का उपयोग करता है। क्षेत्रीय विस्तार अधिकारियों का मार्गदर्शन अनुशंसित है।"
     },
     "sericultureChronicle": {
       "badge": "खंड 02 • रेशम यात्रा",
@@ -602,7 +621,9 @@ export const translations = {
       "step4Title": "4. स्वास्थ्य व गुणवत्ता मूल्यांकन",
       "step4Desc": "क्लोरोफिल घनत्व को समझकर पीलापन या रोग के खतरे को पहचानता है और भोजन की उपयुक्तता बताता है।",
       "step5Title": "5. स्पष्ट वैज्ञानिक मार्गदर्शन",
-      "step5Desc": "पत्ती की मात्रा, आवश्यक स्थान और मौसम के अनुसार व्यक्तिगत मार्गदर्शन प्राप्त करें।"
+      "step5Desc": "पत्ती की मात्रा, आवश्यक स्थान और मौसम के अनुसार व्यक्तिगत मार्गदर्शन प्राप्त करें।",
+      "step6Title": "6. व्यावहारिक रेशमकीट पालन सहायता",
+      "step6Desc": "स्पष्ट और पारदर्शी परिणाम किसानों को आहार अनुकूलित करने, बीमारी से बचाव और रेशम उत्पादन बढ़ाने में मदद करते हैं।"
     },
     "workspace": {
       "sectionTitle": "रेशम विश्लेषण कार्यक्षेत्र",
@@ -706,7 +727,9 @@ export const translations = {
       "liveTimestamp": "लाइव मौसम डेटा • समय:",
       "gpsAcquired": "GPS प्राप्त:",
       "gpsError": "स्थान अनुमति अस्वीकृत या समय समाप्त। डिफ़ॉल्ट जिले का उपयोग किया जा रहा है।",
-      "gpsNotSupported": "ब्राउज़र में भौगोलिक स्थिति समर्थित नहीं है। कृपया जिला स्वयं चुनें।"
+      "gpsNotSupported": "ब्राउज़र में भौगोलिक स्थिति समर्थित नहीं है। कृपया जिला स्वयं चुनें।",
+      "selectDistrict": "जिला / केंद्र चुनें:",
+      "stabilityHeading": "वायुमंडलीय स्थिरता और तापमान सुरक्षा सीमा"
     },
     "yieldSection": {
       "heading": "कोकून फसल उपज का अनुमान",
@@ -720,7 +743,14 @@ export const translations = {
       "breed": "नस्ल:",
       "benchmarkValidation": "मॉडल बेंचमार्क मूल्यांकन (20% टेस्ट डेटा विभाजन):",
       "testBatches": "परीक्षण बैच:",
-      "rigorNotice": "वैज्ञानिक सूचना:"
+      "rigorNotice": "वैज्ञानिक सूचना:",
+      "paramsHeading": "खेत बायोमास और पालन पैरामीटर",
+      "leafInputLabel": "उपलब्ध शहतूत पत्ती (किग्रा):",
+      "spaceInputLabel": "पालन ट्रे / रैक का क्षेत्रफल (वर्ग फुट):",
+      "breedLabel": "रेशमकीट की नस्ल / प्रजाति:",
+      "tempLabel": "परिवेशी पालन तापमान (°C):",
+      "humidityLabel": "सापेक्ष आर्द्रता (%):",
+      "calculateButton": "अनुमानित कोकून फसल की गणना करें"
     },
     "recommendationsSection": {
       "heading": "वैज्ञानिक पालन मार्गदर्शन व क्षमता",
@@ -736,7 +766,9 @@ export const translations = {
       "climateAdvisoryTitle": "जलवायु सलाह:",
       "traySpaceConstraint": "मुख्य सीमा: ट्रे स्थान",
       "leafBiomassConstraint": "मुख्य सीमा: पत्ती की मात्रा",
-      "thermalClimateConstraint": "मुख्य सीमा: तापमान तनाव"
+      "thermalClimateConstraint": "मुख्य सीमा: तापमान तनाव",
+      "calculatorHeading": "खेत क्षमता पैरामीटर",
+      "calculateButton": "पालन क्षमता की गणना करें"
     },
     "results": {
       "title": "विश्लेषण परिणाम व फार्म बुद्धिमत्ता",
@@ -844,7 +876,10 @@ export const translations = {
       "solution1": "ಯಾವುದೇ ದುಬಾರಿ ಉಪಕರಣವಿಲ್ಲದೆ ಮೊಬೈಲ್‌ನಲ್ಲೇ ಎಲೆ ಗುಣಮಟ್ಟ ಪರೀಕ್ಷೆ.",
       "solution2": "ಸ್ಥಳೀಯ ಲೈವ್ ಹವಾಮಾನ ಮುನ್ಸೂಚನೆಯೊಂದಿಗೆ ತಾಪಮಾನ ಹೊಂದಾಣಿಕೆ.",
       "solution3": "ಕೇಂದ್ರೀಯ ರೇಷ್ಮೆ ಮಂಡಳಿ (CSB) ನಿಯಮಾವಳಿಗಳ ಆಧಾರಿತ ನಿಖರ ಮೊಟ್ಟೆ ಹಾಗೂ ಜಾಗದ ಲೆಕ್ಕಾಚಾರ.",
-      "solution4": "100% ಪಾರದರ್ಶಕ ಗಣಿತದ ಹಂತಗಳು, ಯಾವುದೇ ಊಹಾಪೋಹವಿಲ್ಲ."
+      "solution4": "100% ಪಾರದರ್ಶಕ ಗಣಿತದ ಹಂತಗಳು, ಯಾವುದೇ ಊಹಾಪೋಹವಿಲ್ಲ.",
+      "techStackTitle": "ಅಳವಡಿಸಲಾದ ತಂತ್ರಜ್ಞಾನಗಳು",
+      "roadmapTitle": "ಮಿತಿಗಳು ಮತ್ತು ಭವಿಷ್ಯದ ವ್ಯಾಪ್ತಿ",
+      "roadmapDesc": "ಪ್ರಸ್ತುತ ಚಿತ್ರ ವಿಶ್ಲೇಷಣೆಯು ಎಲೆಯ ಮೇಲ್ಮೈ ಕ್ಲೋರೊಫಿಲ್ ಮತ್ತು ವಿನ್ಯಾಸವನ್ನು ಮೌಲ್ಯಮಾಪನ ಮಾಡುತ್ತದೆ. ಇಳುವರಿ ಮಾದರಿಯು ಕೃಷಿ ಮಾನದಂಡದ ಅಂದಾಜನ್ನು ಬಳಸುತ್ತದೆ. ಪ್ರಾದೇಶಿಕ ವಿಸ್ತರಣಾ ಅಧಿಕಾರಿಗಳ ಮಾರ್ಗದರ್ಶನ ಶಿಫಾರಸು ಮಾಡಲಾಗಿದೆ."
     },
     "sericultureChronicle": {
       "badge": "ವಿಭಾಗ 02 • ರೇಷ್ಮೆ ಪಯಣ",
@@ -991,7 +1026,9 @@ export const translations = {
       "step4Title": "4. ಆರೋಗ್ಯ ಮತ್ತು ಪೌಷ್ಟಿಕತೆ ಮೌಲ್ಯಮಾಪನ",
       "step4Desc": "ಕ್ಲೋರೊಫಿಲ್ ಸಾಂದ್ರತೆಯನ್ನು ಗುರುತಿಸಿ, ಎಲೆಗಳ ಹಳದಿ ಬಣ್ಣ ಅಥವಾ ರೋಗದ ಅಪಾಯ ಪತ್ತೆಹಚ್ಚಿ ಸೂಕ್ತತೆ ತಿಳಿಸುತ್ತದೆ.",
       "step5Title": "5. ವೈಜ್ಞಾನಿಕ ಸಾಕಣೆ ಮಾರ್ಗದರ್ಶನ",
-      "step5Desc": "ನಿಮ್ಮ ಎಲೆಯ ತೂಕ, ಟ್ರೇ ಜಾಗ ಮತ್ತು ಹವಾಮಾನಕ್ಕೆ ತಕ್ಕಂತೆ ವೈಯಕ್ತಿಕ ಸಾಕಣೆ ಸಲಹೆ ಪಡೆಯಿರಿ."
+      "step5Desc": "ನಿಮ್ಮ ಎಲೆಯ ತೂಕ, ಟ್ರೇ ಜಾಗ ಮತ್ತು ಹವಾಮಾನಕ್ಕೆ ತಕ್ಕಂತೆ ವೈಯಕ್ತಿಕ ಸಾಕಣೆ ಸಲಹೆ ಪಡೆಯಿರಿ.",
+      "step6Title": "6. ಕ್ರಿಯಾತ್ಮಕ ರೇಷ್ಮೆ ಸಾಕಣೆ ಬೆಂಬಲ",
+      "step6Desc": "ರೈತರಿಗೆ ಮೇವು ಹೊಂದಾಣಿಕೆ, ರೋಗ ತಡೆಗಟ್ಟುವಿಕೆ ಮತ್ತು ಗೂಡಿನ ಇಳುವರಿ ಹೆಚ್ಚಿಸಲು ಸ್ಪಷ್ಟ ಮತ್ತು ಪಾರದರ್ಶಕ ಫಲಿತಾಂಶಗಳನ್ನು ಒದಗಿಸಲಾಗುತ್ತದೆ."
     },
     "workspace": {
       "sectionTitle": "ರೇಷ್ಮೆ ಕೃಷಿ ವಿಶ್ಲೇಷಣಾ ಕಾರ್ಯಸ್ಥಳ",
@@ -1095,7 +1132,9 @@ export const translations = {
       "liveTimestamp": "ಲೈವ್ ಹವಾಮಾನ ಫೀಡ್ • ಸಮಯ:",
       "gpsAcquired": "ಜಿಪಿಎಸ್ ಪಡೆಯಲಾಗಿದೆ:",
       "gpsError": "ಸ್ಥಳ ಪ್ರವೇಶ ನಿರಾಕರಿಸಲಾಗಿದೆ. ಆಯ್ಕೆಮಾಡಿದ ಜಿಲ್ಲೆಯನ್ನು ಬಳಸಲಾಗುತ್ತಿದೆ.",
-      "gpsNotSupported": "ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಸ್ಥಳ ಪತ್ತೆ ಬೆಂಬಲಿಸುವುದಿಲ್ಲ. ದಯವಿಟ್ಟು ಜಿಲ್ಲೆಯನ್ನು ನೇರವಾಗಿ ಆಯ್ಕೆಮಾಡಿ."
+      "gpsNotSupported": "ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಸ್ಥಳ ಪತ್ತೆ ಬೆಂಬಲಿಸುವುದಿಲ್ಲ. ದಯವಿಟ್ಟು ಜಿಲ್ಲೆಯನ್ನು ನೇರವಾಗಿ ಆಯ್ಕೆಮಾಡಿ.",
+      "selectDistrict": "ಜಿಲ್ಲೆ / ಕೇಂದ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ:",
+      "stabilityHeading": "ವಾತಾವರಣದ ಸ್ಥಿರತೆ ಮತ್ತು ಉಷ್ಣತಾ ಸುರಕ್ಷತಾ ಶ್ರೇಣಿ"
     },
     "yieldSection": {
       "heading": "ರೇಷ್ಮೆ ಗೂಡು ಇಳುವರಿ ಅಂದಾಜು",
@@ -1109,7 +1148,14 @@ export const translations = {
       "breed": "ತಳಿ:",
       "benchmarkValidation": "ಮಾದರಿ ಬೆಂಚ್‌ಮಾರ್ಕ್ ಮೌಲ್ಯಮಾಪನ (20% ಪರೀಕ್ಷಾ ದತ್ತಾಂಶ):",
       "testBatches": "ಪರೀಕ್ಷಾ ಬ್ಯಾಚ್‌ಗಳು:",
-      "rigorNotice": "ವೈಜ್ಞಾನಿಕ ಸೂಚನೆ:"
+      "rigorNotice": "ವೈಜ್ಞಾನಿಕ ಸೂಚನೆ:",
+      "paramsHeading": "ತೋಟದ ಜೈವಿಕ ರಾಶಿ ಮತ್ತು ಸಾಕಣೆ ನಿಯತಾಂಕಗಳು",
+      "leafInputLabel": "ಲಭ್ಯವಿರುವ ಹಿಪ್ಪುನೇರಳೆ ಸೊಪ್ಪು (ಕೆಜಿ):",
+      "spaceInputLabel": "ಸಾಕಣೆ ತಟ್ಟೆ / ನೆಲದ ಸ್ಥಳಾವಕಾಶ (ಚದರ ಅಡಿ):",
+      "breedLabel": "ರೇಷ್ಮೆ ಹುಳುವಿನ ತಳಿ:",
+      "tempLabel": "ಸಾಕಣೆ ಕೊಠಡಿಯ ತಾಪಮಾನ (°C):",
+      "humidityLabel": "ಸಾಪೇಕ್ಷ ತೇವಾಂಶ (%):",
+      "calculateButton": "ಅಂದಾಜು ಗೂಡಿನ ಇಳುವರಿಯನ್ನು ಲೆಕ್ಕಹಾಕಿ"
     },
     "recommendationsSection": {
       "heading": "ವೈಜ್ಞಾನಿಕ ಸಾಕಣೆ ಮಾರ್ಗದರ್ಶನ ಮತ್ತು ಸಾಮರ್ಥ್ಯ",
@@ -1125,7 +1171,9 @@ export const translations = {
       "climateAdvisoryTitle": "ಹವಾಮಾನ ಸಲಹೆ:",
       "traySpaceConstraint": "ಮುಖ್ಯ ಮಿತಿ: ಟ್ರೇ ಜಾಗ",
       "leafBiomassConstraint": "ಮುಖ್ಯ ಮಿತಿ: ಎಲೆಯ ಪ್ರಮಾಣ",
-      "thermalClimateConstraint": "ಮುಖ್ಯ ಮಿತಿ: ಉಷ್ಣತೆಯ ಒತ್ತಡ"
+      "thermalClimateConstraint": "ಮುಖ್ಯ ಮಿತಿ: ಉಷ್ಣತೆಯ ಒತ್ತಡ",
+      "calculatorHeading": "ತೋಟದ ಸಾಮರ್ಥ್ಯದ ನಿಯತಾಂಕಗಳು",
+      "calculateButton": "ಸಾಕಣೆ ಸಾಮರ್ಥ್ಯವನ್ನು ಲೆಕ್ಕಹಾಕಿ"
     },
     "results": {
       "title": "ವಿಶ್ಲೇಷಣಾ ಫಲಿತಾಂಶಗಳು ಮತ್ತು ಕೃಷಿ ಮಾಹಿತಿ",
@@ -1233,7 +1281,10 @@ export const translations = {
       "solution1": "कोणत्याही महागड्या उपकरणाशिवाय मोबाईलवरून पाल्याच्या गुणवत्तेची तपासणी.",
       "solution2": "स्थानिक थेट हवामान अंदाजानुसार तापमान व आर्द्रता व्यवस्थापन.",
       "solution3": "केंद्रीय रेशीम मंडळाच्या (CSB) वैज्ञानिक नियमांनुसार अचूक अंडीपुंज व जागा नियोजन.",
-      "solution4": "१००% पारदर्शक आकडेमोड, कोणत्याही खोट्या दाव्यांशिवाय."
+      "solution4": "१००% पारदर्शक आकडेमोड, कोणत्याही खोट्या दाव्यांशिवाय.",
+      "techStackTitle": "अंमलात आणलेले तंत्रज्ञान",
+      "roadmapTitle": "मर्यादा आणि भविष्यातील व्याप्ती",
+      "roadmapDesc": "सध्याचे प्रतिमा विश्लेषण पानावरील हरितद्रव्य आणि पोताचे मूल्यांकन करते. उत्पादन मॉडेल कृषी मानदंडाचा अंदाज वापरते. प्रादेशिक विस्तार अधिकाऱ्यांचे मार्गदर्शन शिफारसीय आहे."
     },
     "sericultureChronicle": {
       "badge": "विभाग ०२ • रेशीम प्रवास",
@@ -1380,7 +1431,9 @@ export const translations = {
       "step4Title": "४. आरोग्य व गुणवत्ता तपासणी",
       "step4Desc": "हरितद्रव्याची घनता ओळखून पानावरील पिवळेपणा किंवा रोगाचा धोका सांगते आणि खाण्यायोग्य आहे का ते ठरवते.",
       "step5Title": "५. स्पष्ट वैज्ञानिक मार्गदर्शन",
-      "step5Desc": "पाल्याचे प्रमाण, संगोपनाची जागा आणि हवामानानुसार वैयक्तिक सल्ला मिळवा."
+      "step5Desc": "पाल्याचे प्रमाण, संगोपनाची जागा आणि हवामानानुसार वैयक्तिक सल्ला मिळवा.",
+      "step6Title": "६. कृतीयोग्य रेशीम संगोपन साहाय्य",
+      "step6Desc": "शेतकऱ्यांना पाला व्यवस्थापन, रोग प्रतिबंध आणि जास्तीत जास्त रेशीम उत्पादनासाठी स्पष्ट आणि पारदर्शक परिणाम दिले जातात।"
     },
     "workspace": {
       "sectionTitle": "रेशीम विश्लेषण कार्यक्षेत्र",
@@ -1484,7 +1537,9 @@ export const translations = {
       "liveTimestamp": "थेट हवामान माहिती • वेळ:",
       "gpsAcquired": "GPS प्राप्त झाले:",
       "gpsError": "स्थान परवानगी नाकारली. निवडलेल्या जिल्ह्याचा वापर केला जात आहे.",
-      "gpsNotSupported": "ब्राउझरमध्ये GPS समर्थित नाही. कृपया जिल्हा स्वतः निवडा."
+      "gpsNotSupported": "ब्राउझरमध्ये GPS समर्थित नाही. कृपया जिल्हा स्वतः निवडा.",
+      "selectDistrict": "जिल्हा / केंद्र निवडा:",
+      "stabilityHeading": "वातावरणीय स्थिरता आणि तापमान सुरक्षा श्रेणी"
     },
     "yieldSection": {
       "heading": "रेशीम कोष उत्पादन अंदाज",
@@ -1498,7 +1553,14 @@ export const translations = {
       "breed": "जात:",
       "benchmarkValidation": "मॉडेल बेंचमार्क मूल्यमापन (२०% चाचणी डेटा):",
       "testBatches": "चाचणी बॅचेस:",
-      "rigorNotice": "वैज्ञानिक सूचना:"
+      "rigorNotice": "वैज्ञानिक सूचना:",
+      "paramsHeading": "शेतातील बायोमास आणि संगोपन घटक",
+      "leafInputLabel": "उपलब्ध तुती पाला (किलो):",
+      "spaceInputLabel": "संगोपन बेड / ट्रेची जागा (चौरस फूट):",
+      "breedLabel": "रेशीम कीटकांची जात / प्रजाती:",
+      "tempLabel": "संगोपन खोलीचे तापमान (°C):",
+      "humidityLabel": "सापेक्ष आर्द्रता (%):",
+      "calculateButton": "अंदाजित रेशीम कोष उत्पादनाची गणना करा"
     },
     "recommendationsSection": {
       "heading": "वैज्ञानिक संगोपन मार्गदर्शन व क्षमता",
@@ -1514,7 +1576,9 @@ export const translations = {
       "climateAdvisoryTitle": "हवामान सल्ला:",
       "traySpaceConstraint": "मुख्य मर्यादा: ट्रेची जागा",
       "leafBiomassConstraint": "मुख्य मर्यादा: पाल्याचे प्रमाण",
-      "thermalClimateConstraint": "मुख्य मर्यादा: तापमान ताण"
+      "thermalClimateConstraint": "मुख्य मर्यादा: तापमान ताण",
+      "calculatorHeading": "शेत क्षमता घटक",
+      "calculateButton": "संगोपन क्षमतेची गणना करा"
     },
     "results": {
       "title": "विश्लेषण निकाल आणि शेती माहिती",

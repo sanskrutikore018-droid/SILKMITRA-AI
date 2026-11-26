@@ -99,7 +99,7 @@ export default function ClimateAnalysisPage() {
                 color: '#D4EDDA'
               }}
             >
-              LIVE METEOROLOGICAL MONITORING
+              {t.climateSection?.liveBadge || "LIVE METEOROLOGICAL MONITORING"}
             </div>
             <h1
               style={{
@@ -110,10 +110,10 @@ export default function ClimateAnalysisPage() {
                 marginBottom: '16px'
               }}
             >
-              Environmental Microclimate Suitability
+              {t.climateSection?.heading || "Environmental Microclimate Suitability"}
             </h1>
             <p style={{ maxWidth: '640px', margin: '0 auto', color: '#BAC8B7', fontSize: '1.05rem', lineHeight: 1.6 }}>
-              Real-time atmospheric temperature, relative humidity, and precipitation monitoring for healthy silkworm cocoon rearing.
+              {t.climateSection?.supportingText || "Real-time atmospheric temperature, relative humidity, and precipitation monitoring for healthy silkworm cocoon rearing."}
             </p>
           </div>
 
@@ -132,7 +132,7 @@ export default function ClimateAnalysisPage() {
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap', flex: 1 }}>
               <label style={{ fontSize: '0.94rem', fontWeight: 600, color: '#F4F4E9' }}>
-                Select District / Station:
+                {t.climateSection?.selectDistrict || "Select District / Station:"}
               </label>
               <select
                 value={locationName}

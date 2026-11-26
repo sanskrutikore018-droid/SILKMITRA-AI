@@ -51,7 +51,7 @@ export default function LeafAnalysisPage() {
 
   const handleAnalyze = async () => {
     if (!selectedFile) {
-      setFileError("Please select or drop a mulberry leaf image first.");
+      setFileError(t.leafSection?.validationUnsupported || "Please select or drop a mulberry leaf image first.");
       return;
     }
     setIsAnalyzing(true);
@@ -84,7 +84,7 @@ export default function LeafAnalysisPage() {
                 color: '#D4EDDA'
               }}
             >
-              BOTANICAL COMPUTER VISION STUDIO
+              {t.leafSection?.badge || "BOTANICAL COMPUTER VISION STUDIO"}
             </div>
             <h1
               style={{
@@ -95,10 +95,10 @@ export default function LeafAnalysisPage() {
                 marginBottom: '16px'
               }}
             >
-              Mulberry Leaf Surface Analysis
+              {t.leafSection?.heading || "Mulberry Leaf Surface Analysis"}
             </h1>
             <p style={{ maxWidth: '640px', margin: '0 auto', color: '#BAC8B7', fontSize: '1.05rem', lineHeight: 1.6 }}>
-              Inspect chlorophyll reflectance, Excess Green Index (ExG), surface discoloration, and feeding safety for Bombyx mori caterpillars.
+              {t.leafSection?.description || "Inspect chlorophyll reflectance, Excess Green Index (ExG), surface discoloration, and feeding safety for Bombyx mori caterpillars."}
             </p>
           </div>
 
@@ -133,8 +133,8 @@ export default function LeafAnalysisPage() {
                   </svg>
                 </div>
                 <div>
-                  <h3 style={{ fontSize: '1.2rem', color: '#F4F4E9' }}>Leaf Photograph Input</h3>
-                  <div style={{ fontSize: '0.8rem', color: '#A7C99A' }}>JPEG, PNG, or WebP (Maximum 5 MB)</div>
+                  <h3 style={{ fontSize: '1.2rem', color: '#F4F4E9' }}>{t.leafSection?.uploadInstruction || "Leaf Photograph Input"}</h3>
+                  <div style={{ fontSize: '0.8rem', color: '#A7C99A' }}>{t.leafSection?.uploadSubtext || "JPEG, PNG, or WebP (Maximum 5 MB)"}</div>
                 </div>
               </div>
 
@@ -173,7 +173,7 @@ export default function LeafAnalysisPage() {
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ animation: 'spin 1s linear infinite' }}>
                         <path d="M21 12a9 9 0 1 1-6.219-8.56" />
                       </svg>
-                      Extracting Leaf Pigments...
+                      {t.common?.loading || "Extracting Leaf Pigments..."}
                     </>
                   ) : (
                     <>
@@ -182,7 +182,7 @@ export default function LeafAnalysisPage() {
                         <line x1="12" y1="8" x2="12" y2="12" />
                         <line x1="12" y1="16" x2="12.01" y2="16" />
                       </svg>
-                      Analyze Leaf Color &amp; Health
+                      {t.leafSection?.buttonAnalyze || t.common?.analyze || "Analyze Leaf Color & Health"}
                     </>
                   )}
                 </button>
@@ -199,7 +199,7 @@ export default function LeafAnalysisPage() {
                       borderColor: 'rgba(180, 220, 170, 0.25)'
                     }}
                   >
-                    Reset
+                    {t.common?.remove || "Reset"}
                   </button>
                 )}
               </div>

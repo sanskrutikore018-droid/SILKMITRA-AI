@@ -33,7 +33,7 @@ export default function AboutPage() {
                 color: '#D4EDDA'
               }}
             >
-              ABOUT SILKMITRA AI
+              {t.aboutSection?.badge || "ABOUT SILKMITRA AI"}
             </div>
             <h1
               style={{
@@ -44,10 +44,10 @@ export default function AboutPage() {
                 marginBottom: '16px'
               }}
             >
-              Your Intelligent Companion for Sericulture
+              {t.nav?.tagline || t.aboutSection?.titlePart1 || "Your Intelligent Companion for Sericulture"}
             </h1>
             <p style={{ maxWidth: '680px', margin: '0 auto', color: '#BAC8B7', fontSize: '1.05rem', lineHeight: 1.65 }}>
-              Bridging decades of Indian sericulture heritage with transparent computer vision, real meteorology, and agronomic machine learning.
+              {t.aboutSection?.subtitle || "Bridging decades of Indian sericulture heritage with transparent computer vision, real meteorology, and agronomic machine learning."}
             </p>
           </div>
 
@@ -78,16 +78,16 @@ export default function AboutPage() {
                   <line x1="12" y1="8" x2="12" y2="12" />
                   <line x1="12" y1="16" x2="12.01" y2="16" />
                 </svg>
-                <h3 style={{ fontSize: '1.25rem', color: '#F4F4E9' }}>The Sericulture Challenge</h3>
+                <h3 style={{ fontSize: '1.25rem', color: '#F4F4E9' }}>{t.aboutSection?.challengeTitle || "The Sericulture Challenge"}</h3>
               </div>
               <p style={{ fontSize: '0.92rem', color: '#D4EDDA', lineHeight: 1.65, marginBottom: '14px' }}>
-                Sericulture in Karnataka, Andhra Pradesh, Tamil Nadu, and Maharashtra supports millions of rural households. However, silkworm rearers often face:
+                {t.aboutSection?.challengeSubtitle || "Sericulture in Karnataka, Andhra Pradesh, Tamil Nadu, and Maharashtra supports millions of rural households. However, silkworm rearers often face:"}
               </p>
               <ul style={{ paddingLeft: '20px', fontSize: '0.88rem', color: '#BAC8B7', lineHeight: 1.7 }}>
-                <li>Unpredictable crop failure due to contaminated or nutritionally deficient mulberry foliage.</li>
-                <li>Underfeeding or leaf waste resulting from imprecise Disease-Free Layings (DFLs) calculations.</li>
-                <li>Sudden heat stress or humidity spikes causing lethal flacherie or grasserie outbreaks.</li>
-                <li>Limited real-time access to scientific sericulture extension officers during critical 5th-instar growth.</li>
+                <li>{t.aboutSection?.challenge1 || "Unpredictable crop failure due to contaminated or nutritionally deficient mulberry foliage."}</li>
+                <li>{t.aboutSection?.challenge2 || "Underfeeding or leaf waste resulting from imprecise Disease-Free Layings (DFLs) calculations."}</li>
+                <li>{t.aboutSection?.challenge3 || "Sudden heat stress or humidity spikes causing lethal flacherie or grasserie outbreaks."}</li>
+                <li>{t.aboutSection?.challenge4 || "Limited real-time access to scientific sericulture extension officers during critical 5th-instar growth."}</li>
               </ul>
             </div>
 
@@ -97,15 +97,15 @@ export default function AboutPage() {
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
                 </svg>
-                <h3 style={{ fontSize: '1.25rem', color: '#F4F4E9' }}>The SILKMITRA Solution</h3>
+                <h3 style={{ fontSize: '1.25rem', color: '#F4F4E9' }}>{t.aboutSection?.solutionTitle || "The SILKMITRA Solution"}</h3>
               </div>
               <p style={{ fontSize: '0.92rem', color: '#D4EDDA', lineHeight: 1.65, marginBottom: '14px' }}>
-                SILKMITRA AI delivers honest, transparent, non-invasive digital decision support:
+                {t.aboutSection?.solutionSubtitle || "SILKMITRA AI delivers honest, transparent, non-invasive digital decision support:"}
               </p>
               <ul style={{ paddingLeft: '20px', fontSize: '0.88rem', color: '#BAC8B7', lineHeight: 1.7 }}>
-                <li><strong>Non-Invasive Vision:</strong> Analyzes chlorophyll health and surface discoloration from standard smartphone photos.</li>
-                <li><strong>Real Meteorology:</strong> Pulls authentic weather feeds to compare ambient conditions against species-specific thermal safety zones.</li>
-                <li><strong>Agronomic Rigor:</strong> Implements official Central Silk Board equations for accurate feed matching and bed expansion scheduling.</li>
+                <li>{t.aboutSection?.solution1 || "Non-Invasive Vision: Analyzes chlorophyll health and surface discoloration from standard smartphone photos."}</li>
+                <li>{t.aboutSection?.solution2 || "Real Meteorology: Pulls authentic weather feeds to compare ambient conditions against species-specific thermal safety zones."}</li>
+                <li>{t.aboutSection?.solution3 || "Agronomic Rigor: Implements official Central Silk Board equations for accurate feed matching and bed expansion scheduling."}</li>
               </ul>
             </div>
 
@@ -116,12 +116,12 @@ export default function AboutPage() {
                   <polyline points="16 18 22 12 16 6" />
                   <polyline points="8 6 2 12 8 18" />
                 </svg>
-                <h3 style={{ fontSize: '1.25rem', color: '#F4F4E9' }}>Implemented Technologies</h3>
+                <h3 style={{ fontSize: '1.25rem', color: '#F4F4E9' }}>{t.aboutSection?.techStackTitle || "Implemented Technologies"}</h3>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.86rem', color: '#BAC8B7' }}>
                 <div><strong style={{ color: '#F4F4E9' }}>Backend:</strong> FastAPI (Python 3.14) running RESTful microservices.</div>
-                <div><strong style={{ color: '#F4F4E9' }}>Computer Vision:</strong> Pillow and NumPy computing Excess Green Index (ExG) and color spaces.</div>
-                <div><strong style={{ color: '#F4F4E9' }}>Machine Learning:</strong> Scikit-Learn linear regression trained on sericulture benchmark datasets.</div>
+                <div><strong style={{ color: '#F4F4E9' }}>Computer Vision:</strong> YOLOv8 foliar lesion localization &amp; 48-D SVM clinical diagnosis.</div>
+                <div><strong style={{ color: '#F4F4E9' }}>Machine Learning:</strong> Scikit-Learn regression trained on sericulture benchmark datasets.</div>
                 <div><strong style={{ color: '#F4F4E9' }}>Meteorology:</strong> Open-Meteo live API integration for district &amp; GPS weather.</div>
                 <div><strong style={{ color: '#F4F4E9' }}>Frontend:</strong> Next.js 16 with Webpack, modern CSS, and multilingual support.</div>
               </div>
@@ -134,13 +134,10 @@ export default function AboutPage() {
                   <circle cx="12" cy="12" r="10" />
                   <polyline points="12 6 12 12 16 14" />
                 </svg>
-                <h3 style={{ fontSize: '1.25rem', color: '#F4F4E9' }}>Limitations &amp; Future Scope</h3>
+                <h3 style={{ fontSize: '1.25rem', color: '#F4F4E9' }}>{t.aboutSection?.roadmapTitle || "Limitations & Future Scope"}</h3>
               </div>
               <p style={{ fontSize: '0.88rem', color: '#BAC8B7', lineHeight: 1.65, marginBottom: '12px' }}>
-                <strong style={{ color: '#F4F4E9' }}>Current Limitations:</strong> The current image analysis evaluates surface chlorophyll reflectance rather than cellular pathogens. The yield model uses a linear benchmark approximation. Field testing by regional Sericulture Extension Officers (SEO) remains recommended.
-              </p>
-              <p style={{ fontSize: '0.88rem', color: '#BAC8B7', lineHeight: 1.65 }}>
-                <strong style={{ color: '#F4F4E9' }}>Future Roadmap:</strong> Edge AI inference for offline rural use, multispectral drone leaf surveying, and automated IoT chawki microclimate controllers.
+                {t.aboutSection?.roadmapDesc || "Current image analysis evaluates surface chlorophyll reflectance and foliar texture. The yield model uses an agronomic benchmark approximation. Regional field extension guidance remains recommended."}
               </p>
             </div>
           </div>
