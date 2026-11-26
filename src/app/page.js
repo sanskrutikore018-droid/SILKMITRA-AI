@@ -11,6 +11,7 @@ import ClimateCard from '../components/ClimateCard';
 import YieldPrediction from '../components/YieldPrediction';
 import RearingRecommendation from '../components/RearingRecommendation';
 import ExplanationPanel from '../components/ExplanationPanel';
+import YoloVisualization from '../components/YoloVisualization';
 import Footer from '../components/Footer';
 import { useLanguage } from '../context/LanguageContext';
 import {
@@ -495,7 +496,18 @@ export default function Home() {
             {/* Leaf Analysis Live Results Card (if already analyzed) */}
             <div>
               {leafResult && leafResult.success ? (
-                <div className="glass-panel" style={{ borderLeft: '4px solid #8BC34A' }}>
+                <>
+                  {leafResult.yolo_detection && (
+                    <YoloVisualization
+                      imageSrc={previewUrl}
+                      yoloDetection={leafResult.yolo_detection}
+                      diseaseDiagnosis={leafResult.disease_diagnosis}
+                      auxiliaryFeatures={leafResult.auxiliary_features}
+                      t={t}
+                      translateBackend={t?.translateBackend}
+                    />
+                  )}
+                  <div className="glass-panel" style={{ borderLeft: '4px solid #8BC34A' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
                     <h3 style={{ fontSize: '1.2rem', color: '#FAF8F0' }}>Visual Features Computed</h3>
                     <span className="chip chip-success">Pillow & NumPy CV</span>
@@ -535,6 +547,7 @@ export default function Home() {
                     {leafResult.observations?.[0] || "Uniform chlorophyll distribution across leaf blade."}
                   </div>
                 </div>
+                </>
               ) : (
                 <div
                   className="glass-panel"

@@ -129,7 +129,7 @@ try:
         data=body,
         headers={'Content-Type': f'multipart/form-data; boundary={boundary}'}
     )
-    with urllib.request.urlopen(req, timeout=8) as r:
+    with urllib.request.urlopen(req, timeout=25) as r:
         data = json.loads(r.read())
         results['leaf_analysis'] = {
             'http_status': r.status,
@@ -141,7 +141,11 @@ try:
             'dominant_colors_count': len(data.get('dominant_colors', [])),
             'observations_count': len(data.get('observations', [])),
             'disease_diagnosis': data.get('disease_diagnosis', {}).get('predicted_class') if data.get('disease_diagnosis') else None,
-            'safe_for_silkworms': data.get('disease_diagnosis', {}).get('safe_for_silkworms') if data.get('disease_diagnosis') else None
+            'safe_for_silkworms': data.get('disease_diagnosis', {}).get('safe_for_silkworms') if data.get('disease_diagnosis') else None,
+            'has_auxiliary_features': bool(data.get('auxiliary_features')),
+            'lbp_uniformity': data.get('auxiliary_features', {}).get('lbp_texture', {}).get('uniformity'),
+            'contour_solidity': data.get('auxiliary_features', {}).get('contour_morphology', {}).get('solidity'),
+            'yolo_boxes_count': data.get('yolo_detection', {}).get('box_count')
         }
 except Exception as e:
     results['leaf_analysis'] = {'error': str(e)}
@@ -182,7 +186,7 @@ try:
             data=body,
             headers={'Content-Type': f'multipart/form-data; boundary={boundary}'}
         )
-        with urllib.request.urlopen(req, timeout=8) as r:
+        with urllib.request.urlopen(req, timeout=25) as r:
             data = json.loads(r.read())
             diag = data.get('disease_diagnosis') or {}
             results['disease_detection'] = {

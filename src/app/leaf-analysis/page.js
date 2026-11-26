@@ -4,6 +4,7 @@ import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import ImageUpload from '../../components/ImageUpload';
 import ImagePreview from '../../components/ImagePreview';
+import YoloVisualization from '../../components/YoloVisualization';
 import { useLanguage } from '../../context/LanguageContext';
 import { checkBackendHealth, uploadAndAnalyzeLeaf } from '../../lib/api';
 
@@ -224,6 +225,18 @@ export default function LeafAnalysisPage() {
             <div>
               {analysisResult && analysisResult.success ? (
                 <div className="glass-panel" style={{ padding: '32px', borderLeft: '4px solid #6FBF62' }}>
+                  {/* Dedicated Two-Stage YOLO Foliar Lesion Spatial Localization Card */}
+                  {analysisResult.yolo_detection && (
+                    <YoloVisualization
+                      imageSrc={previewUrl}
+                      yoloDetection={analysisResult.yolo_detection}
+                      diseaseDiagnosis={analysisResult.disease_diagnosis}
+                      auxiliaryFeatures={analysisResult.auxiliary_features}
+                      t={t}
+                      translateBackend={translateBackend}
+                    />
+                  )}
+
                   {/* Dedicated Disease Diagnosis Section */}
                   {analysisResult.disease_diagnosis && (
                     <div

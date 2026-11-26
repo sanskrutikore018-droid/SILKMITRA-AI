@@ -58,6 +58,8 @@ class YoloLesionDetection(BaseModel):
     highest_confidence: Optional[float] = None
     model_architecture: str = "YOLOv8n (3.2M params, Ultralytics)"
     pipeline_stage: str = "Stage 1 Lesion Spatial Localization"
+    candidate_regions: List[Dict[str, Any]] = []
+    training_dataset_context: str = "Trained on Plant Foliar Lesion Benchmark (17 general classes, 1,896 images). Stage 1 localizes candidate bounding boxes; Stage 2 SVM 48-D determines certified mulberry diagnosis."
 
 class LeafAnalysisResponse(BaseModel):
     success: bool
@@ -67,6 +69,7 @@ class LeafAnalysisResponse(BaseModel):
     dominant_colors: List[DominantColor]
     disease_diagnosis: Optional[DiseaseDiagnosis] = None
     yolo_detection: Optional[YoloLesionDetection] = None
+    auxiliary_features: Optional[Dict[str, Any]] = None
     processing_status: str
     analysis_mode: str
     observations: List[str]

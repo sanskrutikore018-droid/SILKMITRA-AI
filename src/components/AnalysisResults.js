@@ -3,6 +3,7 @@ import ClimateCard from './ClimateCard';
 import YieldPrediction from './YieldPrediction';
 import RearingRecommendation from './RearingRecommendation';
 import ExplanationPanel from './ExplanationPanel';
+import YoloVisualization from './YoloVisualization';
 import { useLanguage } from '../context/LanguageContext';
 
 export default function AnalysisResults({
@@ -10,6 +11,7 @@ export default function AnalysisResults({
   climateResult,
   yieldResult,
   recommendationResult,
+  imageSrc,
   t: propT
 }) {
   const { t: contextT, translateBackend, lang } = useLanguage();
@@ -129,6 +131,18 @@ export default function AnalysisResults({
           >
             <strong>{t?.leafSection?.cvNotice || "Computer Vision Notice:"} </strong> {translateBackend(leafResult.analysis_mode)}
           </div>
+
+          {/* Dedicated Two-Stage YOLO Foliar Lesion Spatial Localization Card */}
+          {leafResult.yolo_detection && (
+            <YoloVisualization
+              imageSrc={imageSrc}
+              yoloDetection={leafResult.yolo_detection}
+              diseaseDiagnosis={leafResult.disease_diagnosis}
+              auxiliaryFeatures={leafResult.auxiliary_features}
+              t={t}
+              translateBackend={translateBackend}
+            />
+          )}
 
           {/* Dedicated Mulberry Disease Diagnosis Card */}
           {leafResult.disease_diagnosis && (

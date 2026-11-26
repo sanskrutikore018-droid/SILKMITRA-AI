@@ -17,6 +17,13 @@ from app.schemas import (
 )
 from app.ml.disease_model_loader import predict_leaf_disease, is_disease_model_available
 from app.ml.yolo_detector import detect_foliar_regions, is_yolo_model_available
+from app.ml.auxiliary_features import (
+    preprocess_image_opencv,
+    extract_lbp_features,
+    extract_color_histograms,
+    extract_contour_shape_features,
+    extract_and_classify_candidate_regions
+)
 
 def rgb_to_hsv_array(rgb_arr: np.ndarray) -> np.ndarray:
     """
@@ -169,18 +176,78 @@ def process_leaf_image(img: Image.Image, validation: ImageValidationResult) -> L
         
     observations.append(f"Average color balance: R={mean_rgb[0]}, G={mean_rgb[1]}, B={mean_rgb[2]} with HSV Hue center at {mean_hsv[0]}°.")
     
-    # 5. Stage 1: YOLOv8 Foliar Lesion Spatial Localization
+    # 5. Auxiliary Computer Vision Feature Extraction (OpenCV, LBP, Histograms, Morphology)
+    auxiliary_data = None
+    try:
+        cv_pre = preprocess_image_opencv(np_img)
+        lbp_res = extract_lbp_features(cv_pre["_gray"], P=8, R=1)
+        col_hist = extract_color_histograms(np_img, bins_per_channel=8)
+        cnt_morph = extract_contour_shape_features(np_img, binary_mask=cv_pre["_mask"])
+        
+        auxiliary_data = {
+            "opencv_preprocessing": {
+                "otsu_threshold": cv_pre["otsu_threshold"],
+                "leaf_pixel_ratio": cv_pre["leaf_pixel_ratio"],
+                "edge_density": cv_pre["edge_density"],
+                "pipeline": cv_pre["preprocessing_pipeline"]
+            },
+            "lbp_texture": {
+                "uniformity": lbp_res["uniformity"],
+                "entropy": lbp_res["entropy"],
+                "roughness_index": lbp_res["roughness_index"],
+                "smoothness_index": lbp_res["smoothness_index"],
+                "interpretation": lbp_res["texture_interpretation"]
+            },
+            "color_histograms": {
+                "peak_hue_deg": col_hist["peak_hue_deg"],
+                "hue_entropy": col_hist["hue_entropy"],
+                "green_red_balance": col_hist["green_red_balance"],
+                "hsv_hue_distribution": col_hist["hsv_hue_distribution"],
+                "rgb_green_distribution": col_hist["rgb_green_distribution"]
+            },
+            "contour_morphology": {
+                "contour_found": cnt_morph.get("contour_found", False),
+                "leaf_area_px": cnt_morph.get("leaf_area_px"),
+                "leaf_perimeter_px": cnt_morph.get("leaf_perimeter_px"),
+                "aspect_ratio": cnt_morph.get("aspect_ratio"),
+                "solidity": cnt_morph.get("solidity"),
+                "compactness": cnt_morph.get("compactness"),
+                "shape_interpretation": cnt_morph.get("shape_interpretation")
+            }
+        }
+        
+        # Add informative observations
+        observations.append(f"SURFACE TEXTURE (LBP): {lbp_res['texture_interpretation']} (Uniformity: {lbp_res['uniformity']}, Roughness: {lbp_res['roughness_index']}).")
+        if cnt_morph.get("contour_found"):
+            observations.append(f"LEAF MORPHOLOGY: {cnt_morph.get('shape_interpretation')} (Solidity: {cnt_morph.get('solidity')}, Compactness: {cnt_morph.get('compactness')}).")
+    except Exception as e:
+        pass
+
+    # 6. Stage 1: YOLOv8 Foliar Lesion Spatial Localization & Two-Stage ROI Extraction
     yolo_diag = None
     if is_yolo_model_available():
         try:
             yolo_raw = detect_foliar_regions(img)
+            boxes = yolo_raw.get("detected_boxes", [])
+            
+            # Stage 2 ROI Extraction: classify detected candidate regions with 48-D SVM
+            candidate_rois = []
+            if boxes:
+                candidate_rois = extract_and_classify_candidate_regions(img, boxes)
+                yolo_raw["candidate_regions"] = candidate_rois
+
             yolo_diag = YoloLesionDetection(**yolo_raw)
             if yolo_diag.box_count > 0:
                 observations.insert(0, f"SPATIAL LOCALIZATION (YOLOv8): Identified {yolo_diag.box_count} candidate foliar lesion region(s) [Dominant pattern: {yolo_diag.dominant_lesion}, peak confidence {yolo_diag.highest_confidence*100:.1f}%].")
+                if candidate_rois:
+                    roi_classes = [r.get("svm_classified_class") for r in candidate_rois]
+                    observations.insert(1, f"TWO-STAGE ROI VALIDATION: Candidate region(s) classified by 48-D SVM -> {', '.join(set(roi_classes))}.")
+            else:
+                observations.insert(0, "SPATIAL LOCALIZATION (YOLOv8): No focal lesion clusters detected above confidence threshold; whole leaf evaluated by 48-D SVM.")
         except Exception:
             pass
 
-    # 6. Stage 2: Disease Diagnostic Classification (48-D SVM Pipeline)
+    # 7. Stage 2: Disease Diagnostic Classification (48-D SVM Pipeline on Full Leaf)
     disease_diag = None
     diag_result = predict_leaf_disease(img)
     if diag_result is not None:
@@ -212,6 +279,7 @@ def process_leaf_image(img: Image.Image, validation: ImageValidationResult) -> L
         dominant_colors=dominant_palette,
         disease_diagnosis=disease_diag,
         yolo_detection=yolo_diag,
+        auxiliary_features=auxiliary_data,
         processing_status="Successfully processed visual features and disease diagnosis",
         analysis_mode=analysis_mode,
         observations=observations,
