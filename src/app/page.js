@@ -24,7 +24,7 @@ import {
 } from '../lib/api';
 
 export default function Home() {
-  const { lang, setLang, t } = useLanguage();
+  const { lang, setLang, t, translateBackend } = useLanguage();
 
   // Backend connection status
   const [backendOnline, setBackendOnline] = useState(false);
@@ -504,7 +504,7 @@ export default function Home() {
                       diseaseDiagnosis={leafResult.disease_diagnosis}
                       auxiliaryFeatures={leafResult.auxiliary_features}
                       t={t}
-                      translateBackend={t?.translateBackend}
+                      translateBackend={translateBackend}
                     />
                   )}
                   <div className="glass-panel" style={{ borderLeft: '4px solid #8BC34A' }}>

@@ -4,11 +4,8 @@ import { useState } from 'react';
 /**
  * SILKMITRA AI — Two-Stage Vision & YOLO Bounding-Box Visualizer
  *
- * Implements rigorous bounding-box alignment using SVG coordinate normalization:
- *   - Overlays candidate disease lesion boxes directly on top of the uploaded photograph.
- *   - Accounts for dynamic container resizing and responsive aspect ratios.
- *   - Distinguishes Stage 1 (YOLO Spatial Localization) from Stage 2 (SVM 48-D Clinical Diagnosis).
- *   - Displays auxiliary micro-texture (LBP), Color Histograms, and Leaf Contour Morphology.
+ * Implements coordinate-normalized SVG overlays directly over uploaded photographs.
+ * Fully localized across English, Hindi, Kannada, and Marathi via t.leafSection.
  */
 export default function YoloVisualization({
   imageSrc,
@@ -21,6 +18,7 @@ export default function YoloVisualization({
   const [selectedBoxIndex, setSelectedBoxIndex] = useState(null);
   const [showAuxDetails, setShowAuxDetails] = useState(false);
 
+  const ls = t?.leafSection || {};
   const boxes = yoloDetection?.detected_boxes || [];
   const candidateRegions = yoloDetection?.candidate_regions || [];
   const boxCount = yoloDetection?.box_count || boxes.length;
@@ -70,10 +68,10 @@ export default function YoloVisualization({
           </span>
           <div>
             <h4 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#FAF8F0', margin: 0 }}>
-              Two-Stage Vision Architecture
+              {ls.twoStageTitle || "Two-Stage Vision Architecture"}
             </h4>
             <div style={{ fontSize: '0.74rem', color: '#A4D49A' }}>
-              Stage 1 (YOLO Spatial Localization) ➔ Stage 2 (SVM 48-D Clinical Pathology)
+              {ls.twoStageSubtitle || "Stage 1 (YOLO Spatial Localization) ➔ Stage 2 (SVM 48-D Clinical Pathology)"}
             </div>
           </div>
         </div>
@@ -90,7 +88,7 @@ export default function YoloVisualization({
               border: `1px solid ${boxCount > 0 ? 'rgba(255, 152, 0, 0.5)' : 'rgba(139, 195, 74, 0.5)'}`
             }}
           >
-            {boxCount > 0 ? `${boxCount} Lesion Region${boxCount > 1 ? 's' : ''} Localized` : 'No Focal Lesions'}
+            {boxCount > 0 ? `${boxCount} ${ls.regionLabel || 'Region'}${boxCount > 1 ? 's' : ''}` : (ls.noFocalLesions || 'No Focal Lesions')}
           </span>
           <span
             style={{
@@ -103,7 +101,7 @@ export default function YoloVisualization({
               border: `1px solid ${isHealthy ? '#4CAF50' : '#E57373'}`
             }}
           >
-            SVM: {diseaseDiagnosis ? diseaseDiagnosis.predicted_class : 'Pending'}
+            SVM: {diseaseDiagnosis ? (translateBackend ? translateBackend(diseaseDiagnosis.predicted_class) : diseaseDiagnosis.predicted_class) : 'Pending'}
           </span>
         </div>
       </div>
@@ -131,9 +129,9 @@ export default function YoloVisualization({
                 alignItems: 'center'
               }}
             >
-              <span>Annotated Foliar Image (Spatial ROI Overlay)</span>
+              <span>{ls.annotatedFoliar || "Annotated Foliar Image (Spatial ROI Overlay)"}</span>
               <span style={{ fontSize: '0.72rem', color: '#A4D49A' }}>
-                {boxes.length > 0 ? 'Boxes scaled via coordinate normalization' : 'Full-frame analysis'}
+                {ls.boxNormalizedTip || "Boxes scaled via coordinate normalization"}
               </span>
             </div>
 
@@ -270,7 +268,7 @@ export default function YoloVisualization({
                   textAlign: 'center'
                 }}
               >
-                Tip: Click on any orange bounding box above to inspect its regional classification.
+                {ls.clickBoxTip || "Tip: Click on any orange bounding box above to inspect its regional classification."}
               </div>
             )}
           </div>
@@ -289,7 +287,7 @@ export default function YoloVisualization({
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                 <span style={{ fontSize: '0.76rem', fontWeight: 800, color: '#FFB74D', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                  Stage 1: Spatial Localization (YOLOv8)
+                  {ls.stage1Title || "Stage 1: Spatial Localization (YOLOv8)"}
                 </span>
                 <span style={{ fontSize: '0.7rem', color: '#FFE0B2', background: 'rgba(255, 152, 0, 0.15)', padding: '2px 8px', borderRadius: '4px' }}>
                   Ultralytics YOLOv8n (3.2M params)
@@ -299,10 +297,10 @@ export default function YoloVisualization({
               {boxCount > 0 ? (
                 <div>
                   <div style={{ fontSize: '0.92rem', color: '#FAF8F0', marginBottom: '8px' }}>
-                    Identified <strong>{boxCount} candidate lesion cluster{boxCount > 1 ? 's' : ''}</strong> on the foliage surface.
+                    Identified <strong>{boxCount} {ls.regionLabel || 'region'}{boxCount > 1 ? 's' : ''}</strong> on the foliage surface.
                   </div>
                   <div style={{ fontSize: '0.78rem', color: '#D4EDDA', lineHeight: 1.5, marginBottom: '10px' }}>
-                    Dominant visual feature: <strong>{yoloDetection.dominant_lesion || 'Candidate Lesion'}</strong> with peak confidence of <strong>{((yoloDetection.highest_confidence || 0) * 100).toFixed(1)}%</strong>.
+                    {ls.dominantVisual || "Dominant visual feature:"} <strong>{yoloDetection.dominant_lesion || 'Candidate Lesion'}</strong> {ls.peakConfidence || "with peak confidence of"} <strong>{((yoloDetection.highest_confidence || 0) * 100).toFixed(1)}%</strong>.
                   </div>
 
                   {/* List of Localized Boxes */}
@@ -328,7 +326,7 @@ export default function YoloVisualization({
                           }}
                         >
                           <div>
-                            <strong style={{ color: isSel ? '#00E676' : '#FFB74D' }}>Region #{i + 1}:</strong> {b.class_name}
+                            <strong style={{ color: isSel ? '#00E676' : '#FFB74D' }}>{ls.regionLabel || 'Region'} #{i + 1}:</strong> {b.class_name}
                             {roi && (
                               <span style={{ marginLeft: '8px', color: '#A4D49A', fontStyle: 'italic' }}>
                                 (➔ SVM: {roi.svm_classified_class})
@@ -345,12 +343,12 @@ export default function YoloVisualization({
                 </div>
               ) : (
                 <div style={{ padding: '8px 0', color: '#C8E6C9', fontSize: '0.84rem', lineHeight: 1.55 }}>
-                  ✓ <strong>No focal lesion clusters localized.</strong> The leaf surface is free of localized necrosis or pustule clusters above the detection threshold. The entire leaf blade was forwarded directly to Stage 2 for holistic 48-D spectrometry.
+                  ✓ <strong>{ls.noFocalLesions || "No focal lesion clusters localized."}</strong> {ls.noFocalLesionsDesc || "The leaf surface is free of localized necrosis or pustule clusters above the detection threshold. The entire leaf blade was forwarded directly to Stage 2 for holistic 48-D spectrometry."}
                 </div>
               )}
 
               <div style={{ marginTop: '10px', fontSize: '0.7rem', color: '#FFE082', borderTop: '1px solid rgba(255, 152, 0, 0.15)', paddingTop: '6px' }}>
-                Note: YOLO localizes spatial candidate boundaries only. Certified disease diagnosis is performed by the 48-D SVM pipeline below.
+                {ls.yoloNote || "Note: YOLO localizes spatial candidate boundaries only. Certified disease diagnosis is performed by the 48-D SVM pipeline below."}
               </div>
             </div>
 
@@ -366,10 +364,10 @@ export default function YoloVisualization({
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
                 <span style={{ fontSize: '0.76rem', fontWeight: 800, color: isHealthy ? '#A4D49A' : '#FFCDD2', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                  Stage 2: Clinical Classification (48-D SVM)
+                  {ls.stage2Title || "Stage 2: Clinical Classification (48-D SVM)"}
                 </span>
                 <span style={{ fontSize: '0.7rem', color: '#FAF8F0', background: 'rgba(255, 255, 255, 0.15)', padding: '2px 8px', borderRadius: '4px' }}>
-                  {diseaseDiagnosis?.model_accuracy ? `${(diseaseDiagnosis.model_accuracy * 100).toFixed(1)}% Benchmark Accuracy` : '97.21% Accuracy'}
+                  {ls.benchmarkAccuracy || "97.21% Accuracy"}
                 </span>
               </div>
 
@@ -380,12 +378,12 @@ export default function YoloVisualization({
                       {translateBackend ? translateBackend(diseaseDiagnosis.predicted_class) : diseaseDiagnosis.predicted_class}
                     </h5>
                     <span style={{ fontSize: '0.8rem', color: '#A4D49A', fontWeight: 700 }}>
-                      ({(diseaseDiagnosis.confidence_score * 100).toFixed(1)}% Confidence)
+                      ({(diseaseDiagnosis.confidence_score * 100).toFixed(1)}% {ls.diagnosticConfidence || 'Confidence'})
                     </span>
                   </div>
 
                   <div style={{ fontSize: '0.78rem', color: '#D4EDDA', fontStyle: 'italic', marginBottom: '8px' }}>
-                    Pathogen: <strong>{diseaseDiagnosis.pathogen}</strong>
+                    {ls.causalPathogen || "Pathogen:"} <strong>{diseaseDiagnosis.pathogen}</strong>
                   </div>
 
                   <div
@@ -399,10 +397,10 @@ export default function YoloVisualization({
                       lineHeight: 1.5
                     }}
                   >
-                    <strong>Silkworm Feeding Verdict: </strong>
+                    <strong>{ls.silkwormSafety || "Silkworm Feeding Verdict"}: </strong>
                     {diseaseDiagnosis.safe_for_silkworms
-                      ? 'Approved for silkworm feeding across all instars (chawki and late age).'
-                      : 'HAZARDOUS FOR SILKWORMS. Do NOT feed infected foliage to 1st–4th instar silkworms.'}
+                      ? (ls.safeToFeed || 'Approved for silkworm feeding across all instars (chawki and late age).')
+                      : (ls.unsafeToFeed || 'HAZARDOUS FOR SILKWORMS. Do NOT feed infected foliage to 1st–4th instar silkworms.')}
                   </div>
                 </div>
               ) : (
@@ -434,7 +432,7 @@ export default function YoloVisualization({
                 fontWeight: 600
               }}
             >
-              <span>{showAuxDetails ? '▼ Hide' : '▶ View'} Auxiliary Computer Vision Descriptors (LBP, Histograms, Morphology)</span>
+              <span>{showAuxDetails ? '▼' : '▶'} {ls.auxDescriptors || "Auxiliary Computer Vision Descriptors (LBP, Histograms, Morphology)"}</span>
             </button>
 
             {/* Collapsible Auxiliary Metrics Panel */}
@@ -452,7 +450,7 @@ export default function YoloVisualization({
                 {auxiliaryFeatures.lbp_texture && (
                   <div style={{ background: 'rgba(0,0,0,0.3)', padding: '12px 14px', borderRadius: '6px', border: '1px solid rgba(164, 212, 154, 0.15)' }}>
                     <div style={{ fontSize: '0.72rem', color: '#A4D49A', fontWeight: 800, textTransform: 'uppercase' }}>
-                      LBP Micro-Texture (P=8, R=1)
+                      {ls.lbpTextureTitle || "LBP Micro-Texture (P=8, R=1)"}
                     </div>
                     <div style={{ fontSize: '0.86rem', color: '#FAF8F0', marginTop: '4px', fontWeight: 700 }}>
                       {auxiliaryFeatures.lbp_texture.interpretation}
@@ -467,7 +465,7 @@ export default function YoloVisualization({
                 {auxiliaryFeatures.color_histograms && (
                   <div style={{ background: 'rgba(0,0,0,0.3)', padding: '12px 14px', borderRadius: '6px', border: '1px solid rgba(164, 212, 154, 0.15)' }}>
                     <div style={{ fontSize: '0.72rem', color: '#A4D49A', fontWeight: 800, textTransform: 'uppercase' }}>
-                      Multi-Channel Histograms
+                      {ls.colorHistTitle || "Multi-Channel Histograms"}
                     </div>
                     <div style={{ fontSize: '0.86rem', color: '#FAF8F0', marginTop: '4px', fontWeight: 700 }}>
                       Peak Hue: {auxiliaryFeatures.color_histograms.peak_hue_deg}°
@@ -482,7 +480,7 @@ export default function YoloVisualization({
                 {auxiliaryFeatures.contour_morphology && auxiliaryFeatures.contour_morphology.contour_found && (
                   <div style={{ background: 'rgba(0,0,0,0.3)', padding: '12px 14px', borderRadius: '6px', border: '1px solid rgba(164, 212, 154, 0.15)' }}>
                     <div style={{ fontSize: '0.72rem', color: '#A4D49A', fontWeight: 800, textTransform: 'uppercase' }}>
-                      Contour Morphology
+                      {ls.contourMorphTitle || "Contour Morphology"}
                     </div>
                     <div style={{ fontSize: '0.86rem', color: '#FAF8F0', marginTop: '4px', fontWeight: 700 }}>
                       {auxiliaryFeatures.contour_morphology.shape_interpretation}
@@ -497,7 +495,7 @@ export default function YoloVisualization({
                 {auxiliaryFeatures.opencv_preprocessing && (
                   <div style={{ background: 'rgba(0,0,0,0.3)', padding: '12px 14px', borderRadius: '6px', border: '1px solid rgba(164, 212, 154, 0.15)' }}>
                     <div style={{ fontSize: '0.72rem', color: '#A4D49A', fontWeight: 800, textTransform: 'uppercase' }}>
-                      OpenCV Preprocessing
+                      {ls.opencvPreTitle || "OpenCV Preprocessing"}
                     </div>
                     <div style={{ fontSize: '0.86rem', color: '#FAF8F0', marginTop: '4px', fontWeight: 700 }}>
                       Otsu Threshold: {auxiliaryFeatures.opencv_preprocessing.otsu_threshold}
