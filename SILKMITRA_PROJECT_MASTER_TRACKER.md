@@ -91,4 +91,6 @@ SILKMITRA AI EXECUTION STATUS DASHBOARD
 | Task ID | Task Description | Priority | Status | Files Involved | Dependencies |
 | :---: | :--- | :---: | :---: | :--- | :--- |
 | **T8.1** | Prepare production configuration & environment files | P8 | **COMPLETED & VERIFIED** | `.env.local`, `.env.example`, `run_app.bat` | T7 |
-| **T8.2** | Generate deployment guide & final reports | P8 | **IN PROGRESS** | Project documentation | T8.1 |
+| **T8.2** | Generate deployment guide & final reports | P8 | **COMPLETED & VERIFIED** | Project documentation | T8.1 |
+| **T8.3** | Security audit & Next.js patch upgrade (16.4.6) | P8 | **COMPLETED & VERIFIED** | `package.json`, `package-lock.json` | npm audit (0 vuln) |
+| **T8.4** | Automated public deployment verification harness | P8 | **COMPLETED & VERIFIED** | `scripts/verify_production_deployment.py` | Local & cloud test |
