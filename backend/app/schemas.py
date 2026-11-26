@@ -50,6 +50,15 @@ class DiseaseDiagnosis(BaseModel):
     model_architecture: str = "Support Vector Machine (RBF Kernel, 48-D Features)"
     model_accuracy: float = 0.9721
 
+class YoloLesionDetection(BaseModel):
+    model_available: bool = False
+    detected_boxes: List[Dict[str, Any]] = []
+    box_count: int = 0
+    dominant_lesion: Optional[str] = None
+    highest_confidence: Optional[float] = None
+    model_architecture: str = "YOLOv8n (3.2M params, Ultralytics)"
+    pipeline_stage: str = "Stage 1 Lesion Spatial Localization"
+
 class LeafAnalysisResponse(BaseModel):
     success: bool
     validation: ImageValidationResult
@@ -57,6 +66,7 @@ class LeafAnalysisResponse(BaseModel):
     vegetation_indices: VegetationIndices
     dominant_colors: List[DominantColor]
     disease_diagnosis: Optional[DiseaseDiagnosis] = None
+    yolo_detection: Optional[YoloLesionDetection] = None
     processing_status: str
     analysis_mode: str
     observations: List[str]

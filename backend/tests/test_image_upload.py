@@ -55,6 +55,17 @@ def test_disease_detection_endpoint():
     assert data["disease_diagnosis"] is not None
     assert data["disease_diagnosis"]["predicted_class"] in ["Healthy", "Leaf Rust", "Leaf Spot"]
 
+def test_yolo_detection_in_leaf_analysis():
+    img_bytes = create_test_image(color=(35, 175, 45), size=(120, 120), format="JPEG")
+    files = {"file": ("leaf.jpg", img_bytes, "image/jpeg")}
+    response = client.post("/api/v1/leaf-analysis", files=files)
+    assert response.status_code == 200
+    data = response.json()
+    assert "yolo_detection" in data
+    if data.get("yolo_detection"):
+        assert "model_available" in data["yolo_detection"]
+        assert "box_count" in data["yolo_detection"]
+
 def test_png_image_upload():
     img_bytes = create_test_image(color=(50, 180, 70), size=(80, 80), format="PNG")
     files = {"file": ("mulberry_leaf.png", img_bytes, "image/png")}

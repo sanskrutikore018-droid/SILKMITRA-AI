@@ -71,7 +71,9 @@ def validate_and_load_image(file: UploadFile, contents: bytes) -> tuple[Image.Im
         
         return img, validation_info
 
-    except (UnidentifiedImageError, OSError) as e:
+    except HTTPException:
+        raise
+    except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail=f"Invalid or corrupted image file: {str(e)}"

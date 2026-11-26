@@ -26,6 +26,7 @@ from app.services.yield_prediction import predict_silk_yield
 from app.services.recommendation import generate_rearing_recommendation
 from app.ml.model_loader import is_model_available
 from app.ml.disease_model_loader import is_disease_model_available
+from app.ml.yolo_detector import is_yolo_model_available
 
 # Configure logging
 logging.basicConfig(
@@ -83,6 +84,7 @@ async def health_check():
         version=settings.app_version,
         services={
             "leaf_image_analysis": "Operational (Pillow & NumPy)",
+            "foliar_yolo_detector": "Available (Trained YOLOv8n Object Detector)" if is_yolo_model_available() else "Awaiting weights",
             "disease_svm_classifier": "Available (Trained 48-D SVM Pipeline, 97.2% Accuracy)" if is_disease_model_available() else "Model file missing",
             "climate_service": f"Operational ({settings.weather_provider})",
             "yield_ml_model": "Available (Trained Benchmark Model)" if is_model_available() else "Model file missing",

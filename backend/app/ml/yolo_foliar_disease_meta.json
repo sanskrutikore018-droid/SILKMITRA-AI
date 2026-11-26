@@ -1,0 +1,44 @@
+{
+  "model_architecture": "YOLOv8n (Ultralytics)",
+  "task": "Foliar Plant Disease Object Detection & Localization",
+  "training_epochs": 3,
+  "input_resolution": "320x320",
+  "batch_size": 16,
+  "device": "cpu",
+  "training_duration_seconds": 602.4,
+  "dataset": {
+    "source": "plant-disease-clean-v1 (Hugging Face / CC BY 4.0)",
+    "total_images": 1896,
+    "train_images": 1328,
+    "val_images": 284,
+    "test_images": 284,
+    "num_classes": 17,
+    "classes": {
+      "0": "Apple Scab Leaf",
+      "1": "Apple rust leaf",
+      "2": "Bell_pepper leaf spot",
+      "3": "Corn Gray leaf spot",
+      "4": "Corn leaf blight",
+      "5": "Corn rust leaf",
+      "6": "Potato leaf early blight",
+      "7": "Potato leaf late blight",
+      "8": "Squash Powdery mildew leaf",
+      "9": "Tomato Early blight leaf",
+      "10": "Tomato Septoria leaf spot",
+      "11": "Tomato leaf bacterial spot",
+      "12": "Tomato leaf late blight",
+      "13": "Tomato leaf mosaic virus",
+      "14": "Tomato leaf yellow virus",
+      "15": "Tomato mold leaf",
+      "16": "grape leaf black rot"
+    }
+  },
+  "test_metrics": {
+    "precision": 0.2668,
+    "recall": 0.2386,
+    "map50": 0.1123,
+    "map50_95": 0.0696
+  },
+  "pipeline_role": "Stage 1 Candidate Lesion & Leaf Bounding Box Localization -> Stage 2 SVM 48-D Fine-Grained Classifier",
+  "status": "TRAINED_AND_EVALUATED"
+}

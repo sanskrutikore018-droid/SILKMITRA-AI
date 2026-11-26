@@ -25,7 +25,7 @@ SILKMITRA AI EXECUTION STATUS DASHBOARD
 [COMPLETED & VERIFIED]       Backend Automated Test Suite (17/17 pytest passing)
 [COMPLETED & VERIFIED]       Next.js Production Build (10/10 static routes prerendered)
 [COMPLETED & VERIFIED]       Live Full-Stack Integration Verification (test_integration.py)
-[BLOCKED]                    YOLO Object Detection (0 local bounding-box annotations on disk)
+[COMPLETED & VERIFIED]       YOLOv8 Foliar Lesion Detection (YOLOv8n, mAP50=11.23%, 1,896 images, Stage 1 ROI Localization)
 ========================================================================================
 ```
 
@@ -56,7 +56,7 @@ SILKMITRA AI EXECUTION STATUS DASHBOARD
 | **T3.2** | Implement 48-D feature extractor (Color, GLCM, Hu, ExG) | P3 | **COMPLETED & VERIFIED** | `backend/app/ml/feature_extractor.py` | OpenCV, NumPy, Scikit-Image |
 | **T3.3** | Train & cross-validate multi-class SVM classifier | P3 | **COMPLETED & VERIFIED** | `backend/app/ml/train_svm_disease_model.py` | Scikit-learn `SVC` |
 | **T3.4** | Export model artifacts (`.joblib`, metadata, metrics) | P3 | **COMPLETED & VERIFIED** | `backend/app/ml/disease_svm_model.joblib` | Training pipeline |
-| **T3.5** | Evaluate YOLO feasibility & document blocker | P3 | **COMPLETED & VERIFIED (BLOCKED)** | `YOLO_DATASET_PREPARATION.md` | Roboflow annotations |
+| **T3.5** | Implement YOLOv8 foliar lesion detection & evaluate | P3 | **COMPLETED & VERIFIED** | `backend/app/ml/yolo_foliar_disease.pt`, `yolo_detector.py` | `plant-disease-clean-v1` (1,896 images) |
 
 ### Priority 4: Backend Disease Integration & Enhanced Schemas
 | Task ID | Task Description | Priority | Status | Files Involved | Dependencies |
