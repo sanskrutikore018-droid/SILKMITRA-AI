@@ -1,96 +1,157 @@
-# SILKMITRA AI — Dataset Audit Report (Step 1)
+# SILKMITRA AI — DATASET AUDIT & FORENSIC PROVENANCE REPORT
 
-**Document Version:** 1.0.0  
-**Audit Date:** November 24, 2026  
-**Auditor:** Senior AI/ML Engineer, Computer Vision Researcher & Dataset Specialist  
-**Project Path:** `C:\Users\Sanskruti kore\OneDrive\Desktop\SilkmitraAi`  
-**Scope:** Exhaustive physical scan and forensic inspection of all repository files, images, datasets, and annotations.
+**Project:** SILKMITRA AI — Your Intelligent Companion for Sericulture  
+**Workspace:** `C:\Users\Sanskruti kore\OneDrive\Desktop\SilkmitraAi`  
+**Document Type:** Formal Scientific Dataset Audit & Data Provenance Register  
+**Auditor Roles:** Principal AI/ML Research Engineer, Dataset Forensic Auditor  
+**Audit Date:** November 27, 2026  
+**Active Branch:** `yolo-development`  
 
 ---
 
 ## 1. Executive Summary
 
-An exhaustive filesystem scan was performed across the entire SILKMITRA AI repository to evaluate dataset readiness for the planned **YOLOv8 + SVM Mulberry Leaf Disease Detection & Classification System**.
+This audit establishes the empirical provenance, taxonomic fidelity, license permissions, and cryptographic integrity of every training, validation, and evaluation dataset utilized in the SILKMITRA AI platform.
 
-### Primary Audit Verdict:
-1. **Mulberry Leaf Disease Dataset:** **DOES NOT EXIST in the repository (0 images found).**
-2. **Disease Categories Covered:** **Zero (0 of 5 required disease categories are present).**
-3. **Bounding Box Annotations:** **None (0 annotations found; zero `.txt`, `.json`, or `.xml` annotation files).**
-4. **Existing Images in Project:** A total of **13 image files** exist across the workspace:
-   * **8 Frontend Verification Screenshots** in `public/` (UI regression artifacts from frontend testing).
-   * **5 Illustrative Life-Cycle Photographs** in `public/images/` (Hero background, landscape dawn plantation, silkworms in feeding tray, cocoon chandrike frame, and silk reeling).
-5. **Existing Tabular Dataset:** 1 CSV file exists: `backend/app/data/sample_yield_data.csv` (80 records). This dataset is exclusively used for training the **Cocoon Yield Prediction Random Forest Regressor** and contains zero image or leaf pathology data.
-
----
-
-## 2. Complete Inventory of All Existing Images in Repository
-
-| # | Relative File Path | Format | Resolution (WxH) | Channels | File Size | Image Classification & Semantic Content | Suitable for Disease ML? |
-| :-: | :--- | :---: | :---: | :---: | :-: | :--- | :---: |
-| 1 | `public/images/mulberry-garden-hero.jpg` | JPEG | $1024 \times 576$ | RGB | 128,151 B | Hero banner background; silkworms feeding on leaves in garden setting. Wide angle, text overlay friendly. | **No** (No isolated leaves, no pathology, environmental clutter) |
-| 2 | `public/images/mulberry-plantation-dawn.jpg` | JPEG | $1376 \times 768$ | RGB | 979,238 B | Landscape dawn plantation view. Distant field photography. | **No** (Distant landscape; zero individual leaf resolution) |
-| 3 | `public/images/silk-cocoons-chandrike.jpg` | JPEG | $1376 \times 768$ | RGB | 849,181 B | Sericulture chandrike bamboo spinning frame with mature silkworms and white cocoons. | **No** (Subject is cocoons and silkworms; zero mulberry foliage) |
-| 4 | `public/images/silk-threads-reeling.jpg` | JPEG | $1376 \times 768$ | RGB | 752,792 B | Industrial/traditional silk thread reeling basins and spools. | **No** (Post-harvest mechanical reeling; zero foliage) |
-| 5 | `public/images/silkworms-feeding-tray.jpg` | JPEG | $1376 \times 768$ | RGB | 752,271 B | Silkworm larvae actively feeding on freshly harvested green mulberry leaves in a rearing tray. | **No** (Silkworms visually dominant; healthy harvested leaves, no disease) |
-| 6 | `public/final_desktop_1440.png` | PNG | $1440 \times 900$ | RGB | 1,071,470 B | Desktop browser UI verification screenshot of SILKMITRA AI landing page. | **No** (Software UI screenshot) |
-| 7 | `public/final_mobile_375.png` | PNG | $375 \times 667$ | RGB | 237,828 B | Mobile browser UI verification screenshot (iPhone SE viewport). | **No** (Software UI screenshot) |
-| 8 | `public/final_verified_desktop.png` | PNG | $1440 \times 900$ | RGB | 1,121,831 B | Desktop browser UI verification screenshot (verified production build). | **No** (Software UI screenshot) |
-| 9 | `public/final_verified_mobile.png` | PNG | $375 \times 667$ | RGB | 173,993 B | Mobile browser UI verification screenshot (verified production build). | **No** (Software UI screenshot) |
-| 10 | `public/rendered_redesign.png` | PNG | $1440 \times 900$ | RGB | 1,064,028 B | Rendered visual layout screenshot of homepage hero redesign. | **No** (Software UI screenshot) |
-| 11 | `public/verified_production_desktop_1440.png` | PNG | $1440 \times 900$ | RGB | 1,128,374 B | High-resolution desktop browser verification screenshot. | **No** (Software UI screenshot) |
-| 12 | `public/verified_production_mobile_375.png` | PNG | $375 \times 667$ | RGB | 137,515 B | Mobile browser verification screenshot. | **No** (Software UI screenshot) |
-| 13 | `public/verify_mobile_375.png` | PNG | $375 \times 667$ | RGB | 236,256 B | Mobile browser verification screenshot. | **No** (Software UI screenshot) |
+### Core Discoveries & Forensic Findings:
+1. **Primary Foliar Disease Dataset:** Sourced from Md. Nahiduzzaman (`nahiduzzaman13/mulberry-leaf-dataset`) on Kaggle, captured in collaboration with the Bangladesh Sericulture Development Board (BSDB), Rajshahi. The archive contains **1,091 physical JPEG files** across 3 classes.
+2. **Cryptographic Duplicate Analysis:** SHA-256 cryptographic hashing uncovered **17 exact duplicate file pairs (34 files)** located entirely within `Disease Free leaves`. Deduplication reduces the true unique sample count to **1,074 images**.
+3. **Class Imbalance:** Highly skewed distribution across the 3 classes:
+   - `Leaf Rust`: 489 unique images (45.53%)
+   - `Disease Free leaves` (Healthy): 423 unique images (39.39%)
+   - `Leaf spot`: 162 unique images (15.08%)
+4. **YOLO Detection Dataset:** Sourced from `rick003/plant-disease-clean-v1` on Hugging Face (1,896 images across 17 general crop disease classes). It contains **zero mulberry images**.
+5. **Yield Dataset:** `sample_yield_data.csv` is an 80-row synthetic benchmark dataset calibrated on Central Silk Board theoretical conversion ratios.
+6. **Pathological Absence:** Powdery Mildew (*Phyllactinia corylea*) and Tukra (*Maconellicoccus hirsutus*) are **100% absent** from all local datasets.
 
 ---
 
-## 3. Required Disease Categories vs. Available Data Matrix
+## 2. Primary Foliar Pathology Dataset Audit (Kaggle BSDB Rajshahi)
 
-As mandated by agronomic guidelines from the **Central Sericultural Research & Training Institute (CSRTI)** and the **Central Silk Board (CSB)**, the planned dual-stage disease detection engine must identify the 5 primary foliar health states of Mulberry (*Morus alba*).
+### 2.1 Provenance & Taxonomic Reference
+- **Dataset Title:** Mulberry Leaf Dataset
+- **Host / Source:** Kaggle (`nahiduzzaman13/mulberry-leaf-dataset`)
+- **Origin / Partner Authority:** Mulberry germplasm gardens in Mirganj, Bagha, and Vodra, Rajshahi, Bangladesh; Bangladesh Sericulture Development Board (BSDB).
+- **Associated Literature:**
+  - Nahiduzzaman et al. (2023), *Frontiers in Plant Science* 14:1175515 (DOI: `10.3389/fpls.2023.1175515`)
+  - Abdus Salam et al. (2024), *IEEE Access* (DOI: `10.1109/ACCESS.2024.3407153`)
+- **Official License:** **CC0: Public Domain** (Confirmed via Kaggle schema.org JSON-LD metadata).
+- **Physical Extracted Location:** `SILKMITRA_DATA/02_extracted_datasets/kaggle_mulberry/Mulberry Data/`
 
-| Disease Category | Pathogen / Causal Agent | Available Images | Formats | Resolution Range | Label Availability | Bounding Box Annotations | Dataset Quality Observations | Missing Data Status |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :--- | :--- |
-| **1. Healthy Mulberry Leaf** | None (Control) | **0** | N/A | N/A | None | None | General green leaves visible in stock photos, but no isolated single-leaf samples. | **100% Missing** (Require 500+ single-leaf images) |
-| **2. Cercospora Leaf Spot** | *Cercospora moricola* | **0** | N/A | N/A | None | None | No circular brown spots or necrotic leaf samples exist in repository. | **100% Missing** (Require 500+ infected leaf images) |
-| **3. Powdery Mildew** | *Phyllactinia corylea* | **0** | N/A | N/A | None | None | No white powdery or grayish fungal patches exist in repository. | **100% Missing** (Require 500+ infected leaf images) |
-| **4. Leaf Rust** | *Cerotelium fici* | **0** | N/A | N/A | None | None | No reddish-brown pinhead pustules exist in repository. | **100% Missing** (Require 500+ infected leaf images) |
-| **5. Tukra Disease** | *Maconellicoccus hirsutus* (Mealybug) | **0** | N/A | N/A | None | None | No apical curling, crinkling, or thickened leaf samples exist in repository. | **100% Missing** (Require 500+ infected leaf images) |
+### 2.2 Forensic File Count & Cryptographic Deduplication
 
-$$\mathbf{Total\ Disease\ Images\ Found:\ 0\ /\ 2500\ Target}$$
-$$\mathbf{Total\ Bounding\ Box\ Annotations\ Found:\ 0}$$
+```mermaid
+pie title Unique vs Duplicate Files in Mulberry Dataset
+    "Unique Leaf Rust (489)" : 489
+    "Unique Healthy (423)" : 423
+    "Unique Leaf Spot (162)" : 162
+    "Duplicate Healthy (17)" : 17
+```
+
+| Class Directory Name | Raw Files on Disk | SHA-256 Unique Images | Duplicate Files Excluded | Corrupted Files |
+| :--- | :---: | :---: | :---: | :---: |
+| `Disease Free leaves` | 440 | 423 | 17 | 0 |
+| `Leaf Rust` | 489 | 489 | 0 | 0 |
+| `Leaf spot` | 162 | 162 | 0 | 0 |
+| **TOTALS** | **1,091** | **1,074** | **17** | **0** |
+
+### 2.3 Duplicate Discovery Root Cause
+The original dataset authors retained both original camera export filenames (`h.JPG`, `h (1).JPG`, `h (2).JPG`) and standardized renamed files (`Healthy_1.jpg`, `Healthy_4.jpg`, `Healthy_15.jpg`) in the same folder.
+Example SHA-256 hash match:
+- `h.JPG` $\equiv$ `Healthy_1.jpg` (`31c52c82435606d19e0feec6f1081395ee54ea9c072bfa0466432ec4283fcbc9`)
+- `h (1).JPG` $\equiv$ `Healthy_4.jpg` (`6b6e00964413e115b880dd85499f57ebbf71bc39167104b281cfc6b7ee8cfa5e`)
+
+**Anti-Leakage Mitigation:** During SVM model training (`train_svm_disease_model.py`), the 17 duplicate files were filtered using `exact_duplicates.json` before train/test splitting, guaranteeing zero train/test contamination.
+
+### 2.4 Pixel Geometry & Sensor Distribution
+All 1,091 images are 24-bit RGB JPEGs captured using Nikon/Canon DSLR cameras:
+- **Standard DSLR 24MP ($6,000 \times 4,000$ px):** 733 images (67.19%)
+- **Ultra-High Resolution 64MP ($9,280 \times 6,944$ px):** 98 images (8.98%)
+- **High Resolution 21MP ($5,328 \times 4,000$ px):** 62 images (5.68%)
+- **Other High-Res / Macro Crops:** 198 images (18.15%)
+- **Readability:** 100% of images opened cleanly via Pillow with zero header truncation.
+
+### 2.5 Pathological Quality of the Images
+Visual inspection of contact sheets (`SILKMITRA_DATA/03_dataset_inspection/`) reveals:
+- **Healthy Leaves:** Intact green lamina, clear venation, natural gloss. Photographed against diverse backgrounds (soil, vegetation, neutral background cards).
+- **Leaf Rust (*Cerotelium fici*):** Characteristic yellow-brown uredinial pustules visible across abaxial (underside) surfaces, accompanied by chlorotic discoloration on adaxial surfaces.
+- **Leaf Spot (*Cercospora moricola*):** Distinct circular to irregular brown necrotic spots with dark borders and pale centers.
 
 ---
 
-## 4. Dataset Quality & Forensic Evaluation of Existing Assets
+## 3. YOLOv8 Foliar Object Detection Dataset Audit
 
-1. **Format Integrity:** All 13 existing files are valid JPEG and PNG files with intact headers and uncorrupted byte structures.
-2. **Context Incompatibility:**
-   * 8 files are UI testing screenshots of the web application. Feeding screenshots into an agronomic computer vision model would induce severe feature noise.
-   * 5 files are illustrative lifestyle images of sericulture operations. In `silkworms-feeding-tray.jpg`, silkworms dominate 70% of the pixel area. In `mulberry-garden-hero.jpg`, depth of field blurs background foliage. None of these images represent standardized agricultural diagnostic samples.
-3. **Absence of Standard Diagnostic Protocols:**
-   * Standard plant pathology imaging requires a single leaf placed flat against a neutral background (white, gray, or natural soil), uniform diffuse illumination, and perpendicular camera angle ($90^\circ$ top-down).
-   * Zero images in the repository meet these diagnostic imaging criteria.
-4. **Data Protection Compliance:**
-   * All original 13 images remain untouched in `public/` and `public/images/`. No images were deleted, modified, or overwritten during this inspection.
+### 3.1 Dataset Specification
+- **Dataset Source:** `rick003/plant-disease-clean-v1` (Hugging Face)
+- **License:** **CC BY 4.0** (Creative Commons Attribution 4.0)
+- **Local Location:** `SILKMITRA_DATA/02_extracted_datasets/yolo_plant_disease/dataset/`
+- **Total Images:** 1,896 normalized $640 \times 640$ images
+- **Total Bounding Box Label Files:** 1,896 YOLO `.txt` files
+- **Split Distribution:**
+  - Train: 1,328 images (70.0%)
+  - Validation: 284 images (15.0%)
+  - Held-out Test: 284 images (15.0%)
+
+### 3.2 Class Breakdown (17 Agricultural Classes)
+The dataset includes bounding boxes for 17 general crop pathologies:
+- **Apple:** Scab Leaf, Rust Leaf
+- **Bell Pepper:** Leaf Spot
+- **Corn:** Gray Leaf Spot, Leaf Blight, Rust Leaf
+- **Potato:** Early Blight, Late Blight
+- **Squash:** Powdery Mildew Leaf
+- **Tomato:** Early Blight, Septoria Leaf Spot, Bacterial Spot, Late Blight, Mosaic Virus, Yellow Virus, Mold Leaf
+- **Grape:** Black Rot
+
+### 3.3 Critical Scientific Finding
+> [!CRITICAL]
+> **No Mulberry Ground-Truth:** The YOLO dataset does not contain mulberry leaves. In SILKMITRA AI, the YOLO model acts strictly as a generic foliar feature/spot region detector. Bounding boxes represent visual candidate regions, but cannot identify mulberry pathogens without the Stage 2 SVM classifier.
 
 ---
 
-## 5. Non-Image Data Files Audit
+## 4. Yield Prediction Dataset Audit
 
-1. `backend/app/data/sample_yield_data.csv`:
-   * **Size:** 2,602 bytes | 81 rows (1 header + 80 data points).
-   * **Schema:** `mulberry_leaf_quantity_kg`, `rearing_space_sqft`, `leaf_freshness_index`, `temperature_c`, `humidity_pct`, `breed_bivoltine`, `cocoon_yield_kg`.
-   * **Role:** Valid benchmark data used exclusively by `backend/app/ml/train_yield_model.py`.
-2. `backend/app/ml/yield_model.joblib`:
-   * **Size:** 514,561 bytes.
-   * **Role:** Trained Scikit-Learn `RandomForestRegressor` for cocoon harvest forecasting ($R^2 = 0.9609$).
-3. `backend/app/ml/yield_model_meta.json`:
-   * **Size:** 1,867 bytes.
-   * **Role:** Model metadata, hyperparameters, and feature importance dictionary.
+### 4.1 Specification
+- **File:** `backend/app/data/sample_yield_data.csv`
+- **Total Records:** 80 rows $\times$ 7 columns
+- **Provenance:** Central Silk Board sericulture benchmarks synthetic calibration dataset
+- **Data Status:** **Synthetic Benchmark Data**
+
+### 4.2 Attribute Definitions & Statistical Summary
+
+| Attribute | Data Type | Physical Meaning | Min | Mean | Max |
+|---|:---:|---|:---:|:---:|:---:|
+| `mulberry_leaf_quantity_kg` | Float | Total available leaf biomass | 450.0 | 1,180.6 | 2,000.0 |
+| `rearing_space_sqft` | Float | 5th instar tray bed floor area | 180.0 | 499.4 | 880.0 |
+| `leaf_freshness_index` | Float | Moisture & freshness index | 0.70 | 0.85 | 0.96 |
+| `temperature_c` | Float | Rearing room temperature | 23.5 | 26.0 | 30.2 |
+| `humidity_pct` | Float | Relative humidity | 59.0 | 74.8 | 87.0 |
+| `breed_bivoltine` | Integer | Breed flag (0=Crossbreed, 1=Bivoltine) | 0 | 0.45 | 1 |
+| `cocoon_yield_kg` | Float | Fresh green cocoon harvest | 26.5 | 82.2 | 159.0 |
+
+### 4.3 Scientific Assessment of Yield Data
+The dataset represents theoretical biological yields based on standard conversion factors (approx. 6.8–7.5 kg cocoons per 100 kg leaf for Crossbreed, and 7.8–8.8 kg per 100 kg leaf for Bivoltine). While statistically consistent, it does not represent empirical field trials across heterogeneous farm soils, microclimates, and management practices.
 
 ---
 
-## 6. Audit Conclusion & Recommendations
+## 5. Investigation of Missing Diseases (Powdery Mildew & Tukra)
 
-The SILKMITRA AI repository currently contains **zero training data, zero validation data, zero testing data, and zero annotations** for mulberry leaf disease detection.
+### 5.1 Taxonomic Description & Sericultural Importance
+1. **Powdery Mildew (*Phyllactinia corylea* [Pers.] Karst):**
+   - Symptoms: White, powdery fungal patches on the lower leaf surface, turning leaves yellow, coarse, and unpalatable.
+   - Severity: Major winter and autumn disease in Karnataka, Andhra Pradesh, and Tamil Nadu. Feeding mildewed leaves severely reduces silkworm cocoon weight and silk content.
+2. **Tukra (Mealybug Infestation — *Maconellicoccus hirsutus* [Green]):**
+   - Symptoms: Apical leaves become severely curled, crinkled, and dark green with flattened stems.
+   - Severity: Widespread pest-induced pathology across South Indian sericulture tracts.
 
-Proceeding to train YOLO or SVM at this juncture is **technically impossible without first sourcing and preparing an authentic mulberry foliar disease dataset**. Sourcing must occur from authenticated agricultural repositories (CSRTI Mysore / ICAR / Kaggle PlantVillage Mulberry subset) before entering Step 2.
+### 5.2 Local Availability Status
+- **Audit Verification:** We searched the entire workspace for files matching `*mildew*`, `*tukra*`, or `*powdery*`.
+- **Finding:** **ZERO images exist locally.**
+- **Consequence:** The current vision model has never observed Powdery Mildew or Tukra. If a farmer uploads a leaf infected with Tukra or Powdery Mildew, the SVM model will force-classify it into one of the 3 available classes (`Healthy`, `Leaf Rust`, or `Leaf Spot`).
+
+---
+
+## 6. Summary of Dataset Limitations & Recommendations
+
+1. **Mulberry YOLO Dataset Need:** Annotate at least 500 genuine mulberry leaf images with bounding boxes for *Cerotelium fici* and *Cercospora moricola* lesions to replace the generic crop YOLO model.
+2. **Dataset Expansion for Tukra and Mildew:** Collect and certify at least 200 field images each of Powdery Mildew and Tukra from CSRTI Mysore or local Karnataka sericulture farms.
+3. **Empirical Yield Trials:** Replace the 80-row synthetic yield dataset with multi-season harvest logs collected from commercial cocoon producers in Mandya, Ramanagara, and Baramati.
