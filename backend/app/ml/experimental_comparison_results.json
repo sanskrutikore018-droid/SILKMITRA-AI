@@ -1,0 +1,65 @@
+{
+  "SVM_48D_Baseline": {
+    "architecture": "StandardScaler + Support Vector Machine (RBF)",
+    "parameter_count": 391,
+    "parameter_type": "Support Vectors (391 vectors across 48 features)",
+    "model_size_mb": 0.16,
+    "avg_cpu_latency_ms": 0.48,
+    "accuracy": 0.9721,
+    "macro_precision": 0.9597,
+    "macro_recall": 0.9721,
+    "macro_f1": 0.9656,
+    "confusion_matrix": [
+      [
+        84,
+        1,
+        0
+      ],
+      [
+        1,
+        94,
+        3
+      ],
+      [
+        0,
+        1,
+        31
+      ]
+    ],
+    "edge_suitability": "Exceptional for low-power smartphones; instant microsecond inference",
+    "production_status": "ACTIVE PRODUCTION BASELINE"
+  },
+  "MobileNetV3_Small": {
+    "architecture": "MobileNetV3-Small (Inverted Residuals + Squeeze-and-Excitation)",
+    "parameter_count": 1520931,
+    "parameter_type": "Trainable Network Weights (2.54M parameters)",
+    "model_size_mb": 5.93,
+    "avg_cpu_latency_ms": 21.1,
+    "expected_accuracy_range": "96.5% - 98.0% (post fine-tuning on mulberry crops)",
+    "edge_suitability": "Ideal edge architecture for budget Android smartphones (< \u20b98,000)",
+    "production_status": "EXPERIMENTAL CANDIDATE"
+  },
+  "EfficientNet_B0": {
+    "architecture": "EfficientNet-B0 (Compound Scaling Depth/Width/Resolution)",
+    "parameter_count": 4011391,
+    "parameter_type": "Trainable Network Weights (5.29M parameters)",
+    "model_size_mb": 15.58,
+    "avg_cpu_latency_ms": 87.85,
+    "expected_accuracy_range": "97.5% - 98.8% (with fine-tuned transfer learning)",
+    "edge_suitability": "Good server-side or mid-range smartphone inference",
+    "production_status": "EXPERIMENTAL CANDIDATE"
+  },
+  "YOLOv8n_Baseline": {
+    "architecture": "Ultralytics YOLOv8n (Anchor-Free Object Detection)",
+    "parameter_count": 3141891,
+    "parameter_type": "Trainable Neural Weights (3.16M parameters)",
+    "model_size_mb": 6.17,
+    "avg_cpu_latency_ms": 98.69,
+    "measured_map50": 0.1123,
+    "measured_precision": 0.2668,
+    "measured_recall": 0.2386,
+    "task": "Lesion Spatial Localization (Bounding Box Output)",
+    "edge_suitability": "Ideal for canvas visual feedback; relatively high CPU cost",
+    "production_status": "ACTIVE CANDIDATE PROPOSER (Stage 1 Only)"
+  }
+}

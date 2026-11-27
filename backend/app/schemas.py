@@ -152,3 +152,40 @@ class RecommendationResponse(BaseModel):
     why_this_recommendation: List[str]
     climate_advisory: Optional[str] = None
     limitations: List[str]
+
+# --- Real Agricultural Data Collection & Expert Verification Schemas ---
+class CollectedSampleRecord(BaseModel):
+    sample_id: str = Field(description="Unique identifier for the collected sample (e.g. SMPL_a1b2c3d4)")
+    filename: str = Field(description="Stored filename on server disk")
+    farmer_reported_label: str = Field(description="Farmer-reported observation ('Healthy', 'Leaf Rust', 'Cercospora Leaf Spot', 'Powdery Mildew', 'Tukra-associated symptoms', 'Unknown')")
+    mulberry_variety: Optional[str] = Field("Unknown", description="Mulberry botanical variety (e.g., 'V1', 'S36', 'Kanva-2', 'G4', 'Unknown')")
+    district: str = Field(description="Privacy-preserving location at District / Taluk level (no raw GPS coordinates)")
+    collection_date: str = Field(description="Date of collection in YYYY-MM-DD format")
+    weather_condition: Optional[str] = Field(None, description="Observed weather during sample plucking")
+    image_source: str = Field("Farmer Mobile Camera", description="Capture mode: 'Farmer Mobile Camera', 'Extension Survey', 'Research Plot'")
+    consent_given: bool = Field(True, description="Farmer provided consent for non-commercial research use")
+    expert_verification_status: str = Field("pending_review", description="'pending_review', 'verified_by_expert', 'disputed', 'rejected'")
+    verified_label: Optional[str] = Field(None, description="Clinical disease or symptom label assigned by verified pathologist")
+    expert_id: Optional[str] = Field(None, description="Identifier of the reviewing sericulture extension officer or pathologist")
+    expert_notes: Optional[str] = Field(None, description="Agronomic findings and advisory rationale from expert")
+    verification_date: Optional[str] = Field(None, description="Timestamp of expert review")
+
+class SampleSubmissionResponse(BaseModel):
+    success: bool
+    sample_id: str
+    message: str
+    record: CollectedSampleRecord
+
+class ExpertVerificationRequest(BaseModel):
+    sample_id: str
+    expert_id: str = Field(description="Authorized Sericulture Extension Officer (SEO) or Plant Pathologist ID")
+    verified_label: str = Field(description="Confirmed diagnosis ('Healthy', 'Leaf Rust', 'Cercospora Leaf Spot', 'Powdery Mildew', 'Tukra-associated symptoms', 'Non-Mulberry Leaf', 'Unusable Image')")
+    expert_notes: str = Field(description="Detailed microscopic or morphological observations")
+    status: str = Field("verified_by_expert", description="'verified_by_expert' or 'rejected'")
+
+class ExpertVerificationResponse(BaseModel):
+    success: bool
+    sample_id: str
+    message: str
+    updated_record: CollectedSampleRecord
+

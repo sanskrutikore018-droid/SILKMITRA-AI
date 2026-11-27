@@ -5,7 +5,7 @@ Provides Leaf Analysis, Climate Data, Yield Prediction, and Explainable Rearing 
 """
 import logging
 from typing import Optional
-from fastapi import FastAPI, UploadFile, File, Query, HTTPException, status, Request
+from fastapi import FastAPI, UploadFile, File, Query, HTTPException, status, Request, Form
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
@@ -17,13 +17,18 @@ from app.schemas import (
     YieldPredictionRequest,
     YieldPredictionResponse,
     RecommendationRequest,
-    RecommendationResponse
+    RecommendationResponse,
+    CollectedSampleRecord,
+    SampleSubmissionResponse,
+    ExpertVerificationRequest,
+    ExpertVerificationResponse
 )
 from app.services.image_service import validate_and_load_image
 from app.services.leaf_analysis import process_leaf_image
 from app.services.climate_service import get_climate_data
 from app.services.yield_prediction import predict_silk_yield
 from app.services.recommendation import generate_rearing_recommendation
+from app.services.data_collection_service import submit_farmer_sample, list_samples, verify_sample_by_expert
 from app.ml.model_loader import is_model_available
 from app.ml.disease_model_loader import is_disease_model_available
 from app.ml.yolo_detector import is_yolo_model_available
@@ -141,6 +146,56 @@ async def get_recommendation(request: RecommendationRequest):
     Calculates explainable silkworm rearing capacity (in DFLs and larvae count) and highlights limiting constraints.
     """
     return generate_rearing_recommendation(request)
+
+# --- 6. Real Agricultural Data Collection Endpoints ---
+@app.post("/api/v1/farmer/collect-sample", response_model=SampleSubmissionResponse, tags=["Agricultural Data Collection"])
+async def collect_sample(
+    file: UploadFile = File(...),
+    farmer_reported_label: str = Form(...),
+    district: str = Form(...),
+    mulberry_variety: Optional[str] = Form("Unknown"),
+    weather_condition: Optional[str] = Form(None),
+    image_source: str = Form("Farmer Mobile Camera"),
+    consent_given: bool = Form(True)
+):
+    """
+    Collects a farmer leaf photograph with privacy-preserving metadata (District level, stripped EXIF).
+    Queues sample for expert plant pathologist review.
+    """
+    contents = await file.read()
+    pil_img, val_result = validate_and_load_image(file, contents)
+    return submit_farmer_sample(
+        image_bytes=contents,
+        farmer_reported_label=farmer_reported_label,
+        district=district,
+        mulberry_variety=mulberry_variety,
+        weather_condition=weather_condition,
+        image_source=image_source,
+        consent_given=consent_given
+    )
+
+@app.get("/api/v1/expert/samples", response_model=list[CollectedSampleRecord], tags=["Expert Pathologist Verification"])
+async def get_collected_samples(status_filter: Optional[str] = Query(None, description="'pending_review', 'verified_by_expert', 'rejected'")):
+    """
+    Returns list of collected farmer samples for review by certified sericulture extension officers.
+    """
+    return list_samples(status_filter=status_filter)
+
+@app.post("/api/v1/expert/verify-sample", response_model=ExpertVerificationResponse, tags=["Expert Pathologist Verification"])
+async def verify_sample(request: ExpertVerificationRequest):
+    """
+    Allows a verified plant pathologist to certify the diagnosis, add notes, and approve the sample.
+    """
+    try:
+        return verify_sample_by_expert(
+            sample_id=request.sample_id,
+            expert_id=request.expert_id,
+            verified_label=request.verified_label,
+            expert_notes=request.expert_notes,
+            status=request.status
+        )
+    except ValueError as e:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
 
 if __name__ == "__main__":
     import uvicorn
