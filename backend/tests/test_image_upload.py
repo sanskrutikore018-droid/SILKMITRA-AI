@@ -53,7 +53,9 @@ def test_disease_detection_endpoint():
     assert data["success"] is True
     assert "disease_diagnosis" in data
     assert data["disease_diagnosis"] is not None
-    assert data["disease_diagnosis"]["predicted_class"] in ["Healthy", "Leaf Rust", "Leaf Spot"]
+    assert data["disease_diagnosis"]["predicted_class"] in ["Healthy", "Leaf Rust", "Leaf Spot", "Uncertain / Inconclusive"]
+    assert "known_limitations" in data["disease_diagnosis"]
+    assert len(data["disease_diagnosis"]["known_limitations"]) > 0
 
 def test_yolo_detection_in_leaf_analysis():
     img_bytes = create_test_image(color=(35, 175, 45), size=(120, 120), format="JPEG")

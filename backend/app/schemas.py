@@ -39,16 +39,23 @@ class DominantColor(BaseModel):
     percentage: float
 
 class DiseaseDiagnosis(BaseModel):
-    predicted_class: str = Field(description="'Healthy', 'Leaf Rust', or 'Leaf Spot'")
-    confidence_score: float = Field(description="Prediction probability (0.0 to 1.0)")
+    predicted_class: str = Field(description="'Healthy', 'Leaf Rust', 'Leaf Spot', or 'Uncertain / Inconclusive'")
+    predicted_condition: Optional[str] = Field(None, description="Detailed diagnostic condition")
+    confidence_score: float = Field(description="Prediction probability (0.0 to 1.0) indicating feature similarity, not guaranteed accuracy")
     is_healthy: bool
-    pathogen: str = Field(description="Causal organism or botanical classification")
+    is_uncertain: bool = False
+    pathogen: str = Field(description="Causal organism or botanical description")
+    visible_symptom_information: Optional[str] = Field(None, description="Explainable visual features and reflectance findings")
     advisory_status: str
     treatment_action: str
     safe_for_silkworms: bool
     class_probabilities: Dict[str, float]
+    model_name: str = "Support Vector Machine (RBF Kernel, 48-D Features)"
+    model_version: str = "v1.1-curated"
     model_architecture: str = "Support Vector Machine (RBF Kernel, 48-D Features)"
     model_accuracy: float = 0.9721
+    known_limitations: List[str] = []
+    recommended_next_action: Optional[str] = None
 
 class YoloLesionDetection(BaseModel):
     model_available: bool = False
@@ -88,6 +95,10 @@ class RearingSuitability(BaseModel):
     advisory_notes: List[str]
     optimal_temperature_range: str = "23°C - 28°C (Ideal ~25°C)"
     optimal_humidity_range: str = "70% - 85% (Chawki 80-85%, Late age 70-75%)"
+    microclimate_disclaimer: str = "Regional outdoor ambient conditions. Indoor rearing room microclimate (temperature, airflow, humidity) differs and requires active rearing house management."
+    chawki_recommendation: str = "Chawki (1st & 2nd instar): Requires 26-28°C and 80-85% RH. Protect tender chopped leaves with paraffin paper."
+    late_age_recommendation: str = "Late Age (4th & 5th instar): Requires 24-26°C and 70-75% RH. Ensure cross-ventilation to remove bed moisture and metabolic heat."
+    rapid_drying_risk: bool = Field(False, description="True if ambient humidity is <60%, causing rapid mulberry leaf desiccation")
 
 class ClimateData(BaseModel):
     location_name: str
@@ -102,6 +113,7 @@ class ClimateData(BaseModel):
     retrieval_time: str
     is_sample_data: bool
     rearing_suitability: RearingSuitability
+    microclimate_disclaimer: Optional[str] = "Regional outdoor ambient readings. Silkworm rearing rooms require microclimate regulation."
 
 class ClimateResponse(BaseModel):
     success: bool
@@ -117,6 +129,8 @@ class YieldPredictionRequest(BaseModel):
     temperature_c: Optional[float] = Field(25.0, ge=10.0, le=45.0, description="Rearing room temperature in °C")
     humidity_pct: Optional[float] = Field(75.0, ge=20.0, le=100.0, description="Rearing room relative humidity in %")
     silkworm_breed: Optional[str] = Field("Crossbreed (PM x CSR2)", description="Silkworm hybrid breed")
+    rearing_season: Optional[str] = Field("General", description="Agricultural season (e.g., 'Kharif', 'Rabi', 'Summer')")
+    dfl_count: Optional[int] = Field(None, description="Actual or planned DFL count")
 
 class YieldPredictionResponse(BaseModel):
     success: bool
@@ -127,8 +141,9 @@ class YieldPredictionResponse(BaseModel):
     model_name: str
     model_status: str
     evaluation_metrics: Optional[Dict[str, Any]] = None
+    linear_regression_comparison: Optional[Dict[str, Any]] = None
     features_used: Dict[str, Any]
-    disclaimer: str
+    disclaimer: str = "Experimental yield estimate – not validated on real farm production records."
     limitations: List[str]
 
 # --- Rearing Recommendation Schemas ---
@@ -138,13 +153,18 @@ class RecommendationRequest(BaseModel):
     temperature_c: Optional[float] = Field(None, ge=10.0, le=45.0, description="Ambient or rearing temperature in °C")
     humidity_pct: Optional[float] = Field(None, ge=20.0, le=100.0, description="Ambient or rearing humidity %")
     leaf_coverage_ratio: Optional[float] = Field(None, ge=0.0, le=1.0, description="Calculated greenness ratio from image")
-    target_breed: Optional[str] = Field("Crossbreed (PM x CSR2)", description="Intended breed")
+    target_breed: Optional[str] = Field("Crossbreed (PM x CSR2)", description="Intended breed: 'Crossbreed (PM x CSR2)' or 'Bivoltine Double Hybrid (CSR2 x CSR4)'")
 
 class RecommendationResponse(BaseModel):
     success: bool
     status: str
     recommended_capacity_dfls: Optional[int] = Field(None, description="Recommended Disease-Free Layings (DFLs)")
     estimated_larvae_count: Optional[int] = Field(None, description="Approximate larvae count (~45,000 per 100 DFLs)")
+    breed_used: Optional[str] = "Crossbreed (PM x CSR2)"
+    leaf_norm_per_dfl_kg: Optional[float] = 11.5
+    space_norm_per_dfl_sqft: Optional[float] = 4.5
+    chawki_leaf_kg: Optional[float] = Field(None, description="Chawki stage (1st-2nd instar) feed requirement (~4% of total leaf)")
+    late_age_leaf_kg: Optional[float] = Field(None, description="Late age stage (4th-5th instar) feed requirement (~87% of total leaf)")
     suggested_action: str
     primary_bottleneck: str
     inputs_used: Dict[str, Any]
@@ -152,6 +172,34 @@ class RecommendationResponse(BaseModel):
     why_this_recommendation: List[str]
     climate_advisory: Optional[str] = None
     limitations: List[str]
+
+# --- Verified Sericulture Knowledge Base Schemas ---
+class SericultureKnowledgeItem(BaseModel):
+    topic_id: str
+    title: str
+    category: str
+    summary: str
+    scientific_rationale: str
+    recommended_practice: str
+    official_sources: List[str]
+    csb_bulletin_reference: Optional[str] = None
+
+class KnowledgeBaseResponse(BaseModel):
+    total_topics: int
+    topics: List[SericultureKnowledgeItem]
+
+# --- Anonymous Farmer History Schemas ---
+class FarmerSessionRecord(BaseModel):
+    session_id: str
+    timestamp: str
+    session_type: str = Field(description="'leaf_diagnosis', 'rearing_recommendation', 'yield_estimate'")
+    inputs_summary: Dict[str, Any]
+    outcome_summary: Dict[str, Any]
+    notes: Optional[str] = None
+
+class FarmerHistoryResponse(BaseModel):
+    total_records: int
+    sessions: List[FarmerSessionRecord]
 
 # --- Real Agricultural Data Collection & Expert Verification Schemas ---
 class CollectedSampleRecord(BaseModel):

@@ -108,6 +108,32 @@ export default function ClimateCard({ climateResult, t: propT }) {
         {rearing_suitability && getStatusChip(rearing_suitability.status)}
       </div>
 
+      {/* Rapid Leaf Desiccation Risk Banner */}
+      {rearing_suitability && rearing_suitability.rapid_drying_risk && (
+        <div
+          style={{
+            padding: '12px 18px',
+            background: 'rgba(239, 68, 68, 0.2)',
+            border: '1.5px solid #EF4444',
+            borderRadius: 'var(--radius-sm)',
+            marginBottom: '18px',
+            color: '#FEE2E2',
+            fontSize: '0.86rem',
+            lineHeight: 1.5,
+            display: 'flex',
+            alignItems: 'center',
+            gap: '12px'
+          }}
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#EF4444" strokeWidth="2.5">
+            <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+          </svg>
+          <div>
+            <strong>CRITICAL RAPID DRYING WARNING:</strong> Ambient relative humidity is below 60%. Freshly harvested mulberry leaves will wither within 1-2 hours. Cover beds with paraffin paper and hang moist gunny bags immediately!
+          </div>
+        </div>
+      )}
+
       {/* Main Meteorological Grid */}
       <div
         style={{
@@ -237,7 +263,8 @@ export default function ClimateCard({ climateResult, t: propT }) {
             padding: '16px 20px',
             background: 'rgba(23, 77, 53, 0.45)',
             borderRadius: 'var(--radius-sm)',
-            border: '1px solid rgba(164, 212, 154, 0.3)'
+            border: '1px solid rgba(164, 212, 154, 0.3)',
+            marginBottom: '16px'
           }}
         >
           <div style={{ fontSize: '0.86rem', fontWeight: 700, color: '#FAF8F0', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -257,8 +284,52 @@ export default function ClimateCard({ climateResult, t: propT }) {
               </li>
             ))}
           </ul>
+
+          {/* Instar Differentiation Guidance */}
+          <div
+            style={{
+              marginTop: '12px',
+              paddingTop: '12px',
+              borderTop: '1px solid rgba(164, 212, 154, 0.2)',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+              gap: '10px'
+            }}
+          >
+            <div style={{ background: 'rgba(0, 0, 0, 0.25)', padding: '10px 14px', borderRadius: '6px' }}>
+              <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#81C784', textTransform: 'uppercase' }}>
+                Chawki (1st & 2nd Instar)
+              </div>
+              <div style={{ fontSize: '0.8rem', color: '#FAF8F0', marginTop: '2px' }}>
+                {rearing_suitability.chawki_recommendation || "26-28°C • 80-85% RH (Tender chopped leaves under paraffin paper)"}
+              </div>
+            </div>
+            <div style={{ background: 'rgba(0, 0, 0, 0.25)', padding: '10px 14px', borderRadius: '6px' }}>
+              <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#64B5F6', textTransform: 'uppercase' }}>
+                Late Age (4th & 5th Instar)
+              </div>
+              <div style={{ fontSize: '0.8rem', color: '#FAF8F0', marginTop: '2px' }}>
+                {rearing_suitability.late_age_recommendation || "24-26°C • 70-75% RH (Whole shoots with active cross-ventilation)"}
+              </div>
+            </div>
+          </div>
         </div>
       )}
+
+      {/* Explicit Outdoor vs Indoor Rearing Room Disclaimer */}
+      <div
+        style={{
+          padding: '10px 14px',
+          background: 'rgba(0, 0, 0, 0.25)',
+          borderRadius: '6px',
+          fontSize: '0.76rem',
+          color: '#A4D49A',
+          lineHeight: 1.45,
+          border: '1px solid rgba(164, 212, 154, 0.15)'
+        }}
+      >
+        <strong>Outdoor Ambient vs Rearing House Note:</strong> Readings reflect regional meteorological observations. Inside the silkworm rearing house, microclimate must be proactively regulated using air circulation, wet gunny curtains, or room warmers to match instar thresholds.
+      </div>
 
       <div style={{ fontSize: '0.74rem', color: '#A4D49A', marginTop: '14px', textAlign: 'right' }}>
         {t?.climateSection?.liveTimestamp || "Live Meteorological Feed • Timestamp:"} {retrieval_time}

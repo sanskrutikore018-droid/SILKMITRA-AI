@@ -152,3 +152,49 @@ export async function fetchRecommendations(payload) {
 
   return data;
 }
+
+/**
+ * 6. Verified Sericulture Knowledge Base
+ */
+export async function fetchKnowledgeTopics({ category, search } = {}) {
+  const params = new URLSearchParams();
+  if (category) params.append("category", category);
+  if (search) params.append("search", search);
+  const qs = params.toString() ? `?${params.toString()}` : "";
+
+  const res = await fetchWithTimeout(`${activeApiBaseUrl}/api/v1/knowledge${qs}`, {}, 8000);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.detail || `Knowledge service error (${res.status})`);
+  return data;
+}
+
+/**
+ * 7. Submit Field Leaf Sample for Pathologist Review
+ */
+export async function submitFieldSample(formData) {
+  const res = await fetchWithTimeout(`${activeApiBaseUrl}/api/v1/farmer/collect-sample`, {
+    method: "POST",
+    body: formData,
+  }, 15000);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.detail || `Collection error (${res.status})`);
+  return data;
+}
+
+/**
+ * 8. Anonymous Farmer History Tracking
+ */
+export async function recordFarmerHistory({ session_type, inputs_summary, outcome_summary, notes }) {
+  const formData = new FormData();
+  formData.append("session_type", session_type);
+  formData.append("inputs_summary_json", JSON.stringify(inputs_summary));
+  formData.append("outcome_summary_json", JSON.stringify(outcome_summary));
+  if (notes) formData.append("notes", notes);
+
+  const res = await fetchWithTimeout(`${activeApiBaseUrl}/api/v1/farmer/history`, {
+    method: "POST",
+    body: formData,
+  }, 8000);
+  const data = await res.json();
+  return data;
+}

@@ -30,7 +30,7 @@ def test_valid_yield_prediction():
     assert data["success"] is True
     assert data["estimated_cocoon_yield_kg"] > 0
     assert data["units"] == "kg fresh green cocoons"
-    assert "DEMO MODEL" in data["disclaimer"]
+    assert "Experimental" in data["disclaimer"] or "DEMO" in data["disclaimer"]
     assert "evaluation_metrics" in data
     assert data["evaluation_metrics"]["held_out_mae_kg"] is not None
     assert data["yield_range_min_kg"] <= data["estimated_cocoon_yield_kg"] <= data["yield_range_max_kg"]

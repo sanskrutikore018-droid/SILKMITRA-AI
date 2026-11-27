@@ -1,0 +1,107 @@
+[
+  {
+    "topic_id": "pathology_leaf_rust",
+    "title": "Mulberry Leaf Rust (Cerotelium fici)",
+    "category": "Mulberry Pathology",
+    "summary": "Foliar fungal disease characterized by minute brownish-yellow pustules on the lower (abaxial) leaf surface, leading to premature leaf drop and moisture loss.",
+    "scientific_rationale": "Cerotelium fici Cast. predominantly infects mature and senescing leaves during post-monsoon and winter months (October to February). Rust-affected leaves lose up to 35% moisture content and display elevated tannins, making them unpalatable and biologically hazardous for silkworms, leading to delayed development and low shell ratio.",
+    "recommended_practice": "1. Prune affected branches and dispose of fallen debris. 2. Spray 0.2% Mancozeb (Dithane M-45) or 0.2% Carbendazim (Bavistin 50 WP) on both leaf surfaces. 3. Observe mandatory safe waiting period of 5-7 days before harvesting foliage for silkworms.",
+    "official_sources": [
+      "Central Silk Board (CSB) Pamphlet No. 42: Foliar Diseases of Mulberry and their Management",
+      "Central Sericultural Research & Training Institute (CSRTI), Mysuru, Technical Bulletin 2018",
+      "Govindaiah et al. (1989), 'Host-pathogen interaction in Cerotelium fici infecting Morus alba', Indian Journal of Sericulture"
+    ],
+    "csb_bulletin_reference": "CSB/CSRTI-M/EXT-PUB/2018/03"
+  },
+  {
+    "topic_id": "pathology_leaf_spot",
+    "title": "Cercospora Leaf Spot (Cercospora moricola)",
+    "category": "Mulberry Pathology",
+    "summary": "Ascomycete fungal disease presenting as circular to irregular brownish-black necrotic lesions with chlorotic halos, merging under humid conditions to cause shot-hole appearance.",
+    "scientific_rationale": "Cercospora moricola Cooke thrives at 24-28°C and >80% RH during the rainy season. Conidia germinate on leaf surfaces, penetrating stomata. Infection degrades leaf protein content from ~21% to below 14%, directly depressing silkworm silk gland fibroin synthesis.",
+    "recommended_practice": "1. Improve plantation drainage and widen spacing for cross-ventilation. 2. Foliar spray 0.1% Carbendazim (Bavistin) or 0.2% Chlorothalonil (Kavach). 3. Strictly adhere to 5-day safe waiting period before feeding leaves to silkworm larvae.",
+    "official_sources": [
+      "CSRTI Mysuru Manual on Sericulture Pest and Disease Management, 2020",
+      "Dandin, S.B., & Giridhar, K. (2014), Handbook of Sericulture Technologies, Central Silk Board, Bengaluru"
+    ],
+    "csb_bulletin_reference": "CSB/TECH-BULLETIN/2020/07"
+  },
+  {
+    "topic_id": "pathology_powdery_mildew",
+    "title": "Powdery Mildew (Phyllactinia corylea)",
+    "category": "Mulberry Pathology",
+    "summary": "Obligate ectophytic fungal disease coating the abaxial (lower) surface of mulberry leaves with white powdery flour-like patches of mycelia and conidiophores.",
+    "scientific_rationale": "Phyllactinia corylea (Pers.) Karst. infects foliage during cool, humid winter months. As mycelia proliferate, leaves turn yellow, leathery, and dry prematurely. Feeding mildew-infected leaves induces flacherie and digestive tract dysfunction in late-age silkworms.",
+    "recommended_practice": "1. Spray 0.2% wettable sulfur (Sulfex) or 0.1% Dinocap (Karathane). 2. Observe 7-10 days waiting period after spray. 3. Alternatively, release or promote predatory ladybird beetles (Cryptolaemus montrouzieri) in integrated pest schemes.",
+    "official_sources": [
+      "Central Silk Board Monograph on Mulberry Protection, 2019",
+      "Qadri, S.M.H. et al. (2012), 'Epidemiology and management of powdery mildew in mulberry', Journal of Sericulture & Technology"
+    ],
+    "csb_bulletin_reference": "CSB/CSRTI/PATH-09"
+  },
+  {
+    "topic_id": "pest_tukra_mealybug",
+    "title": "Tukra / Pink Mealybug (Maconellicoccus hirsutus)",
+    "category": "Insect Pests & Vector Symptoms",
+    "summary": "Apical leaf curling, flattening, and rosette malformation caused by salivary phytotoxins injected by the pink mealybug, NOT by a foliar fungal pathogen.",
+    "scientific_rationale": "Maconellicoccus hirsutus (Green) feeds on shoot apical buds. Its salivary toxins cause severe cell hypertrophy and hyperchromatism, leading to leaf curling ('Tukra'). Leaves develop brittle dark green appearance with depleted sugar and crude protein. Feeding Tukra-affected leaves reduces cocoon shell ratio and increases mortality.",
+    "recommended_practice": "1. Clip and burn infested apical shoots in polythene bags. 2. Spray 0.05% Dichlorvos (DDVP 76% EC) with 0.5% soap solution. 3. Observe 7-day safe waiting period. 4. Release biological predator Scymnus coccivora or Cryptolaemus montrouzieri ladybird beetles at 250 pairs/acre.",
+    "official_sources": [
+      "Central Silk Board Technical Advisory Note: Management of Tukra Mealybug in Mulberry, 2021",
+      "Manjunatha, D. et al. (2003), 'Tukra disease in mulberry: etiology and integrated management', Indian Journal of Sericulture"
+    ],
+    "csb_bulletin_reference": "CSB/PEST-ADV/2021/02"
+  },
+  {
+    "topic_id": "rearing_chawki_management",
+    "title": "Chawki (Young Age Silkworm) Microclimate & Feeding",
+    "category": "Silkworm Rearing Practices",
+    "summary": "Scientific management of 1st and 2nd instar silkworms requiring high temperature (26-28°C), high humidity (80-85% RH), and succulent chopped leaves.",
+    "scientific_rationale": "Chawki worms have thin cuticles and rapidly lose body water in low humidity. Tender leaves with >75% moisture content are essential. Underfeeding or desiccation at chawki stage leads to unequal growth, extended instars, and vulnerability to viral cytoplasmic polyhedrosis.",
+    "recommended_practice": "1. Maintain 26-28°C temperature and 80-85% RH. 2. Cover beds with paraffin paper and wet foam pads. 3. Feed tender, succulent apical leaves (leaves 3 to 5 from shoot top). 4. Feed 3-4 times daily with clean chopped foliage.",
+    "official_sources": [
+      "CSRTI Mysuru Chawki Rearing Center Manual, 2017",
+      "Central Silk Board Standard Operating Procedure for Commercial Chawki Centers, 2022"
+    ],
+    "csb_bulletin_reference": "CSB/CRC-SOP/2022/01"
+  },
+  {
+    "topic_id": "rearing_late_age_feed_space",
+    "title": "Late Age (4th & 5th Instar) Feed Norms and Bed Spacing",
+    "category": "Silkworm Rearing Practices",
+    "summary": "Scientific feeding requirements (11.5 kg/DFL for Crossbreed, 13.5 kg/DFL for Bivoltine) and mandatory bed spacing (4.5 to 5.0 sq ft/DFL) to prevent disease and suffocation.",
+    "scientific_rationale": "5th instar larvae consume 70% of total lifelong mulberry feed. Rapid biomass accretion generates substantial metabolic heat and carbon dioxide. Overcrowding leads to bed moisture buildup (>85% RH) and cross-infection by Bombyx mori nuclear polyhedrovirus (BmNPV - Grasserie) or enterococcal flacherie.",
+    "recommended_practice": "1. Crossbreed (PM x CSR2): 11.5 kg fresh leaf/DFL, 4.5 sq ft bed area per DFL. 2. Bivoltine Double Hybrid (CSR2 x CSR4): 13.5 kg fresh leaf/DFL, 5.0 sq ft bed area per DFL. 3. Maintain 24-26°C and 70-75% RH. 4. Provide active cross-ventilation.",
+    "official_sources": [
+      "Central Silk Board Bivoltine Sericulture Technology Package, 2019",
+      "Rajan, R.K. & Himantharaj, M.T. (2005), 'Textbook on Silkworm Rearing', CSRTI Mysuru"
+    ],
+    "csb_bulletin_reference": "CSB/BIVOLTINE-PKG/2019/04"
+  },
+  {
+    "topic_id": "disease_bed_disinfection",
+    "title": "Silkworm Bed Disinfection & Disease Prophylaxis",
+    "category": "Disease Management & Hygiene",
+    "summary": "Systematic disinfection protocols using bed dusting powders (Vijetha, Ankush, Labex) and slaked lime to prevent Grasserie, Flacherie, and Muscardine.",
+    "scientific_rationale": "Silkworm rearing beds accumulate larval feces, uneaten leaves, and metabolic moisture, providing an ideal substrate for fungal (Beauveria bassiana) and bacterial proliferation. Bed disinfectants neutralize pathogens on contact and dry the rearing bed.",
+    "recommended_practice": "1. Dust bed disinfectant (Vijetha / Ankush) at 3-4 grams/sq ft once after each molt before resuming feeding. 2. During heavy humidity or disease outbreaks, dust slaked lime powder (CaO) at 5 grams/sq ft. 3. Remove and burn diseased or sluggish larvae immediately.",
+    "official_sources": [
+      "CSRTI Mysuru Bulletin on Silkworm Disease Management and Hygiene, 2021",
+      "Sivaprasad, V. et al. (2016), 'Prevention and management of silkworm diseases in tropical sericulture', Sericologia"
+    ],
+    "csb_bulletin_reference": "CSB/DISINFECT/2021/05"
+  },
+  {
+    "topic_id": "harvesting_spinning_cocooning",
+    "title": "Spinning, Mountage Selection, and Cocoon Harvesting",
+    "category": "Cocoon Quality & Post-Cocoon Processing",
+    "summary": "Management of mature larvae on mountages (Chandrike or Plastic Rotary Mountages), room aeration, and harvesting timeline (5th day for Crossbreed, 6th day for Bivoltine).",
+    "scientific_rationale": "Mature silkworms empty their gut and seek spinning perches. Proper spacing (40-45 worms per sq ft on Chandrike) prevents double cocoons and urine staining. Premature harvesting (before pupation completes) causes pupal rupture and stained silk thread; late harvesting risks moth emergence and pierced cocoons.",
+    "recommended_practice": "1. Mount ripe translucent worms on plastic collapsible mountages or bamboo Chandrike. 2. Maintain 26°C and 60-65% RH with good air circulation during spinning. 3. Harvest cocoons on 5th day (Crossbreed) or 6th day (Bivoltine) after mounting. 4. Defloss and sort out defective, stained, and double cocoons before marketing.",
+    "official_sources": [
+      "Central Silk Board Guidelines for Cocoon Harvesting and Marketing, 2020",
+      "Hariraj, G. (2018), Post-Cocoon Processing Technologies, CSB Bengaluru"
+    ],
+    "csb_bulletin_reference": "CSB/POST-COCOON/2020/08"
+  }
+]

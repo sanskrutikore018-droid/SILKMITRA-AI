@@ -21,7 +21,11 @@ from app.schemas import (
     CollectedSampleRecord,
     SampleSubmissionResponse,
     ExpertVerificationRequest,
-    ExpertVerificationResponse
+    ExpertVerificationResponse,
+    KnowledgeBaseResponse,
+    SericultureKnowledgeItem,
+    FarmerHistoryResponse,
+    FarmerSessionRecord
 )
 from app.services.image_service import validate_and_load_image
 from app.services.leaf_analysis import process_leaf_image
@@ -29,6 +33,8 @@ from app.services.climate_service import get_climate_data
 from app.services.yield_prediction import predict_silk_yield
 from app.services.recommendation import generate_rearing_recommendation
 from app.services.data_collection_service import submit_farmer_sample, list_samples, verify_sample_by_expert
+from app.services.knowledge_service import get_all_topics, get_topic_by_id, query_knowledge
+from app.services.farmer_history_service import save_session, get_history, clear_history
 from app.ml.model_loader import is_model_available
 from app.ml.disease_model_loader import is_disease_model_available
 from app.ml.yolo_detector import is_yolo_model_available
@@ -196,6 +202,63 @@ async def verify_sample(request: ExpertVerificationRequest):
         )
     except ValueError as e:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(e))
+
+# --- 7. Verified Sericulture Knowledge Base Endpoints ---
+@app.get("/api/v1/knowledge", response_model=KnowledgeBaseResponse, tags=["Sericulture Knowledge Base"])
+async def get_knowledge_topics(
+    category: Optional[str] = Query(None, description="Filter by category ('Mulberry Pathology', 'Silkworm Rearing Practices', etc.)"),
+    search: Optional[str] = Query(None, description="Free-text search query across scientific descriptions")
+):
+    """
+    Retrieves verified sericulture knowledge topics with citations to Central Silk Board and CSRTI Mysuru bulletins.
+    """
+    return query_knowledge(category=category, search_term=search)
+
+@app.get("/api/v1/knowledge/{topic_id}", response_model=SericultureKnowledgeItem, tags=["Sericulture Knowledge Base"])
+async def get_single_knowledge_topic(topic_id: str):
+    """
+    Retrieves comprehensive scientific details and management protocols for a single sericulture topic.
+    """
+    topic = get_topic_by_id(topic_id)
+    if not topic:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Knowledge topic '{topic_id}' not found.")
+    return topic
+
+# --- 8. Anonymous Farmer History Tracking Endpoints ---
+@app.get("/api/v1/farmer/history", response_model=FarmerHistoryResponse, tags=["Farmer History Tracking"])
+async def get_farmer_history(
+    limit: int = Query(50, ge=1, le=100),
+    session_type: Optional[str] = Query(None, description="Filter: 'leaf_diagnosis', 'rearing_recommendation', 'yield_estimate'")
+):
+    """
+    Retrieves recent anonymous session history stored locally. Preserves full farmer privacy.
+    """
+    return get_history(limit=limit, session_type=session_type)
+
+@app.post("/api/v1/farmer/history", response_model=FarmerSessionRecord, tags=["Farmer History Tracking"])
+async def record_farmer_session(
+    session_type: str = Form(..., description="'leaf_diagnosis', 'rearing_recommendation', 'yield_estimate'"),
+    inputs_summary_json: str = Form(..., description="JSON string of sanitized inputs"),
+    outcome_summary_json: str = Form(..., description="JSON string of sanitized outputs"),
+    notes: Optional[str] = Form(None)
+):
+    """
+    Persists an anonymous session record for farmer audit and review.
+    """
+    import json
+    try:
+        inputs_dict = json.loads(inputs_summary_json)
+        outcome_dict = json.loads(outcome_summary_json)
+    except Exception:
+        inputs_dict = {"raw": inputs_summary_json}
+        outcome_dict = {"raw": outcome_summary_json}
+        
+    return save_session(
+        session_type=session_type,
+        inputs_summary=inputs_dict,
+        outcome_summary=outcome_dict,
+        notes=notes
+    )
 
 if __name__ == "__main__":
     import uvicorn

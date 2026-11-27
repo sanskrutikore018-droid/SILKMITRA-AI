@@ -75,4 +75,22 @@ def test_recommendation_high_temperature_adjustment():
     assert data["success"] is True
     # 100 DFLs reduced by ~15% = 85 DFLs
     assert data["recommended_capacity_dfls"] <= 85
-    assert "High temperature" in data["climate_advisory"]
+    assert "Thermal stress" in data["climate_advisory"] or "temperature" in data["climate_advisory"].lower()
+
+def test_recommendation_bivoltine_breed():
+    payload = {
+        "mulberry_leaf_quantity_kg": 1350.0,  # 1350 kg for 100 DFLs bivoltine
+        "rearing_space_sqft": 500.0,
+        "temperature_c": 25.0,
+        "humidity_pct": 75.0,
+        "target_breed": "Bivoltine Double Hybrid (CSR2 x CSR4)"
+    }
+    response = client.post("/api/v1/recommendations", json=payload)
+    assert response.status_code == 200
+    data = response.json()
+    assert data["success"] is True
+    assert data["recommended_capacity_dfls"] == 100
+    assert data["leaf_norm_per_dfl_kg"] == 13.5
+    assert data["space_norm_per_dfl_sqft"] == 5.0
+    assert data["chawki_leaf_kg"] is not None
+    assert data["late_age_leaf_kg"] is not None

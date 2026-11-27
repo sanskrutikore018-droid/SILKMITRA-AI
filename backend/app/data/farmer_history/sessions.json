@@ -1,0 +1,30 @@
+[
+  {
+    "session_id": "SES_a76ce44d8b",
+    "timestamp": "2026-11-27 05:27 UTC",
+    "session_type": "rearing_recommendation",
+    "inputs_summary": {
+      "leaf_kg": 1150,
+      "breed": "Crossbreed"
+    },
+    "outcome_summary": {
+      "recommended_dfls": 100,
+      "larvae": 45000
+    },
+    "notes": "Automated pytest verification"
+  },
+  {
+    "session_id": "SES_db560d4547",
+    "timestamp": "2026-11-27 05:26 UTC",
+    "session_type": "rearing_recommendation",
+    "inputs_summary": {
+      "leaf_kg": 1150,
+      "breed": "Crossbreed"
+    },
+    "outcome_summary": {
+      "recommended_dfls": 100,
+      "larvae": 45000
+    },
+    "notes": "Automated pytest verification"
+  }
+]

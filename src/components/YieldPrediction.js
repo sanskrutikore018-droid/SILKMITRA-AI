@@ -144,7 +144,7 @@ export default function YieldPrediction({ yieldResult, t: propT }) {
       {evaluation_metrics && (
         <div
           style={{
-            marginBottom: '20px',
+            marginBottom: '16px',
             padding: '16px 20px',
             background: 'rgba(7, 23, 14, 0.55)',
             borderRadius: 'var(--radius-sm)',
@@ -165,14 +165,14 @@ export default function YieldPrediction({ yieldResult, t: propT }) {
           >
             <div>
               <span style={{ color: '#A4D49A' }}>MAE: </span>
-              <strong style={{ color: '#FAF8F0' }}>{evaluation_metrics.held_out_mae_kg} kg</strong>
+              <strong style={{ color: '#FAF8F0' }}>±{evaluation_metrics.held_out_mae_kg} kg</strong>
             </div>
             <div>
               <span style={{ color: '#A4D49A' }}>RMSE: </span>
               <strong style={{ color: '#FAF8F0' }}>{evaluation_metrics.held_out_rmse_kg} kg</strong>
             </div>
             <div>
-              <span style={{ color: '#A4D49A' }}>R²: </span>
+              <span style={{ color: '#A4D49A' }}>R² Score: </span>
               <strong style={{ color: '#FAF8F0' }}>{evaluation_metrics.held_out_r2}</strong>
             </div>
             <div>
@@ -180,23 +180,58 @@ export default function YieldPrediction({ yieldResult, t: propT }) {
               <strong style={{ color: '#FAF8F0' }}>{evaluation_metrics.test_samples}</strong>
             </div>
           </div>
+
+          {/* Linear Regression Baseline Comparison */}
+          {yieldResult.linear_regression_comparison && (
+            <div
+              style={{
+                marginTop: '12px',
+                paddingTop: '10px',
+                borderTop: '1px solid rgba(164, 212, 154, 0.2)',
+                fontSize: '0.78rem',
+                color: '#D4EDDA'
+              }}
+            >
+              <strong style={{ color: '#F7D070' }}>Benchmark Baseline:</strong> Linear Regression on same benchmark split achieved MAE ±{yieldResult.linear_regression_comparison.held_out_mae_kg} kg (R² {yieldResult.linear_regression_comparison.held_out_r2}).
+            </div>
+          )}
         </div>
       )}
 
       {/* Honest Scientific Benchmark Disclaimer */}
-      {disclaimer && (
+      <div
+        style={{
+          padding: '14px 18px',
+          background: 'rgba(217, 154, 50, 0.15)',
+          border: '1.5px solid rgba(217, 154, 50, 0.4)',
+          borderRadius: 'var(--radius-sm)',
+          color: '#FFE29A',
+          fontSize: '0.82rem',
+          lineHeight: 1.6,
+          marginBottom: '16px'
+        }}
+      >
+        <strong>⚠️ EXPERIMENTAL NOTICE: </strong> {disclaimer || "Experimental yield estimate – not validated on real farm production records."}
+      </div>
+
+      {/* Model Limitations List */}
+      {yieldResult.limitations && yieldResult.limitations.length > 0 && (
         <div
           style={{
-            padding: '14px 18px',
-            background: 'rgba(217, 154, 50, 0.12)',
-            border: '1px solid rgba(217, 154, 50, 0.35)',
+            padding: '12px 16px',
+            background: 'rgba(0, 0, 0, 0.2)',
             borderRadius: 'var(--radius-sm)',
-            color: '#FFE29A',
-            fontSize: '0.82rem',
-            lineHeight: 1.6
+            fontSize: '0.76rem',
+            color: '#B0BEC5',
+            lineHeight: 1.5
           }}
         >
-          <strong>{t?.yieldSection?.rigorNotice || "Rigor Notice:"} </strong> {translateBackend(disclaimer)}
+          <strong style={{ color: '#ECEFF1' }}>Yield Model Limitations & Field Realities:</strong>
+          <ul style={{ margin: '6px 0 0 16px', padding: 0 }}>
+            {yieldResult.limitations.map((lim, idx) => (
+              <li key={idx} style={{ marginBottom: '3px' }}>{lim}</li>
+            ))}
+          </ul>
         </div>
       )}
     </div>

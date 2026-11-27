@@ -246,7 +246,8 @@ export default function RearingRecommendation({ recommendationResult, t: propT }
             color: '#D4EDDA',
             display: 'flex',
             alignItems: 'center',
-            gap: '10px'
+            gap: '10px',
+            marginBottom: '16px'
           }}
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8BC34A" strokeWidth="2">
@@ -258,6 +259,95 @@ export default function RearingRecommendation({ recommendationResult, t: propT }
             </strong>
             {translateBackend(climate_advisory)}
           </span>
+        </div>
+      )}
+
+      {/* Breed Parameters & Instar Feeding Breakdown */}
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+          gap: '12px',
+          marginBottom: '20px'
+        }}
+      >
+        <div style={{ background: 'rgba(0, 0, 0, 0.3)', padding: '12px 16px', borderRadius: '6px' }}>
+          <div style={{ fontSize: '0.72rem', color: '#A4D49A', fontWeight: 700 }}>SILKWORM BREED</div>
+          <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#FAF8F0', marginTop: '3px' }}>
+            {recommendationResult.breed_used || 'Crossbreed (PM x CSR2)'}
+          </div>
+          <div style={{ fontSize: '0.72rem', color: '#D4EDDA', marginTop: '2px' }}>
+            Norm: {recommendationResult.leaf_norm_per_dfl_kg || 11.5} kg leaf • {recommendationResult.space_norm_per_dfl_sqft || 4.5} sq ft/DFL
+          </div>
+        </div>
+
+        <div style={{ background: 'rgba(0, 0, 0, 0.3)', padding: '12px 16px', borderRadius: '6px' }}>
+          <div style={{ fontSize: '0.72rem', color: '#81C784', fontWeight: 700 }}>CHAWKI STAGE (1st–2nd INSTAR)</div>
+          <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#FAF8F0', marginTop: '3px' }}>
+            {recommendationResult.chawki_leaf_kg !== null && recommendationResult.chawki_leaf_kg !== undefined
+              ? `${recommendationResult.chawki_leaf_kg} kg leaf (4%)`
+              : 'Approx 4% of total biomass'}
+          </div>
+          <div style={{ fontSize: '0.72rem', color: '#D4EDDA', marginTop: '2px' }}>
+            High moisture tender chopped leaves under cover
+          </div>
+        </div>
+
+        <div style={{ background: 'rgba(0, 0, 0, 0.3)', padding: '12px 16px', borderRadius: '6px' }}>
+          <div style={{ fontSize: '0.72rem', color: '#FCD34D', fontWeight: 700 }}>LATE AGE (4th–5th INSTAR)</div>
+          <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#FAF8F0', marginTop: '3px' }}>
+            {recommendationResult.late_age_leaf_kg !== null && recommendationResult.late_age_leaf_kg !== undefined
+              ? `${recommendationResult.late_age_leaf_kg} kg leaf (87%)`
+              : 'Approx 87% of total biomass'}
+          </div>
+          <div style={{ fontSize: '0.72rem', color: '#D4EDDA', marginTop: '2px' }}>
+            Peak feeding: 5th instar consumes 70% alone
+          </div>
+        </div>
+      </div>
+
+      {/* Mathematical Transparency: Why This Recommendation */}
+      {recommendationResult.why_this_recommendation && recommendationResult.why_this_recommendation.length > 0 && (
+        <div
+          style={{
+            padding: '16px 20px',
+            background: 'rgba(7, 23, 14, 0.65)',
+            borderRadius: 'var(--radius-sm)',
+            border: '1px solid rgba(164, 212, 154, 0.25)',
+            marginBottom: '16px'
+          }}
+        >
+          <div style={{ fontSize: '0.86rem', fontWeight: 800, color: '#8BC34A', marginBottom: '8px', letterSpacing: '0.04em' }}>
+            WHY THIS RECOMMENDATION? (CENTRAL SILK BOARD MATHEMATICAL AUDIT)
+          </div>
+          <ol style={{ paddingLeft: '20px', fontSize: '0.84rem', color: '#D4EDDA', lineHeight: 1.6, margin: 0 }}>
+            {recommendationResult.why_this_recommendation.map((step, idx) => (
+              <li key={idx} style={{ marginBottom: '6px' }}>
+                {translateBackend(step)}
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+
+      {/* Limitations and Extension Advice */}
+      {recommendationResult.limitations && recommendationResult.limitations.length > 0 && (
+        <div
+          style={{
+            padding: '12px 16px',
+            background: 'rgba(0, 0, 0, 0.2)',
+            borderRadius: 'var(--radius-sm)',
+            fontSize: '0.76rem',
+            color: '#B0BEC5',
+            lineHeight: 1.5
+          }}
+        >
+          <strong style={{ color: '#ECEFF1' }}>Sericulture Farm Operational Guidance:</strong>
+          <ul style={{ margin: '6px 0 0 16px', padding: 0 }}>
+            {recommendationResult.limitations.map((lim, idx) => (
+              <li key={idx} style={{ marginBottom: '3px' }}>{lim}</li>
+            ))}
+          </ul>
         </div>
       )}
     </div>

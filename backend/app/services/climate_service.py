@@ -78,22 +78,24 @@ def evaluate_rearing_suitability(temperature: Optional[float], humidity: Optiona
         advisory_notes.append("URGENT: Implement immediate cooling measures, water spraying on roof/sides, and ensure thin larval bed spacing.")
 
     # Humidity assessment
+    rapid_drying_risk = False
     if 70.0 <= humidity <= 85.0:
         hum_eval = f"{humidity}% RH is ideal for silkworm rearing (preserves leaf moisture and supports healthy molting)."
     elif humidity < 60.0:
-        hum_eval = f"{humidity}% RH is too dry. Mulberry leaves will wither and dry out within 1-2 hours."
-        advisory_notes.append("Spread wet gunny cloth on rearing trays and sprinkle clean water on room floors to raise humidity above 70%.")
+        rapid_drying_risk = True
+        hum_eval = f"{humidity}% RH is critically dry (<60%). Freshly fed mulberry leaves will desiccate within 1-2 hours."
+        advisory_notes.append("CRITICAL DESICCATION RISK: Outdoor air will rapidly wither bed leaves. Hang wet gunny bags along windows and sprinkle clean water across rearing house floors.")
     elif 60.0 <= humidity < 70.0:
         hum_eval = f"{humidity}% RH is marginally dry for chawki (young age) rearing, though acceptable for 5th instar."
-        advisory_notes.append("Cover chawki rearing beds with paraffin paper to retain leaf freshness.")
+        advisory_notes.append("Cover chawki rearing beds with paraffin paper to retain tender leaf moisture.")
     else:
-        hum_eval = f"{humidity}% RH is excessively high (>85%). Damp beds encourage pathogenic fungal and bacterial proliferation."
-        advisory_notes.append("Apply bed disinfectants (lime powder / Vijetha) during molting and improve ventilation to lower tray humidity.")
+        hum_eval = f"{humidity}% RH is excessively high (>85%). Damp beds encourage pathogenic fungal (muscardine) and bacterial proliferation."
+        advisory_notes.append("Apply bed disinfectants (slaked lime powder / Vijetha) during molting and improve cross-ventilation.")
 
     # Overall Status
     if (23.0 <= temperature <= 28.0) and (70.0 <= humidity <= 85.0):
         status = "Optimal"
-        advisory_notes.insert(0, "Current microclimate is highly favorable for silkworm rearing and cocoon formation.")
+        advisory_notes.insert(0, "Current regional climate is highly favorable for silkworm rearing and cocoon formation.")
     elif (20.0 <= temperature <= 31.0) and (60.0 <= humidity <= 90.0):
         status = "Suboptimal"
     else:
@@ -103,7 +105,13 @@ def evaluate_rearing_suitability(temperature: Optional[float], humidity: Optiona
         status=status,
         temperature_evaluation=temp_eval,
         humidity_evaluation=hum_eval,
-        advisory_notes=advisory_notes
+        advisory_notes=advisory_notes,
+        optimal_temperature_range="23°C - 28°C (Ideal ~25°C)",
+        optimal_humidity_range="70% - 85% (Chawki 80-85%, Late age 70-75%)",
+        microclimate_disclaimer="Regional outdoor ambient conditions. Indoor rearing room microclimate (temperature, airflow, humidity) differs and requires active rearing house management.",
+        chawki_recommendation="Chawki (1st & 2nd instar): Requires 26-28°C and 80-85% RH. Protect tender chopped leaves with paraffin paper.",
+        late_age_recommendation="Late Age (4th & 5th instar): Requires 24-26°C and 70-75% RH. Ensure cross-ventilation to remove bed moisture and metabolic heat.",
+        rapid_drying_risk=rapid_drying_risk
     )
 
 async def fetch_open_meteo_weather(lat: float, lon: float, location_name: str) -> Optional[ClimateData]:

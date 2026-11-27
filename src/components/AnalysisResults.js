@@ -151,10 +151,14 @@ export default function AnalysisResults({
                 marginBottom: '24px',
                 padding: '22px',
                 borderRadius: 'var(--radius-sm)',
-                background: leafResult.disease_diagnosis.safe_for_silkworms
+                background: leafResult.disease_diagnosis.is_uncertain
+                  ? 'linear-gradient(135deg, rgba(160, 100, 20, 0.85) 0%, rgba(80, 45, 10, 0.9) 100%)'
+                  : leafResult.disease_diagnosis.safe_for_silkworms
                   ? 'linear-gradient(135deg, rgba(23, 77, 53, 0.75) 0%, rgba(7, 35, 20, 0.85) 100%)'
                   : 'linear-gradient(135deg, rgba(120, 30, 20, 0.75) 0%, rgba(55, 15, 12, 0.85) 100%)',
-                border: leafResult.disease_diagnosis.safe_for_silkworms
+                border: leafResult.disease_diagnosis.is_uncertain
+                  ? '1.5px solid rgba(255, 179, 0, 0.7)'
+                  : leafResult.disease_diagnosis.safe_for_silkworms
                   ? '1.5px solid rgba(139, 195, 74, 0.55)'
                   : '1.5px solid rgba(239, 83, 80, 0.65)',
                 boxShadow: '0 8px 24px rgba(0, 0, 0, 0.3)'
@@ -179,7 +183,11 @@ export default function AnalysisResults({
                         fontWeight: 800,
                         letterSpacing: '0.08em',
                         textTransform: 'uppercase',
-                        color: leafResult.disease_diagnosis.safe_for_silkworms ? '#A4D49A' : '#FFCDD2'
+                        color: leafResult.disease_diagnosis.is_uncertain
+                          ? '#FCD34D'
+                          : leafResult.disease_diagnosis.safe_for_silkworms
+                          ? '#A4D49A'
+                          : '#FFCDD2'
                       }}
                     >
                       {t?.leafSection?.diseaseDiagnosisTitle || "Mulberry Foliage Disease Diagnosis"}
@@ -206,7 +214,33 @@ export default function AnalysisResults({
 
                 {/* Feeding Safety Badge */}
                 <div>
-                  {leafResult.disease_diagnosis.safe_for_silkworms ? (
+                  {leafResult.disease_diagnosis.is_uncertain ? (
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '10px',
+                        background: 'rgba(217, 119, 6, 0.9)',
+                        padding: '8px 16px',
+                        borderRadius: '8px',
+                        border: '1px solid #FBBF24'
+                      }}
+                    >
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FAF8F0" strokeWidth="2.5">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                      </svg>
+                      <div>
+                        <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#FFFFFF' }}>
+                          INCONCLUSIVE — CONSULT EXPERT
+                        </div>
+                        <div style={{ fontSize: '0.7rem', color: '#FEF3C7' }}>
+                          Do Not Feed Without Extension Verification
+                        </div>
+                      </div>
+                    </div>
+                  ) : leafResult.disease_diagnosis.safe_for_silkworms ? (
                     <div
                       style={{
                         display: 'flex',
@@ -265,7 +299,13 @@ export default function AnalysisResults({
                   background: 'rgba(0, 0, 0, 0.35)',
                   borderRadius: '6px',
                   marginBottom: '16px',
-                  borderLeft: `4px solid ${leafResult.disease_diagnosis.safe_for_silkworms ? '#8BC34A' : '#EF5350'}`
+                  borderLeft: `4px solid ${
+                    leafResult.disease_diagnosis.is_uncertain
+                      ? '#F59E0B'
+                      : leafResult.disease_diagnosis.safe_for_silkworms
+                      ? '#8BC34A'
+                      : '#EF5350'
+                  }`
                 }}
               >
                 <div style={{ fontSize: '0.8rem', fontWeight: 700, color: '#A4D49A', marginBottom: '4px' }}>
@@ -275,6 +315,46 @@ export default function AnalysisResults({
                   {translateBackend(leafResult.disease_diagnosis.treatment_action)}
                 </div>
               </div>
+
+              {/* Explainable Symptoms Box */}
+              {leafResult.disease_diagnosis.visible_symptom_information && (
+                <div
+                  style={{
+                    padding: '12px 16px',
+                    background: 'rgba(0, 0, 0, 0.25)',
+                    borderRadius: '6px',
+                    marginBottom: '14px',
+                    borderLeft: '4px solid #64B5F6'
+                  }}
+                >
+                  <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#90CAF9', marginBottom: '3px' }}>
+                    Visual Reflectance & Explainable Features:
+                  </div>
+                  <div style={{ fontSize: '0.86rem', color: '#FAF8F0', lineHeight: 1.5 }}>
+                    {translateBackend(leafResult.disease_diagnosis.visible_symptom_information)}
+                  </div>
+                </div>
+              )}
+
+              {/* Recommended Next Action Box */}
+              {leafResult.disease_diagnosis.recommended_next_action && (
+                <div
+                  style={{
+                    padding: '12px 16px',
+                    background: 'rgba(0, 0, 0, 0.25)',
+                    borderRadius: '6px',
+                    marginBottom: '16px',
+                    borderLeft: '4px solid #81C784'
+                  }}
+                >
+                  <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#A5D6A7', marginBottom: '3px' }}>
+                    Recommended Next Action:
+                  </div>
+                  <div style={{ fontSize: '0.86rem', color: '#FAF8F0', lineHeight: 1.5 }}>
+                    {translateBackend(leafResult.disease_diagnosis.recommended_next_action)}
+                  </div>
+                </div>
+              )}
 
               {/* Confidence & Probability Breakdown */}
               <div
@@ -340,6 +420,28 @@ export default function AnalysisResults({
                     </div>
                   ))}
               </div>
+
+              {/* Known Limitations Notice */}
+              {leafResult.disease_diagnosis.known_limitations && leafResult.disease_diagnosis.known_limitations.length > 0 && (
+                <div
+                  style={{
+                    marginTop: '16px',
+                    padding: '12px 16px',
+                    background: 'rgba(0, 0, 0, 0.2)',
+                    borderRadius: '6px',
+                    fontSize: '0.78rem',
+                    color: '#B0BEC5',
+                    lineHeight: 1.5
+                  }}
+                >
+                  <strong style={{ color: '#ECEFF1' }}>Model Boundaries & Sericulture Pathological Limitations:</strong>
+                  <ul style={{ margin: '6px 0 0 16px', padding: 0 }}>
+                    {leafResult.disease_diagnosis.known_limitations.map((lim, idx) => (
+                      <li key={idx} style={{ marginBottom: '3px' }}>{lim}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
           )}
 

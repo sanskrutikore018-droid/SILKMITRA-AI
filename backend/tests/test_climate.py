@@ -23,7 +23,7 @@ def test_climate_suitability_challenging():
     suitability = evaluate_rearing_suitability(temperature=33.0, humidity=50.0)
     assert suitability.status == "Challenging"
     assert "critical threshold" in suitability.temperature_evaluation
-    assert "too dry" in suitability.humidity_evaluation
+    assert "dry" in suitability.humidity_evaluation
 
 def test_climate_endpoint():
     response = client.get("/api/v1/climate?location=ramanagara")
