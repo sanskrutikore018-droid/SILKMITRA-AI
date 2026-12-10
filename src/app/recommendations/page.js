@@ -1,18 +1,17 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import RearingRecommendation from '../../components/RearingRecommendation';
-import ExplanationPanel from '../../components/ExplanationPanel';
 import { useLanguage } from '../../context/LanguageContext';
 import { checkBackendHealth, fetchRecommendations } from '../../lib/api';
 
 export default function RecommendationsPage() {
-  const { lang, setLang, t } = useLanguage();
+  const { lang, setLang, t, translateBackend } = useLanguage();
   const [backendOnline, setBackendOnline] = useState(false);
 
-  const [leafQuantityKg, setLeafQuantityKg] = useState(1150);
-  const [rearingSpaceSqft, setRearingSpaceSqft] = useState(450);
+  const [leafQuantityKg, setLeafQuantityKg] = useState(1100);
+  const [rearingSpaceSqft, setRearingSpaceSqft] = useState(400);
   const [targetBreed, setTargetBreed] = useState('Crossbreed (PM x CSR2)');
   const [temperatureC, setTemperatureC] = useState(25.5);
   const [humidityPct, setHumidityPct] = useState(75.0);
@@ -20,36 +19,74 @@ export default function RecommendationsPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [recommendationResult, setRecommendationResult] = useState(null);
   const [error, setError] = useState(null);
+  const isSubmittingRef = useRef(false);
 
-  const handleFetchRecommendations = async () => {
+  const handleFetchRecommendations = async (signal = undefined) => {
+    if (isSubmittingRef.current) return;
+    const qty = parseFloat(leafQuantityKg);
+    const space = rearingSpaceSqft !== '' && rearingSpaceSqft !== null ? parseFloat(rearingSpaceSqft) : null;
+    const parsedTemp = temperatureC !== '' && temperatureC !== null ? parseFloat(temperatureC) : 25.0;
+    const parsedHum = humidityPct !== '' && humidityPct !== null ? parseFloat(humidityPct) : 75.0;
+
+    setRecommendationResult(null);
+
+    if (Number.isNaN(qty) || qty <= 0 || qty > 100000) {
+      setError(t.yieldSection?.invalidLeafQty || "Please enter a valid mulberry leaf quantity between 1 and 100,000 kg.");
+      return;
+    }
+    if (space !== null && (Number.isNaN(space) || space <= 0 || space > 100000)) {
+      setError(t.yieldSection?.invalidFloorSpace || "Please enter a valid rearing shed floor area between 1 and 100,000 sq ft.");
+      return;
+    }
+    if (!Number.isFinite(parsedTemp) || parsedTemp < 10 || parsedTemp > 45) {
+      setError(t.yieldSection?.invalidTemperature || "Please enter a valid rearing room temperature between 10°C and 45°C.");
+      return;
+    }
+    if (!Number.isFinite(parsedHum) || parsedHum < 20 || parsedHum > 100) {
+      setError(t.yieldSection?.invalidHumidity || "Please enter a valid relative humidity between 20% and 100%.");
+      return;
+    }
+
+    isSubmittingRef.current = true;
     setIsLoading(true);
     setError(null);
     try {
       const payload = {
-        mulberry_leaf_quantity_kg: parseFloat(leafQuantityKg) || null,
-        rearing_space_sqft: rearingSpaceSqft ? parseFloat(rearingSpaceSqft) : null,
-        temperature_c: parseFloat(temperatureC) || 25.0,
-        humidity_pct: parseFloat(humidityPct) || 75.0,
+        mulberry_leaf_quantity_kg: qty,
+        rearing_space_sqft: space,
+        temperature_c: parsedTemp,
+        humidity_pct: parsedHum,
         leaf_coverage_ratio: 0.88,
         target_breed: targetBreed
       };
-      const data = await fetchRecommendations(payload);
+      const data = await fetchRecommendations(payload, signal && signal instanceof AbortSignal ? signal : undefined);
       setRecommendationResult(data);
     } catch (err) {
-      console.error("Failed to fetch recommendations:", err);
-      setError(err.message || "Failed to generate rearing recommendations.");
+      if (err?.name !== 'AbortError') {
+        console.error("Failed to fetch recommendations:", err);
+        setRecommendationResult(null);
+        setError(translateBackend(err.message) || t.recommendationsSection?.fetchFailed || "Failed to generate rearing recommendations.");
+      }
     } finally {
+      isSubmittingRef.current = false;
       setIsLoading(false);
     }
   };
 
   useEffect(() => {
+    let active = true;
+    const controller = new AbortController();
     checkBackendHealth().then((res) => {
+      if (!active) return;
       setBackendOnline(res.isOnline);
       if (res.isOnline) {
-        handleFetchRecommendations();
+        handleFetchRecommendations(controller.signal);
       }
     });
+    return () => {
+      active = false;
+      controller.abort();
+    };
   }, []);
 
   return (
@@ -82,7 +119,7 @@ export default function RecommendationsPage() {
               {t.recommendationsSection?.heading || "Smart Rearing Guidance & Capacity"}
             </h1>
             <p style={{ maxWidth: '640px', margin: '0 auto', color: '#BAC8B7', fontSize: '1.05rem', lineHeight: 1.6 }}>
-              {t.recommendationsSection?.supportingText || "Receive step-by-step Disease-Free Layings (DFLs) calculations, pinpoint farm bottlenecks, and follow actionable rearing safety recommendations."}
+              {t.recommendationsSection?.supportingText || "Calculate the maximum silkworms for 1 cycle from available mulberry leaf harvest and shed floor area, pinpoint limiting resources, and view environmental guidance."}
             </p>
           </div>
 
@@ -97,19 +134,25 @@ export default function RecommendationsPage() {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))',
                 gap: '18px',
                 marginBottom: '22px'
               }}
             >
               <div>
                 <label style={{ display: 'block', fontSize: '0.84rem', fontWeight: 600, marginBottom: '6px', color: '#F4F4E9' }}>
-                  {t.yieldSection?.leafInputLabel || "Mulberry Leaf (kg):"}
+                  {t.yieldSection?.leafInputLabel || "Available Mulberry Leaf Harvest (kg):"}
                 </label>
                 <input
                   type="number"
+                  min="1"
+                  max="100000"
                   value={leafQuantityKg}
-                  onChange={(e) => setLeafQuantityKg(e.target.value)}
+                  onChange={(e) => {
+                    setLeafQuantityKg(e.target.value);
+                    setRecommendationResult(null);
+                    setError(null);
+                  }}
                   style={{
                     width: '100%',
                     padding: '10px 14px',
@@ -125,12 +168,18 @@ export default function RecommendationsPage() {
 
               <div>
                 <label style={{ display: 'block', fontSize: '0.84rem', fontWeight: 600, marginBottom: '6px', color: '#F4F4E9' }}>
-                  {t.yieldSection?.spaceInputLabel || "Tray Bed Space (sq ft):"}
+                  {t.yieldSection?.spaceInputLabel || "Rearing Shed Floor Area (sq ft):"}
                 </label>
                 <input
                   type="number"
+                  min="1"
+                  max="100000"
                   value={rearingSpaceSqft}
-                  onChange={(e) => setRearingSpaceSqft(e.target.value)}
+                  onChange={(e) => {
+                    setRearingSpaceSqft(e.target.value);
+                    setRecommendationResult(null);
+                    setError(null);
+                  }}
                   style={{
                     width: '100%',
                     padding: '10px 14px',
@@ -150,7 +199,11 @@ export default function RecommendationsPage() {
                 </label>
                 <select
                   value={targetBreed}
-                  onChange={(e) => setTargetBreed(e.target.value)}
+                  onChange={(e) => {
+                    setTargetBreed(e.target.value);
+                    setRecommendationResult(null);
+                    setError(null);
+                  }}
                   style={{
                     width: '100%',
                     padding: '10px 14px',
@@ -163,20 +216,25 @@ export default function RecommendationsPage() {
                     cursor: 'pointer'
                   }}
                 >
-                  <option value="Crossbreed (PM x CSR2)">Crossbreed (PM x CSR2)</option>
-                  <option value="Bivoltine (FC1 x FC2)">Bivoltine (FC1 x FC2)</option>
+                  <option value="Crossbreed (PM x CSR2)">{t.yieldSection?.breedCrossbreed || "Crossbreed (PM x CSR2)"}</option>
+                  <option value="Bivoltine (FC1 x FC2)">{t.yieldSection?.breedBivoltine || "Bivoltine (FC1 x FC2)"}</option>
                 </select>
               </div>
 
               <div>
                 <label style={{ display: 'block', fontSize: '0.84rem', fontWeight: 600, marginBottom: '6px', color: '#F4F4E9' }}>
-                  Temp / Humidity:
+                  {t.yieldSection?.targetMicroclimate || "Temp / Humidity:"}
                 </label>
                 <div style={{ display: 'flex', gap: '8px' }}>
                   <input
                     type="number"
                     value={temperatureC}
-                    onChange={(e) => setTemperatureC(e.target.value)}
+                    onChange={(e) => {
+                      setTemperatureC(e.target.value);
+                      setRecommendationResult(null);
+                      setError(null);
+                    }}
+                    placeholder={t.yieldSection?.tempPlaceholder || "Temp °C"}
                     style={{
                       width: '50%',
                       padding: '10px 10px',
@@ -191,7 +249,12 @@ export default function RecommendationsPage() {
                   <input
                     type="number"
                     value={humidityPct}
-                    onChange={(e) => setHumidityPct(e.target.value)}
+                    onChange={(e) => {
+                      setHumidityPct(e.target.value);
+                      setRecommendationResult(null);
+                      setError(null);
+                    }}
+                    placeholder={t.yieldSection?.humidityPlaceholder || "Humidity %"}
                     style={{
                       width: '50%',
                       padding: '10px 10px',
@@ -224,6 +287,7 @@ export default function RecommendationsPage() {
 
           {error && (
             <div
+              role="alert"
               style={{
                 marginBottom: '24px',
                 padding: '12px 18px',
@@ -238,13 +302,8 @@ export default function RecommendationsPage() {
             </div>
           )}
 
-          {/* Genuine Recommendations Display */}
+          {/* Single Source of Truth Capacity & Guidance Display */}
           <RearingRecommendation recommendationResult={recommendationResult} t={t} />
-
-          {/* Explainability Panel */}
-          <div style={{ marginTop: '30px' }}>
-            <ExplanationPanel recommendationResult={recommendationResult} t={t} />
-          </div>
         </div>
       </main>
 

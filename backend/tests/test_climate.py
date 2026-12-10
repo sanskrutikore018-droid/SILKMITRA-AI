@@ -35,3 +35,22 @@ def test_climate_endpoint():
         assert data["data"] is not None
         assert "temperature_c" in data["data"]
         assert "rearing_suitability" in data["data"]
+
+def test_climate_caching():
+    # Calling the endpoint a second time within 15 minutes should hit cache
+    res1 = client.get("/api/v1/climate?location=mysuru")
+    assert res1.status_code == 200
+    res2 = client.get("/api/v1/climate?location=mysuru")
+    assert res2.status_code == 200
+    d2 = res2.json()
+    assert d2["success"] is True
+    assert "Cached" in d2["provider_status"] or "Cached" in d2["data"]["source"]
+
+def test_climate_district_fallbacks_and_anantapur():
+    from app.services.climate_service import get_district_fallback_data, DISTRICT_HISTORICAL_NORMALS
+    assert len(DISTRICT_HISTORICAL_NORMALS) == 13
+    anantapur = get_district_fallback_data("anantapur")
+    assert anantapur.relative_humidity_pct < 60.0
+    assert anantapur.rearing_suitability.rapid_drying_risk is True
+    assert "Fallback" in anantapur.source
+

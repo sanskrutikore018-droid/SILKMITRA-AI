@@ -79,7 +79,7 @@ export default function HowItWorks({ t }) {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 230px), 1fr))',
             gap: '20px',
             marginBottom: '40px'
           }}
@@ -189,8 +189,8 @@ export default function HowItWorks({ t }) {
             </svg>
           </div>
           <div style={{ fontSize: '0.92rem', color: '#D4EDDA', lineHeight: 1.6 }}>
-            <strong style={{ color: '#F7D070' }}>Separate Analytical Modules: </strong>
-            Please note that <strong>Environmental Climate Analysis</strong> (fetching live Open-Meteo meteorological data) and <strong>Mulberry Cocoon Yield Prediction</strong> (utilizing benchmark-trained Scikit-Learn ML regression &amp; Central Silk Board equations) function as independent analytical modules. You can query each module separately or synthesize them for end-to-end rearing intelligence.
+            <strong style={{ color: '#F7D070' }}>{t.howItWorks?.separateModulesTitle || "Separate Analytical Modules:"} </strong>
+            {t.howItWorks?.separateModulesDesc || "Please note that Environmental Climate Analysis (fetching live Open-Meteo meteorological data) and Mulberry Cocoon Yield Prediction (utilizing benchmark-trained Scikit-Learn ML regression & Central Silk Board equations) function as independent analytical modules. You can query each module separately or synthesize them for end-to-end rearing intelligence."}
           </div>
         </div>
       </div>

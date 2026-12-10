@@ -1,0 +1,30 @@
+GNU AFFERO GENERAL PUBLIC LICENSE
+Version 3, 19 November 2007
+
+Copyright (C) 2026 Sanskruti Kore (SILKMITRA AI)
+
+Everyone is permitted to copy and distribute verbatim copies
+of this license document, but changing it is not allowed.
+
+SILKMITRA AI is licensed under the GNU Affero General Public License v3.0
+(AGPL-3.0) to ensure full license compatibility with its object-detection
+dependency Ultralytics YOLOv8 (AGPL-3.0), alongside permissive dependencies
+(FastAPI/Next.js/React/Scikit-learn MIT & BSD) and the CC0-1.0 Kaggle
+Mulberry Leaf Dataset. See docs/references.md for complete third-party
+license attributions.
+
+For the full standard GNU Affero General Public License v3.0 terms and
+conditions, refer to: https://www.gnu.org/licenses/agpl-3.0.txt
+
+                    Summary of Terms (AGPL-3.0)
+
+1. You may copy, modify, and distribute this software and its source code
+   freely for academic, research, or commercial use, provided all
+   modifications and derivative works remain licensed under AGPL-3.0.
+2. If you run a modified version of this program on a network server and
+   users interact with it remotely, you must make the Complete
+   Corresponding Source Code available to those users under AGPL-3.0.
+3. No warranty is provided. This software is distributed "AS IS", without
+   implied warranties of merchantability or fitness for a particular
+   purpose, and agricultural advisories do not replace certified advice
+   from Central Silk Board (CSB) / Sericulture Extension Officers (SEOs).

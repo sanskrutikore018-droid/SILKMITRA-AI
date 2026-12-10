@@ -100,7 +100,7 @@ export default function ClimateCard({ climateResult, t: propT }) {
               {t?.results?.climateCardTitle || "Sericulture Microclimate Assessment"}
             </h3>
             <div style={{ fontSize: '0.82rem', color: '#A4D49A' }}>
-              {t?.climateSection?.station || "Station"}: <strong style={{ color: '#FAF8F0' }}>{location_name}</strong> • {t?.climateSection?.source || "Source"}: {source} (Open-Meteo)
+              {t?.climateSection?.station || "Station"}: <strong style={{ color: '#FAF8F0' }}>{translateBackend(location_name)}</strong> • {t?.climateSection?.source || "Source"}: {source?.includes('Fallback') ? (t?.climateSection?.sourceOffline || "District Historical Benchmark (Offline Fallback)") : source?.includes('Cached') ? (t?.climateSection?.sourceCached || "Cached Observations") : (t?.climateSection?.sourceLive || `${translateBackend(source)} (Open-Meteo)`)}
             </div>
           </div>
         </div>
@@ -129,7 +129,8 @@ export default function ClimateCard({ climateResult, t: propT }) {
             <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
           </svg>
           <div>
-            <strong>CRITICAL RAPID DRYING WARNING:</strong> Ambient relative humidity is below 60%. Freshly harvested mulberry leaves will wither within 1-2 hours. Cover beds with paraffin paper and hang moist gunny bags immediately!
+            <strong>{t?.climateSection?.lowHumidityAlertTitle || "CRITICAL LOW HUMIDITY WARNING:"}</strong>{' '}
+            {t?.climateSection?.lowHumidityAlertText || "Ambient relative humidity is below 60%. Outdoor dryness causes rapid foliar withering and feeding rejection. Protect chawki beds under paraffin paper and maintain rearing room humidity with wet gunny curtains!"}
           </div>
         </div>
       )}
@@ -138,7 +139,7 @@ export default function ClimateCard({ climateResult, t: propT }) {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(135px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 135px), 1fr))',
           gap: '14px',
           marginBottom: '20px'
         }}
@@ -164,7 +165,7 @@ export default function ClimateCard({ climateResult, t: propT }) {
               margin: '4px 0'
             }}
           >
-            {temperature_c !== null ? `${temperature_c.toFixed(1)}°C` : 'N/A'}
+            {typeof temperature_c === 'number' ? `${temperature_c.toFixed(1)}°C` : (t?.common?.na || 'N/A')}
           </div>
           <div style={{ fontSize: '0.72rem', color: '#8BC34A' }}>
             {t?.climateSection?.optimalTemp || "Optimal: 23° - 28°C"}
@@ -192,7 +193,7 @@ export default function ClimateCard({ climateResult, t: propT }) {
               margin: '4px 0'
             }}
           >
-            {relative_humidity_pct !== null ? `${relative_humidity_pct.toFixed(0)}%` : 'N/A'}
+            {typeof relative_humidity_pct === 'number' ? `${relative_humidity_pct.toFixed(0)}%` : (t?.common?.na || 'N/A')}
           </div>
           <div style={{ fontSize: '0.72rem', color: '#8BC34A' }}>
             {t?.climateSection?.optimalHumidity || "Optimal: 70% - 85%"}
@@ -248,7 +249,7 @@ export default function ClimateCard({ climateResult, t: propT }) {
               margin: '4px 0'
             }}
           >
-            {wind_speed_kmh !== null ? `${wind_speed_kmh} km/h` : 'Calm'}
+            {typeof wind_speed_kmh === 'number' ? `${wind_speed_kmh} ${t?.climateSection?.kmhUnit || 'km/h'}` : (t?.climateSection?.calm || 'Calm')}
           </div>
           <div style={{ fontSize: '0.72rem', color: '#D4EDDA' }}>
             {t?.climateSection?.naturalVentilation || "Natural Bed Ventilation"}
@@ -292,24 +293,24 @@ export default function ClimateCard({ climateResult, t: propT }) {
               paddingTop: '12px',
               borderTop: '1px solid rgba(164, 212, 154, 0.2)',
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
               gap: '10px'
             }}
           >
             <div style={{ background: 'rgba(0, 0, 0, 0.25)', padding: '10px 14px', borderRadius: '6px' }}>
               <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#81C784', textTransform: 'uppercase' }}>
-                Chawki (1st & 2nd Instar)
+                {t?.climateSection?.chawkiTitle || "Chawki (1st & 2nd Instar)"}
               </div>
               <div style={{ fontSize: '0.8rem', color: '#FAF8F0', marginTop: '2px' }}>
-                {rearing_suitability.chawki_recommendation || "26-28°C • 80-85% RH (Tender chopped leaves under paraffin paper)"}
+                {t?.climateSection?.chawkiNorms || rearing_suitability.chawki_recommendation || "26-28°C • 80-85% RH (Tender chopped leaves under paraffin paper)"}
               </div>
             </div>
             <div style={{ background: 'rgba(0, 0, 0, 0.25)', padding: '10px 14px', borderRadius: '6px' }}>
               <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#64B5F6', textTransform: 'uppercase' }}>
-                Late Age (4th & 5th Instar)
+                {t?.climateSection?.lateAgeTitle || "Late Age (4th & 5th Instar)"}
               </div>
               <div style={{ fontSize: '0.8rem', color: '#FAF8F0', marginTop: '2px' }}>
-                {rearing_suitability.late_age_recommendation || "24-26°C • 70-75% RH (Whole shoots with active cross-ventilation)"}
+                {t?.climateSection?.lateAgeNorms || rearing_suitability.late_age_recommendation || "24-26°C • 70-75% RH (Whole shoots with active cross-ventilation)"}
               </div>
             </div>
           </div>
@@ -328,11 +329,12 @@ export default function ClimateCard({ climateResult, t: propT }) {
           border: '1px solid rgba(164, 212, 154, 0.15)'
         }}
       >
-        <strong>Outdoor Ambient vs Rearing House Note:</strong> Readings reflect regional meteorological observations. Inside the silkworm rearing house, microclimate must be proactively regulated using air circulation, wet gunny curtains, or room warmers to match instar thresholds.
+        <strong>{t?.climateSection?.outdoorNoticeTitle || "Outdoor Ambient vs Rearing House Note:"}</strong>{' '}
+        {t?.climateSection?.outdoorNoticeText || "Readings reflect regional meteorological observations. Inside the silkworm rearing house, microclimate must be proactively regulated using air circulation, wet gunny curtains, or room warmers to match instar thresholds."}
       </div>
 
       <div style={{ fontSize: '0.74rem', color: '#A4D49A', marginTop: '14px', textAlign: 'right' }}>
-        {t?.climateSection?.liveTimestamp || "Live Meteorological Feed • Timestamp:"} {retrieval_time}
+        {t?.climateSection?.liveTimestamp || "Live Meteorological Feed • Timestamp:"} {translateBackend(retrieval_time)}
       </div>
     </div>
   );

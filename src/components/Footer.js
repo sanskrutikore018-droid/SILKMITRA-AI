@@ -1,9 +1,12 @@
 'use client';
+import { usePathname } from 'next/navigation';
 import { useLanguage } from '../context/LanguageContext';
 
 export default function Footer({ t: propT }) {
   const { t: contextT } = useLanguage();
   const t = propT || contextT;
+  const pathname = usePathname() || '/';
+  const isHome = pathname === '/';
 
   return (
     <footer
@@ -20,7 +23,7 @@ export default function Footer({ t: propT }) {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
             gap: '40px',
             marginBottom: '50px'
           }}
@@ -103,37 +106,37 @@ export default function Footer({ t: propT }) {
 
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px', fontSize: '0.9rem' }}>
               <li>
-                <a href="#home" style={{ color: '#C7D9CD', transition: 'var(--transition)' }} onMouseOver={(e) => (e.currentTarget.style.color = '#8BC34A')} onMouseOut={(e) => (e.currentTarget.style.color = '#C7D9CD')}>
+                <a href={isHome ? '#home' : '/'} style={{ color: '#C7D9CD', transition: 'var(--transition)' }} onMouseOver={(e) => (e.currentTarget.style.color = '#8BC34A')} onMouseOut={(e) => (e.currentTarget.style.color = '#C7D9CD')}>
                   {t?.nav?.home || "Home"}
                 </a>
               </li>
               <li>
-                <a href="#about" style={{ color: '#C7D9CD', transition: 'var(--transition)' }} onMouseOver={(e) => (e.currentTarget.style.color = '#8BC34A')} onMouseOut={(e) => (e.currentTarget.style.color = '#C7D9CD')}>
+                <a href={isHome ? '#our-story' : '/#our-story'} style={{ color: '#C7D9CD', transition: 'var(--transition)' }} onMouseOver={(e) => (e.currentTarget.style.color = '#8BC34A')} onMouseOut={(e) => (e.currentTarget.style.color = '#C7D9CD')}>
                   {t?.nav?.ourStory || t?.nav?.about || "Our Story"}
                 </a>
               </li>
               <li>
-                <a href="#leaf-analysis" style={{ color: '#C7D9CD', transition: 'var(--transition)' }} onMouseOver={(e) => (e.currentTarget.style.color = '#8BC34A')} onMouseOut={(e) => (e.currentTarget.style.color = '#C7D9CD')}>
+                <a href={isHome ? '#leaf-analysis' : '/leaf-analysis'} style={{ color: '#C7D9CD', transition: 'var(--transition)' }} onMouseOver={(e) => (e.currentTarget.style.color = '#8BC34A')} onMouseOut={(e) => (e.currentTarget.style.color = '#C7D9CD')}>
                   {t?.nav?.leafAnalysis || "Leaf Analysis"}
                 </a>
               </li>
               <li>
-                <a href="#climate-analysis" style={{ color: '#C7D9CD', transition: 'var(--transition)' }} onMouseOver={(e) => (e.currentTarget.style.color = '#8BC34A')} onMouseOut={(e) => (e.currentTarget.style.color = '#C7D9CD')}>
+                <a href={isHome ? '#climate-analysis' : '/climate-analysis'} style={{ color: '#C7D9CD', transition: 'var(--transition)' }} onMouseOver={(e) => (e.currentTarget.style.color = '#8BC34A')} onMouseOut={(e) => (e.currentTarget.style.color = '#C7D9CD')}>
                   {t?.nav?.climate || t?.nav?.climateAnalysis || "Climate"}
                 </a>
               </li>
               <li>
-                <a href="#yield-prediction" style={{ color: '#C7D9CD', transition: 'var(--transition)' }} onMouseOver={(e) => (e.currentTarget.style.color = '#8BC34A')} onMouseOut={(e) => (e.currentTarget.style.color = '#C7D9CD')}>
-                  {t?.nav?.yield || t?.nav?.yieldPrediction || "Yield Prediction"}
+                <a href={isHome ? '#yield-prediction' : '/yield-prediction'} style={{ color: '#C7D9CD', transition: 'var(--transition)' }} onMouseOver={(e) => (e.currentTarget.style.color = '#8BC34A')} onMouseOut={(e) => (e.currentTarget.style.color = '#C7D9CD')}>
+                  {t?.nav?.rearingCapacity || t?.nav?.yield || "Rearing Capacity"}
                 </a>
               </li>
               <li>
-                <a href="#how-it-works" style={{ color: '#C7D9CD', transition: 'var(--transition)' }} onMouseOver={(e) => (e.currentTarget.style.color = '#8BC34A')} onMouseOut={(e) => (e.currentTarget.style.color = '#C7D9CD')}>
+                <a href={isHome ? '#how-it-works' : '/how-it-works'} style={{ color: '#C7D9CD', transition: 'var(--transition)' }} onMouseOver={(e) => (e.currentTarget.style.color = '#8BC34A')} onMouseOut={(e) => (e.currentTarget.style.color = '#C7D9CD')}>
                   {t?.nav?.howItWorks || "How It Works"}
                 </a>
               </li>
               <li>
-                <a href="#contact" style={{ color: '#8BC34A', fontWeight: 600 }}>
+                <a href="#footer-contact" style={{ color: '#8BC34A', fontWeight: 600 }}>
                   {t?.footer?.contactExtension || "Contact & Extension"}
                 </a>
               </li>
@@ -167,7 +170,7 @@ export default function Footer({ t: propT }) {
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
               <span style={{ fontSize: '0.74rem', padding: '5px 10px', borderRadius: '6px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: '#D4EDDA' }}>FastAPI Python (Port 8001)</span>
               <span style={{ fontSize: '0.74rem', padding: '5px 10px', borderRadius: '6px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: '#D4EDDA' }}>Next.js 16</span>
-              <span style={{ fontSize: '0.74rem', padding: '5px 10px', borderRadius: '6px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: '#D4EDDA' }}>Scikit-Learn ML</span>
+              <span style={{ fontSize: '0.74rem', padding: '5px 10px', borderRadius: '6px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: '#D4EDDA' }}>Scikit-Learn SVM &amp; YOLOv8</span>
               <span style={{ fontSize: '0.74rem', padding: '5px 10px', borderRadius: '6px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: '#D4EDDA' }}>Pillow & NumPy CV</span>
               <span style={{ fontSize: '0.74rem', padding: '5px 10px', borderRadius: '6px', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)', color: '#D4EDDA' }}>Open-Meteo API</span>
             </div>
@@ -211,7 +214,7 @@ export default function Footer({ t: propT }) {
                   <line x1="12" y1="16" x2="12" y2="12" />
                   <line x1="12" y1="8" x2="12.01" y2="8" />
                 </svg>
-                <a href="http://127.0.0.1:8001/docs" target="_blank" rel="noreferrer" style={{ color: '#FAF8F0', textDecoration: 'underline' }}>
+                <a href={`${process.env.NEXT_PUBLIC_API_BASE_URL || "http://127.0.0.1:8001"}/docs`} target="_blank" rel="noreferrer" style={{ color: '#FAF8F0', textDecoration: 'underline' }}>
                   {t?.footer?.fastApiDocs || "FastAPI Interactive Documentation ↗"}
                 </a>
               </div>
@@ -232,7 +235,7 @@ export default function Footer({ t: propT }) {
             lineHeight: 1.6
           }}
         >
-          <strong style={{ color: '#F7D070' }}>Educational & Field Research Notice: </strong>
+          <strong style={{ color: '#F7D070' }}>{t?.footer?.educationalNoticeTitle || "Educational & Field Research Notice:"} </strong>
           {t?.footer?.educationalNotice || "Academic & Demonstration Disclaimer: This application provides data-driven decision support and benchmark approximations. Always consult your regional Sericulture Extension Officer (SEO) for certified field recommendations."}
         </div>
 

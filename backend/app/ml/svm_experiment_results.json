@@ -1,0 +1,968 @@
+{
+  "dataset_splits": {
+    "train_count": 748,
+    "val_count": 163,
+    "trainval_count": 911,
+    "test_count": 163,
+    "classes": [
+      "Healthy",
+      "Leaf Rust",
+      "Leaf Spot"
+    ],
+    "missing_target_classes": [
+      "Powdery Mildew",
+      "Tukra"
+    ],
+    "missing_classes_note": "Retained 3-class supervised formulation because 0 authentic images exist for Powdery Mildew and Tukra."
+  },
+  "feature_audit": {
+    "feature_count": 48,
+    "nan_count": 0,
+    "inf_count": 0,
+    "zero_variance_features": [],
+    "high_correlation_pairs_gt_0_95": [
+      [
+        "hsv_v_mean",
+        "lab_l_mean",
+        0.9838
+      ],
+      [
+        "hsv_v_std",
+        "lab_l_std",
+        0.9725
+      ],
+      [
+        "glcm_d1_contrast_mean",
+        "glcm_d2_contrast_mean",
+        0.9913
+      ],
+      [
+        "glcm_d1_contrast_range",
+        "glcm_d2_contrast_range",
+        0.9632
+      ],
+      [
+        "glcm_d1_dissimilarity_mean",
+        "glcm_d2_dissimilarity_mean",
+        0.9915
+      ],
+      [
+        "glcm_d1_homogeneity_mean",
+        "glcm_d2_homogeneity_mean",
+        0.9931
+      ],
+      [
+        "glcm_d1_energy_mean",
+        "glcm_d2_energy_mean",
+        0.997
+      ],
+      [
+        "veg_exg_mean",
+        "veg_cive_mean",
+        0.9965
+      ],
+      [
+        "veg_exr_mean",
+        "veg_ndvi_proxy",
+        0.9758
+      ]
+    ],
+    "top_10_features_by_mi": [
+      {
+        "feature": "veg_ndvi_proxy",
+        "anova_f": 1010.3,
+        "mutual_info": 0.5952
+      },
+      {
+        "feature": "veg_exr_mean",
+        "anova_f": 901.43,
+        "mutual_info": 0.5849
+      },
+      {
+        "feature": "hsv_h_mean",
+        "anova_f": 876.85,
+        "mutual_info": 0.5504
+      },
+      {
+        "feature": "ratio_chlorotic_yellow",
+        "anova_f": 482.69,
+        "mutual_info": 0.4944
+      },
+      {
+        "feature": "lab_a_mean",
+        "anova_f": 450.66,
+        "mutual_info": 0.3811
+      },
+      {
+        "feature": "hsv_h_skew",
+        "anova_f": 48.34,
+        "mutual_info": 0.2759
+      },
+      {
+        "feature": "ratio_necrotic_brown",
+        "anova_f": 141.72,
+        "mutual_info": 0.2717
+      },
+      {
+        "feature": "lab_a_std",
+        "anova_f": 185.42,
+        "mutual_info": 0.2218
+      },
+      {
+        "feature": "ratio_chlorophyll_green",
+        "anova_f": 221.69,
+        "mutual_info": 0.2021
+      },
+      {
+        "feature": "lab_b_mean",
+        "anova_f": 156.86,
+        "mutual_info": 0.2002
+      }
+    ],
+    "bottom_5_features_by_mi": [
+      {
+        "feature": "glcm_d2_homogeneity_mean",
+        "anova_f": 19.51,
+        "mutual_info": 0.0
+      },
+      {
+        "feature": "hu_moment_1",
+        "anova_f": 2.94,
+        "mutual_info": 0.0
+      },
+      {
+        "feature": "hu_moment_4",
+        "anova_f": 6.0,
+        "mutual_info": 0.0
+      },
+      {
+        "feature": "hu_moment_5",
+        "anova_f": 0.19,
+        "mutual_info": 0.0
+      },
+      {
+        "feature": "hu_moment_7",
+        "anova_f": 2.08,
+        "mutual_info": 0.0
+      }
+    ]
+  },
+  "cv5_and_val_comparison": {
+    "SVM_RBF_Baseline_C1": {
+      "cv5_accuracy_mean": 0.9224,
+      "cv5_accuracy_std": 0.0206,
+      "cv5_macro_f1_mean": 0.9049,
+      "cv5_macro_f1_std": 0.0249,
+      "train_accuracy": 0.984,
+      "train_val_acc_gap": 0.0208,
+      "val_metrics": {
+        "accuracy": 0.9632,
+        "macro_precision": 0.9647,
+        "macro_recall": 0.9532,
+        "macro_f1": 0.9584,
+        "per_class_f1": {
+          "Healthy": 0.976,
+          "Leaf Rust": 0.9605,
+          "Leaf Spot": 0.9388
+        },
+        "confusion_matrix": [
+          [
+            61,
+            3,
+            0
+          ],
+          [
+            0,
+            73,
+            1
+          ],
+          [
+            0,
+            2,
+            23
+          ]
+        ],
+        "roc_auc_macro_ovr": 0.9964,
+        "log_loss": 0.1232,
+        "multiclass_brier": 0.064,
+        "ece_10bin": 0.0427
+      }
+    },
+    "SVM_RBF_C2_balanced": {
+      "cv5_accuracy_mean": 0.9224,
+      "cv5_accuracy_std": 0.022,
+      "cv5_macro_f1_mean": 0.9012,
+      "cv5_macro_f1_std": 0.0258,
+      "train_accuracy": 0.996,
+      "train_val_acc_gap": 0.0389,
+      "val_metrics": {
+        "accuracy": 0.9571,
+        "macro_precision": 0.9517,
+        "macro_recall": 0.9487,
+        "macro_f1": 0.9499,
+        "per_class_f1": {
+          "Healthy": 0.976,
+          "Leaf Rust": 0.9536,
+          "Leaf Spot": 0.92
+        },
+        "confusion_matrix": [
+          [
+            61,
+            3,
+            0
+          ],
+          [
+            0,
+            72,
+            2
+          ],
+          [
+            0,
+            2,
+            23
+          ]
+        ],
+        "roc_auc_macro_ovr": 0.9972,
+        "log_loss": 0.1146,
+        "multiclass_brier": 0.0579,
+        "ece_10bin": 0.0492
+      }
+    },
+    "SVM_RBF_C5_balanced": {
+      "cv5_accuracy_mean": 0.9291,
+      "cv5_accuracy_std": 0.0228,
+      "cv5_macro_f1_mean": 0.9124,
+      "cv5_macro_f1_std": 0.0259,
+      "train_accuracy": 1.0,
+      "train_val_acc_gap": 0.0368,
+      "val_metrics": {
+        "accuracy": 0.9632,
+        "macro_precision": 0.9641,
+        "macro_recall": 0.9451,
+        "macro_f1": 0.9538,
+        "per_class_f1": {
+          "Healthy": 0.9841,
+          "Leaf Rust": 0.9605,
+          "Leaf Spot": 0.9167
+        },
+        "confusion_matrix": [
+          [
+            62,
+            2,
+            0
+          ],
+          [
+            0,
+            73,
+            1
+          ],
+          [
+            0,
+            3,
+            22
+          ]
+        ],
+        "roc_auc_macro_ovr": 0.9977,
+        "log_loss": 0.1167,
+        "multiclass_brier": 0.0598,
+        "ece_10bin": 0.0434
+      }
+    },
+    "SVM_RBF_C10_balanced": {
+      "cv5_accuracy_mean": 0.9304,
+      "cv5_accuracy_std": 0.0185,
+      "cv5_macro_f1_mean": 0.9149,
+      "cv5_macro_f1_std": 0.0196,
+      "train_accuracy": 1.0,
+      "train_val_acc_gap": 0.0429,
+      "val_metrics": {
+        "accuracy": 0.9571,
+        "macro_precision": 0.9602,
+        "macro_recall": 0.9399,
+        "macro_f1": 0.949,
+        "per_class_f1": {
+          "Healthy": 0.976,
+          "Leaf Rust": 0.9542,
+          "Leaf Spot": 0.9167
+        },
+        "confusion_matrix": [
+          [
+            61,
+            3,
+            0
+          ],
+          [
+            0,
+            73,
+            1
+          ],
+          [
+            0,
+            3,
+            22
+          ]
+        ],
+        "roc_auc_macro_ovr": 0.9968,
+        "log_loss": 0.1247,
+        "multiclass_brier": 0.065,
+        "ece_10bin": 0.0311
+      }
+    },
+    "SVM_RBF_C5_gamma002": {
+      "cv5_accuracy_mean": 0.9291,
+      "cv5_accuracy_std": 0.0199,
+      "cv5_macro_f1_mean": 0.9116,
+      "cv5_macro_f1_std": 0.0233,
+      "train_accuracy": 1.0,
+      "train_val_acc_gap": 0.0368,
+      "val_metrics": {
+        "accuracy": 0.9632,
+        "macro_precision": 0.9641,
+        "macro_recall": 0.9451,
+        "macro_f1": 0.9538,
+        "per_class_f1": {
+          "Healthy": 0.9841,
+          "Leaf Rust": 0.9605,
+          "Leaf Spot": 0.9167
+        },
+        "confusion_matrix": [
+          [
+            62,
+            2,
+            0
+          ],
+          [
+            0,
+            73,
+            1
+          ],
+          [
+            0,
+            3,
+            22
+          ]
+        ],
+        "roc_auc_macro_ovr": 0.9978,
+        "log_loss": 0.1166,
+        "multiclass_brier": 0.0597,
+        "ece_10bin": 0.0448
+      }
+    },
+    "SVM_RBF_C5_unweighted": {
+      "cv5_accuracy_mean": 0.9331,
+      "cv5_accuracy_std": 0.0166,
+      "cv5_macro_f1_mean": 0.9191,
+      "cv5_macro_f1_std": 0.0158,
+      "train_accuracy": 1.0,
+      "train_val_acc_gap": 0.0429,
+      "val_metrics": {
+        "accuracy": 0.9571,
+        "macro_precision": 0.9602,
+        "macro_recall": 0.9399,
+        "macro_f1": 0.949,
+        "per_class_f1": {
+          "Healthy": 0.976,
+          "Leaf Rust": 0.9542,
+          "Leaf Spot": 0.9167
+        },
+        "confusion_matrix": [
+          [
+            61,
+            3,
+            0
+          ],
+          [
+            0,
+            73,
+            1
+          ],
+          [
+            0,
+            3,
+            22
+          ]
+        ],
+        "roc_auc_macro_ovr": 0.998,
+        "log_loss": 0.114,
+        "multiclass_brier": 0.058,
+        "ece_10bin": 0.039
+      }
+    },
+    "SVM_Linear_C1": {
+      "cv5_accuracy_mean": 0.9157,
+      "cv5_accuracy_std": 0.0367,
+      "cv5_macro_f1_mean": 0.8972,
+      "cv5_macro_f1_std": 0.0349,
+      "train_accuracy": 0.9746,
+      "train_val_acc_gap": 0.0175,
+      "val_metrics": {
+        "accuracy": 0.9571,
+        "macro_precision": 0.9517,
+        "macro_recall": 0.9487,
+        "macro_f1": 0.9499,
+        "per_class_f1": {
+          "Healthy": 0.976,
+          "Leaf Rust": 0.9536,
+          "Leaf Spot": 0.92
+        },
+        "confusion_matrix": [
+          [
+            61,
+            3,
+            0
+          ],
+          [
+            0,
+            72,
+            2
+          ],
+          [
+            0,
+            2,
+            23
+          ]
+        ],
+        "roc_auc_macro_ovr": 0.9928,
+        "log_loss": 0.157,
+        "multiclass_brier": 0.0794,
+        "ece_10bin": 0.0372
+      }
+    },
+    "SVM_Poly_d2_C5": {
+      "cv5_accuracy_mean": 0.8635,
+      "cv5_accuracy_std": 0.0401,
+      "cv5_macro_f1_mean": 0.8408,
+      "cv5_macro_f1_std": 0.0403,
+      "train_accuracy": 0.9746,
+      "train_val_acc_gap": 0.0728,
+      "val_metrics": {
+        "accuracy": 0.9018,
+        "macro_precision": 0.8907,
+        "macro_recall": 0.8958,
+        "macro_f1": 0.8929,
+        "per_class_f1": {
+          "Healthy": 0.896,
+          "Leaf Rust": 0.92,
+          "Leaf Spot": 0.8627
+        },
+        "confusion_matrix": [
+          [
+            56,
+            6,
+            2
+          ],
+          [
+            3,
+            69,
+            2
+          ],
+          [
+            2,
+            1,
+            22
+          ]
+        ],
+        "roc_auc_macro_ovr": 0.9733,
+        "log_loss": 0.3054,
+        "multiclass_brier": 0.1599,
+        "ece_10bin": 0.0604
+      }
+    },
+    "LogisticRegression_C1": {
+      "cv5_accuracy_mean": 0.9197,
+      "cv5_accuracy_std": 0.0403,
+      "cv5_macro_f1_mean": 0.9039,
+      "cv5_macro_f1_std": 0.0406,
+      "train_accuracy": 0.9572,
+      "train_val_acc_gap": -0.006,
+      "val_metrics": {
+        "accuracy": 0.9632,
+        "macro_precision": 0.9647,
+        "macro_recall": 0.9532,
+        "macro_f1": 0.9584,
+        "per_class_f1": {
+          "Healthy": 0.976,
+          "Leaf Rust": 0.9605,
+          "Leaf Spot": 0.9388
+        },
+        "confusion_matrix": [
+          [
+            61,
+            3,
+            0
+          ],
+          [
+            0,
+            73,
+            1
+          ],
+          [
+            0,
+            2,
+            23
+          ]
+        ],
+        "roc_auc_macro_ovr": 0.9918,
+        "log_loss": 0.1468,
+        "multiclass_brier": 0.0719,
+        "ece_10bin": 0.0213
+      }
+    },
+    "RandomForest_200": {
+      "cv5_accuracy_mean": 0.9157,
+      "cv5_accuracy_std": 0.0146,
+      "cv5_macro_f1_mean": 0.8974,
+      "cv5_macro_f1_std": 0.0114,
+      "train_accuracy": 1.0,
+      "train_val_acc_gap": 0.0491,
+      "val_metrics": {
+        "accuracy": 0.9509,
+        "macro_precision": 0.941,
+        "macro_recall": 0.9523,
+        "macro_f1": 0.9458,
+        "per_class_f1": {
+          "Healthy": 0.9677,
+          "Leaf Rust": 0.9467,
+          "Leaf Spot": 0.9231
+        },
+        "confusion_matrix": [
+          [
+            60,
+            4,
+            0
+          ],
+          [
+            0,
+            71,
+            3
+          ],
+          [
+            0,
+            1,
+            24
+          ]
+        ],
+        "roc_auc_macro_ovr": 0.9938,
+        "log_loss": 0.23,
+        "multiclass_brier": 0.1111,
+        "ece_10bin": 0.1169
+      }
+    },
+    "ExtraTrees_200": {
+      "cv5_accuracy_mean": 0.9077,
+      "cv5_accuracy_std": 0.0151,
+      "cv5_macro_f1_mean": 0.8805,
+      "cv5_macro_f1_std": 0.0179,
+      "train_accuracy": 1.0,
+      "train_val_acc_gap": 0.0675,
+      "val_metrics": {
+        "accuracy": 0.9325,
+        "macro_precision": 0.9432,
+        "macro_recall": 0.8947,
+        "macro_f1": 0.914,
+        "per_class_f1": {
+          "Healthy": 0.9677,
+          "Leaf Rust": 0.9299,
+          "Leaf Spot": 0.8444
+        },
+        "confusion_matrix": [
+          [
+            60,
+            4,
+            0
+          ],
+          [
+            0,
+            73,
+            1
+          ],
+          [
+            0,
+            6,
+            19
+          ]
+        ],
+        "roc_auc_macro_ovr": 0.9963,
+        "log_loss": 0.2284,
+        "multiclass_brier": 0.1091,
+        "ece_10bin": 0.1133
+      }
+    },
+    "GradientBoosting_150": {
+      "cv5_accuracy_mean": 0.9064,
+      "cv5_accuracy_std": 0.0242,
+      "cv5_macro_f1_mean": 0.8826,
+      "cv5_macro_f1_std": 0.0237,
+      "train_accuracy": 1.0,
+      "train_val_acc_gap": 0.0613,
+      "val_metrics": {
+        "accuracy": 0.9387,
+        "macro_precision": 0.936,
+        "macro_recall": 0.9168,
+        "macro_f1": 0.9254,
+        "per_class_f1": {
+          "Healthy": 0.96,
+          "Leaf Rust": 0.9412,
+          "Leaf Spot": 0.875
+        },
+        "confusion_matrix": [
+          [
+            60,
+            4,
+            0
+          ],
+          [
+            0,
+            72,
+            2
+          ],
+          [
+            1,
+            3,
+            21
+          ]
+        ],
+        "roc_auc_macro_ovr": 0.9928,
+        "log_loss": 0.1711,
+        "multiclass_brier": 0.0963,
+        "ece_10bin": 0.0406
+      }
+    },
+    "MLP_64_32": {
+      "cv5_accuracy_mean": 0.909,
+      "cv5_accuracy_std": 0.0228,
+      "cv5_macro_f1_mean": 0.886,
+      "cv5_macro_f1_std": 0.0277,
+      "train_accuracy": 0.9479,
+      "train_val_acc_gap": -0.003,
+      "val_metrics": {
+        "accuracy": 0.9509,
+        "macro_precision": 0.9545,
+        "macro_recall": 0.9354,
+        "macro_f1": 0.9441,
+        "per_class_f1": {
+          "Healthy": 0.9683,
+          "Leaf Rust": 0.9474,
+          "Leaf Spot": 0.9167
+        },
+        "confusion_matrix": [
+          [
+            61,
+            3,
+            0
+          ],
+          [
+            1,
+            72,
+            1
+          ],
+          [
+            0,
+            3,
+            22
+          ]
+        ],
+        "roc_auc_macro_ovr": 0.9864,
+        "log_loss": 0.1814,
+        "multiclass_brier": 0.0929,
+        "ece_10bin": 0.0477
+      }
+    }
+  },
+  "selected_svm_config": "SVM_RBF_Baseline_C1",
+  "selected_svm_params": {
+    "C": 1.0,
+    "kernel": "rbf",
+    "gamma": "scale",
+    "class_weight": "balanced"
+  },
+  "held_out_test_evaluations": {
+    "Baseline_SVM_RBF_C1_TrainVal": {
+      "accuracy": 0.9816,
+      "macro_precision": 0.9698,
+      "macro_recall": 0.9777,
+      "macro_f1": 0.9736,
+      "per_class_f1": {
+        "Healthy": 1.0,
+        "Leaf Rust": 0.9796,
+        "Leaf Spot": 0.9412
+      },
+      "confusion_matrix": [
+        [
+          64,
+          0,
+          0
+        ],
+        [
+          0,
+          72,
+          2
+        ],
+        [
+          0,
+          1,
+          24
+        ]
+      ],
+      "roc_auc_macro_ovr": 0.9958,
+      "log_loss": 0.1011,
+      "multiclass_brier": 0.0478,
+      "ece_10bin": 0.0391,
+      "trainval_accuracy": 0.9857,
+      "overfitting_gap": 0.0041,
+      "fit_time_s": 0.213,
+      "median_cpu_latency_ms": 0.983
+    },
+    "Best_SVM_RBF_Baseline_C1_RawPlatt": {
+      "accuracy": 0.9816,
+      "macro_precision": 0.9698,
+      "macro_recall": 0.9777,
+      "macro_f1": 0.9736,
+      "per_class_f1": {
+        "Healthy": 1.0,
+        "Leaf Rust": 0.9796,
+        "Leaf Spot": 0.9412
+      },
+      "confusion_matrix": [
+        [
+          64,
+          0,
+          0
+        ],
+        [
+          0,
+          72,
+          2
+        ],
+        [
+          0,
+          1,
+          24
+        ]
+      ],
+      "roc_auc_macro_ovr": 0.9958,
+      "log_loss": 0.1011,
+      "multiclass_brier": 0.0478,
+      "ece_10bin": 0.0391,
+      "trainval_accuracy": 0.9857,
+      "overfitting_gap": 0.0041,
+      "fit_time_s": 0.206,
+      "median_cpu_latency_ms": 0.708
+    },
+    "Best_SVM_RBF_Baseline_C1_Calibrated_Sigmoid_CV5": {
+      "accuracy": 0.9816,
+      "macro_precision": 0.9698,
+      "macro_recall": 0.9777,
+      "macro_f1": 0.9736,
+      "per_class_f1": {
+        "Healthy": 1.0,
+        "Leaf Rust": 0.9796,
+        "Leaf Spot": 0.9412
+      },
+      "confusion_matrix": [
+        [
+          64,
+          0,
+          0
+        ],
+        [
+          0,
+          72,
+          2
+        ],
+        [
+          0,
+          1,
+          24
+        ]
+      ],
+      "roc_auc_macro_ovr": 0.9937,
+      "log_loss": 0.1893,
+      "multiclass_brier": 0.0728,
+      "ece_10bin": 0.1275,
+      "trainval_accuracy": 0.9835,
+      "overfitting_gap": 0.0019,
+      "fit_time_s": 0.364,
+      "median_cpu_latency_ms": 15.91
+    },
+    "Best_SVM_RBF_Baseline_C1_Calibrated_Isotonic_CV5": {
+      "accuracy": 0.9693,
+      "macro_precision": 0.9586,
+      "macro_recall": 0.9598,
+      "macro_f1": 0.9591,
+      "per_class_f1": {
+        "Healthy": 0.9846,
+        "Leaf Rust": 0.9726,
+        "Leaf Spot": 0.92
+      },
+      "confusion_matrix": [
+        [
+          64,
+          0,
+          0
+        ],
+        [
+          1,
+          71,
+          2
+        ],
+        [
+          1,
+          1,
+          23
+        ]
+      ],
+      "roc_auc_macro_ovr": 0.9933,
+      "log_loss": 0.1528,
+      "multiclass_brier": 0.0694,
+      "ece_10bin": 0.0741,
+      "trainval_accuracy": 0.9857,
+      "overfitting_gap": 0.0164,
+      "fit_time_s": 0.255,
+      "median_cpu_latency_ms": 17.553
+    },
+    "ExtraTrees_200_TrainVal": {
+      "accuracy": 0.9264,
+      "macro_precision": 0.9351,
+      "macro_recall": 0.8813,
+      "macro_f1": 0.9022,
+      "per_class_f1": {
+        "Healthy": 0.9524,
+        "Leaf Rust": 0.9359,
+        "Leaf Spot": 0.8182
+      },
+      "confusion_matrix": [
+        [
+          60,
+          4,
+          0
+        ],
+        [
+          0,
+          73,
+          1
+        ],
+        [
+          2,
+          5,
+          18
+        ]
+      ],
+      "roc_auc_macro_ovr": 0.9919,
+      "log_loss": 0.2482,
+      "multiclass_brier": 0.1209,
+      "ece_10bin": 0.1136,
+      "trainval_accuracy": 1.0,
+      "overfitting_gap": 0.0736,
+      "fit_time_s": 0.615,
+      "median_cpu_latency_ms": 86.123
+    },
+    "MLP_64_32_TrainVal": {
+      "accuracy": 0.9202,
+      "macro_precision": 0.916,
+      "macro_recall": 0.8687,
+      "macro_f1": 0.887,
+      "per_class_f1": {
+        "Healthy": 0.9531,
+        "Leaf Rust": 0.9351,
+        "Leaf Spot": 0.7727
+      },
+      "confusion_matrix": [
+        [
+          61,
+          2,
+          1
+        ],
+        [
+          1,
+          72,
+          1
+        ],
+        [
+          2,
+          6,
+          17
+        ]
+      ],
+      "roc_auc_macro_ovr": 0.9717,
+      "log_loss": 0.2992,
+      "multiclass_brier": 0.1585,
+      "ece_10bin": 0.0858,
+      "trainval_accuracy": 0.9265,
+      "overfitting_gap": 0.0063,
+      "fit_time_s": 0.236,
+      "median_cpu_latency_ms": 0.925
+    }
+  },
+  "best_svm_candidate_name": "Baseline_SVM_RBF_C1_TrainVal",
+  "full_dataset_5fold_group_cv": {
+    "Baseline_SVM_RBF_C1": {
+      "cv5_accuracy": "0.9553 \u00b1 0.0075",
+      "cv5_macro_f1": "0.9445 \u00b1 0.0093",
+      "cv5_brier": "0.0727 \u00b1 0.0098"
+    },
+    "Best_SVM_RBF_Baseline_C1_RawPlatt": {
+      "cv5_accuracy": "0.9553 \u00b1 0.0075",
+      "cv5_macro_f1": "0.9445 \u00b1 0.0093",
+      "cv5_brier": "0.0727 \u00b1 0.0098"
+    }
+  },
+  "confidence_threshold_sweep": {
+    "Baseline_SVM_RBF_C1_TrainVal": [
+      {
+        "threshold": 0.5,
+        "coverage_pct": 99.39,
+        "accepted_count": 162,
+        "abstained_count": 1,
+        "selective_accuracy": 0.9815,
+        "abstained_errors_caught": 1,
+        "abstained_correct_sacrificed": 0
+      },
+      {
+        "threshold": 0.55,
+        "coverage_pct": 98.16,
+        "accepted_count": 160,
+        "abstained_count": 3,
+        "selective_accuracy": 0.9812,
+        "abstained_errors_caught": 1,
+        "abstained_correct_sacrificed": 2
+      },
+      {
+        "threshold": 0.6,
+        "coverage_pct": 97.55,
+        "accepted_count": 159,
+        "abstained_count": 4,
+        "selective_accuracy": 0.9811,
+        "abstained_errors_caught": 1,
+        "abstained_correct_sacrificed": 3
+      },
+      {
+        "threshold": 0.65,
+        "coverage_pct": 97.55,
+        "accepted_count": 159,
+        "abstained_count": 4,
+        "selective_accuracy": 0.9811,
+        "abstained_errors_caught": 1,
+        "abstained_correct_sacrificed": 3
+      },
+      {
+        "threshold": 0.7,
+        "coverage_pct": 97.55,
+        "accepted_count": 159,
+        "abstained_count": 4,
+        "selective_accuracy": 0.9811,
+        "abstained_errors_caught": 1,
+        "abstained_correct_sacrificed": 3
+      },
+      {
+        "threshold": 0.75,
+        "coverage_pct": 93.25,
+        "accepted_count": 152,
+        "abstained_count": 11,
+        "selective_accuracy": 0.9868,
+        "abstained_errors_caught": 2,
+        "abstained_correct_sacrificed": 9
+      }
+    ]
+  }
+}

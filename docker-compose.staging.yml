@@ -1,0 +1,74 @@
+# ==============================================================================
+# SILKMITRA AI — Private Staging Docker Compose Configuration
+# Orchestrates Next.js Frontend, FastAPI Backend, and Persistent SQLite Storage
+# ==============================================================================
+
+version: '3.8'
+
+services:
+  # 1. FastAPI Backend Daemon
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: silkmitra_backend_staging
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8001:8001"
+    environment:
+      - APP_NAME=SILKMITRA AI
+      - APP_ENV=staging
+      - HOST=0.0.0.0
+      - PORT=8001
+      - CORS_ORIGINS=https://staging.silkmitra.com,http://localhost:3000
+      - ENABLE_DOCS=true
+      - RATE_LIMIT_PER_MINUTE=60
+      - WEATHER_PROVIDER=open-meteo
+      - EXPERT_SECRET_KEY=${EXPERT_SECRET_KEY:-staging_expert_secret_key_change_in_prod}
+    volumes:
+      # Persistent Volume for SQLite Database & Collected Farmer Specimens
+      - silkmitra_db_data:/app/backend/app/data
+    networks:
+      - silkmitra_net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8001/ready"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+
+  # 2. Next.js Frontend Client
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+      args:
+        - NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8001}
+    container_name: silkmitra_frontend_staging
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      - NODE_ENV=production
+      - NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8001}
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - silkmitra_net
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:3000/"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  silkmitra_db_data:
+    name: silkmitra_staging_db_data
+    driver: local
+
+networks:
+  silkmitra_net:
+    name: silkmitra_staging_network
+    driver: bridge

@@ -1,0 +1,62 @@
+# ==============================================================================
+# SILKMITRA AI — Production Backend Dockerfile
+# Optimized for Python CPU inference (PyTorch CPU + YOLOv8 + Scikit-Learn + SQLite)
+# ==============================================================================
+
+FROM python:3.11-slim AS builder
+
+WORKDIR /app
+
+# Install system dependencies required for OpenCV and NumPy compilation
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    libgl1 \
+    libglib2.0-0 \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy production requirements and install wheels
+COPY backend/requirements-prod.txt .
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements-prod.txt
+
+# Final minimal runtime image
+FROM python:3.11-slim AS runner
+
+WORKDIR /app
+
+# Install runtime libraries for OpenCV
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgl1 \
+    libglib2.0-0 \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy installed Python packages from builder
+COPY --from=builder /usr/local/lib/python3.11/site-packages /usr/local/lib/python3.11/site-packages
+COPY --from=builder /usr/local/bin /usr/local/bin
+
+# Create dedicated non-root application user
+RUN useradd -m -u 1001 -s /bin/bash silkmitra && \
+    mkdir -p /app/backend/app/data /app/backend/app/ml && \
+    chown -R silkmitra:silkmitra /app
+
+# Copy application source code
+COPY --chown=silkmitra:silkmitra backend/app /app/backend/app
+COPY --chown=silkmitra:silkmitra backend/yolov8n.pt /app/backend/yolov8n.pt
+
+USER silkmitra
+
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app/backend \
+    APP_ENV=production \
+    HOST=0.0.0.0 \
+    PORT=8001
+
+EXPOSE 8001
+
+# Liveness & Readiness Probes
+HEALTHCHECK --interval=30s --timeout=5s --start-period=45s --retries=3 \
+    CMD curl -f http://127.0.0.1:8001/ready || exit 1
+
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8001", "--workers", "2"]

@@ -75,7 +75,7 @@ export default function AboutSection({ t }) {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
             gap: '50px',
             alignItems: 'center',
             marginBottom: '65px'

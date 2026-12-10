@@ -142,12 +142,12 @@
     "Leaf Rust": {
       "status": "Leaf Rust (Cerotelium fici)",
       "safe_for_silkworms": false,
-      "action": "Do NOT feed rusted leaves to 1st-4th instar silkworms (causes digestive distress and poor silk shell ratio). Spray 0.2% Carbendazim (Bavistin) or 0.2% Mancozeb. Observe 10-14 days safe withholding period before feeding."
+      "action": "Do NOT feed rusted leaves to 1st-4th instar silkworms (causes digestive distress and poor silk shell ratio). Spray 0.1-0.2% Carbendazim (Bavistin; waiting period: 5-7 days) or 0.2% Mancozeb (Dithane M-45; waiting period: 10 days) before feeding."
     },
     "Leaf Spot": {
       "status": "Cercospora Leaf Spot (Cercospora moricola)",
       "safe_for_silkworms": false,
-      "action": "Remove heavily spotted lower leaves. Spray 0.1% Carbendazim (Bavistin) solution on both upper and lower leaf surfaces. Observe 10 days safe withholding period before feeding to larvae."
+      "action": "Remove heavily spotted lower leaves. Spray 0.1% Carbendazim (Bavistin) solution on both upper and lower leaf surfaces. Observe 5-7 days safe waiting period (or 15 days if combined with 0.01% Plantomycin) before feeding to larvae."
     }
   }
 }

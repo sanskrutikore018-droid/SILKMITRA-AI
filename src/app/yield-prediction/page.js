@@ -1,58 +1,91 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import YieldPrediction from '../../components/YieldPrediction';
 import { useLanguage } from '../../context/LanguageContext';
-import { checkBackendHealth, fetchYieldPrediction } from '../../lib/api';
+import { checkBackendHealth, fetchRearingCapacity } from '../../lib/api';
 
 export default function YieldPredictionPage() {
-  const { lang, setLang, t } = useLanguage();
+  const { lang, setLang, t, translateBackend } = useLanguage();
   const [backendOnline, setBackendOnline] = useState(false);
 
-  const [leafQuantityKg, setLeafQuantityKg] = useState(1150);
-  const [rearingSpaceSqft, setRearingSpaceSqft] = useState(450);
+  const [leafQuantityKg, setLeafQuantityKg] = useState(1100);
+  const [rearingSpaceSqft, setRearingSpaceSqft] = useState(400);
   const [silkwormBreed, setSilkwormBreed] = useState('Crossbreed (PM x CSR2)');
   const [temperatureC, setTemperatureC] = useState(25.5);
   const [humidityPct, setHumidityPct] = useState(75.0);
 
   const [isPredicting, setIsPredicting] = useState(false);
-  const [yieldResult, setYieldResult] = useState(null);
+  const [capacityResult, setCapacityResult] = useState(null);
   const [error, setError] = useState(null);
+  const isSubmittingRef = useRef(false);
 
   useEffect(() => {
+    let active = true;
+    const controller = new AbortController();
     checkBackendHealth().then((res) => {
+      if (!active) return;
       setBackendOnline(res.isOnline);
       if (res.isOnline) {
-        // Run initial prediction
-        handlePredict();
+        handlePredict(controller.signal);
       }
     });
+    return () => {
+      active = false;
+      controller.abort();
+    };
   }, []);
 
-  const handlePredict = async () => {
+  const handlePredict = async (signal = undefined) => {
+    if (isSubmittingRef.current) return;
+
     const qty = parseFloat(leafQuantityKg);
-    if (!qty || qty <= 0) {
-      setError("Please enter a valid mulberry leaf quantity (kg).");
+    const space = parseFloat(rearingSpaceSqft);
+    const parsedTemp = temperatureC !== '' && temperatureC !== null ? parseFloat(temperatureC) : 25.0;
+    const parsedHum = humidityPct !== '' && humidityPct !== null ? parseFloat(humidityPct) : 75.0;
+
+    setCapacityResult(null);
+
+    if (Number.isNaN(qty) || qty <= 0 || qty > 100000) {
+      setError(t.yieldSection?.invalidLeafQty || "Please enter a valid mulberry leaf quantity between 1 and 100,000 kg.");
       return;
     }
+    if (Number.isNaN(space) || space <= 0 || space > 100000) {
+      setError(t.yieldSection?.invalidFloorSpace || "Please enter a valid rearing shed floor area between 1 and 100,000 sq ft.");
+      return;
+    }
+    if (!Number.isFinite(parsedTemp) || parsedTemp < 10 || parsedTemp > 45) {
+      setError(t.yieldSection?.invalidTemperature || "Please enter a valid rearing room temperature between 10°C and 45°C.");
+      return;
+    }
+    if (!Number.isFinite(parsedHum) || parsedHum < 20 || parsedHum > 100) {
+      setError(t.yieldSection?.invalidHumidity || "Please enter a valid relative humidity between 20% and 100%.");
+      return;
+    }
+
+    isSubmittingRef.current = true;
     setIsPredicting(true);
     setError(null);
     try {
       const payload = {
         mulberry_leaf_quantity_kg: qty,
-        rearing_space_sqft: rearingSpaceSqft ? parseFloat(rearingSpaceSqft) : null,
+        rearing_space_sqft: space,
         leaf_freshness_index: 0.88,
-        temperature_c: parseFloat(temperatureC) || 25.0,
-        humidity_pct: parseFloat(humidityPct) || 75.0,
+        temperature_c: parsedTemp,
+        humidity_pct: parsedHum,
         silkworm_breed: silkwormBreed
       };
-      const data = await fetchYieldPrediction(payload);
-      setYieldResult(data);
+      const data = await fetchRearingCapacity(payload, signal && signal instanceof AbortSignal ? signal : undefined);
+      setCapacityResult(data);
     } catch (err) {
-      console.error("Prediction failed:", err);
-      setError(err.message || "Failed to generate cocoon yield prediction.");
+      if (err?.name !== 'AbortError') {
+        console.error("Rearing capacity prediction failed:", err);
+        setCapacityResult(null);
+        setError(translateBackend(err.message) || t.yieldSection?.predictFailed || "Failed to calculate silkworm rearing capacity.");
+      }
     } finally {
+      isSubmittingRef.current = false;
       setIsPredicting(false);
     }
   };
@@ -73,21 +106,21 @@ export default function YieldPredictionPage() {
                 color: '#D4EDDA'
               }}
             >
-              {t.yieldSection?.badge || "SCIKIT-LEARN REGRESSION WORKBENCH"}
+              {t.yieldSection?.badge || "AI-BASED SILKWORM REARING CAPACITY PREDICTION"}
             </div>
             <h1
               style={{
                 fontFamily: 'var(--font-editorial)',
-                fontSize: 'clamp(2.4rem, 4.5vw, 3.4rem)',
+                fontSize: 'clamp(2.2rem, 4.5vw, 3.3rem)',
                 fontWeight: 600,
                 color: '#F4F4E9',
                 marginBottom: '16px'
               }}
             >
-              {t.yieldSection?.heading || "Cocoon Harvest Yield Estimation"}
+              {t.yieldSection?.heading || "How Many Silkworms Should I Rear?"}
             </h1>
-            <p style={{ maxWidth: '640px', margin: '0 auto', color: '#BAC8B7', fontSize: '1.05rem', lineHeight: 1.6 }}>
-              {t.yieldSection?.supportingText || "Estimate fresh green cocoon harvest output (kg) based on available mulberry leaf biomass, tray floor space, and silkworm breed."}
+            <p style={{ maxWidth: '660px', margin: '0 auto', color: '#BAC8B7', fontSize: '1.05rem', lineHeight: 1.6 }}>
+              {t.yieldSection?.supportingText || "Calculate the recommended number of silkworms to rear based on your available mulberry leaves, rearing bed floor space, and silkworm breed using Central Silk Board standards."}
             </p>
           </div>
 
@@ -100,27 +133,32 @@ export default function YieldPredictionPage() {
             }}
           >
             <h3 style={{ fontSize: '1.25rem', color: '#F4F4E9', marginBottom: '22px' }}>
-              {t.yieldSection?.paramsHeading || "Farm Biomass & Rearing Parameters"}
+              {t.yieldSection?.paramsHeading || "Farm Resources & Silkworm Breed Parameters"}
             </h3>
 
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
                 gap: '24px',
                 marginBottom: '30px'
               }}
             >
               <div>
-                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, marginBottom: '8px', color: '#F4F4E9' }}>
-                  {t.yieldSection?.leafInputLabel || "Available Mulberry Leaf (kg):"}
+                <label htmlFor="leaf-qty-input" style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, marginBottom: '8px', color: '#F4F4E9' }}>
+                  {t.yieldSection?.leafInputLabel || "Available Mulberry Leaf Harvest (kg):"}
                 </label>
                 <input
+                  id="leaf-qty-input"
                   type="number"
                   value={leafQuantityKg}
-                  onChange={(e) => setLeafQuantityKg(e.target.value)}
-                  min="10"
-                  max="10000"
+                  onChange={(e) => {
+                    setLeafQuantityKg(e.target.value);
+                    setCapacityResult(null);
+                    setError(null);
+                  }}
+                  min="1"
+                  max="100000"
                   style={{
                     width: '100%',
                     padding: '12px 16px',
@@ -133,20 +171,25 @@ export default function YieldPredictionPage() {
                   }}
                 />
                 <div style={{ fontSize: '0.76rem', color: '#A7C99A', marginTop: '4px' }}>
-                  Total estimated fresh shoot or leaf harvest for the 25-30 day rearing batch.
+                  {t.yieldSection?.biomassHelp || "Total fresh mulberry leaf harvest available for 1 rearing cycle (1,100 kg reference baseline)."}
                 </div>
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, marginBottom: '8px', color: '#F4F4E9' }}>
-                  {t.yieldSection?.spaceInputLabel || "Rearing Bed Floor Space (sq ft):"}
+                <label htmlFor="floor-space-input" style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, marginBottom: '8px', color: '#F4F4E9' }}>
+                  {t.yieldSection?.spaceInputLabel || "Rearing Shed Floor Area (sq ft):"}
                 </label>
                 <input
+                  id="floor-space-input"
                   type="number"
                   value={rearingSpaceSqft}
-                  onChange={(e) => setRearingSpaceSqft(e.target.value)}
-                  min="10"
-                  max="5000"
+                  onChange={(e) => {
+                    setRearingSpaceSqft(e.target.value);
+                    setCapacityResult(null);
+                    setError(null);
+                  }}
+                  min="1"
+                  max="100000"
                   style={{
                     width: '100%',
                     padding: '12px 16px',
@@ -159,17 +202,22 @@ export default function YieldPredictionPage() {
                   }}
                 />
                 <div style={{ fontSize: '0.76rem', color: '#A7C99A', marginTop: '4px' }}>
-                  Floor area of shelf trays or shoot rearing beds (~450 sq ft per 100 DFLs).
+                  {t.yieldSection?.floorSpaceHelp || "Total available rearing shed floor area in sq ft (400 sq ft reference baseline)."}
                 </div>
               </div>
 
               <div>
-                <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, marginBottom: '8px', color: '#F4F4E9' }}>
-                  {t.yieldSection?.breedLabel || "Silkworm Breed:"}
+                <label htmlFor="breed-select" style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, marginBottom: '8px', color: '#F4F4E9' }}>
+                  {t.yieldSection?.breedLabel || "Silkworm Breed / Race:"}
                 </label>
                 <select
+                  id="breed-select"
                   value={silkwormBreed}
-                  onChange={(e) => setSilkwormBreed(e.target.value)}
+                  onChange={(e) => {
+                    setSilkwormBreed(e.target.value);
+                    setCapacityResult(null);
+                    setError(null);
+                  }}
                   style={{
                     width: '100%',
                     padding: '12px 16px',
@@ -182,24 +230,29 @@ export default function YieldPredictionPage() {
                     cursor: 'pointer'
                   }}
                 >
-                  <option value="Crossbreed (PM x CSR2)">Crossbreed (PM x CSR2) — Hardy multivoltine hybrid</option>
-                  <option value="Bivoltine (FC1 x FC2)">Bivoltine (FC1 x FC2) — High-grade commercial silk</option>
+                  <option value="Crossbreed (PM x CSR2)">{t.yieldSection?.breedCrossbreedFull || "Crossbreed (PM x CSR2) — Hardy multivoltine hybrid"}</option>
+                  <option value="Bivoltine (FC1 x FC2)">{t.yieldSection?.breedBivoltineFull || "Bivoltine (FC1 x FC2) — High-grade commercial silk"}</option>
+                  <option value="Bivoltine Double Hybrid (CSR2 x CSR4)">{t.yieldSection?.breedCsrFull || "Bivoltine Double Hybrid (CSR2 x CSR4) — High-yield hybrid"}</option>
                 </select>
                 <div style={{ fontSize: '0.76rem', color: '#A7C99A', marginTop: '4px' }}>
-                  Target commercial hybrid strain.
+                  {t.yieldSection?.breedHelp || "Stored for record context; breed selection does not alter this active capacity formula."}
                 </div>
               </div>
 
               <div>
                 <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, marginBottom: '8px', color: '#F4F4E9' }}>
-                  Target Microclimate (°C / % RH):
+                  {t.yieldSection?.targetMicroclimate || "Optional Microclimate Advisory (°C / % RH):"}
                 </label>
                 <div style={{ display: 'flex', gap: '8px' }}>
                   <input
                     type="number"
                     value={temperatureC}
-                    onChange={(e) => setTemperatureC(e.target.value)}
-                    placeholder="Temp °C"
+                    onChange={(e) => {
+                      setTemperatureC(e.target.value);
+                      setCapacityResult(null);
+                      setError(null);
+                    }}
+                    placeholder={t.yieldSection?.tempPlaceholder || "Temp °C"}
                     style={{
                       width: '50%',
                       padding: '12px 14px',
@@ -214,8 +267,12 @@ export default function YieldPredictionPage() {
                   <input
                     type="number"
                     value={humidityPct}
-                    onChange={(e) => setHumidityPct(e.target.value)}
-                    placeholder="Humidity %"
+                    onChange={(e) => {
+                      setHumidityPct(e.target.value);
+                      setCapacityResult(null);
+                      setError(null);
+                    }}
+                    placeholder={t.yieldSection?.humidityPlaceholder || "Humidity %"}
                     style={{
                       width: '50%',
                       padding: '12px 14px',
@@ -229,7 +286,7 @@ export default function YieldPredictionPage() {
                   />
                 </div>
                 <div style={{ fontSize: '0.76rem', color: '#A7C99A', marginTop: '4px' }}>
-                  Room rearing temperature and relative humidity.
+                  {t.yieldSection?.roomMicroclimateHelp || "Rearing room temperature and humidity for thermal/moisture alerts."}
                 </div>
               </div>
             </div>
@@ -255,20 +312,21 @@ export default function YieldPredictionPage() {
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ animation: 'spin 1s linear infinite' }}>
                       <path d="M21 12a9 9 0 1 1-6.219-8.56" />
                     </svg>
-                    {t.common?.loading || "Running ML Model Regression..."}
+                    {t.yieldSection?.executingRegression || "Calculating Resource Capacity..."}
                   </>
                 ) : (
                   <>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                       <polygon points="5 3 19 12 5 21 5 3" />
                     </svg>
-                    {t.yieldSection?.calculateButton || "Calculate Predicted Cocoon Harvest"}
+                    {t.yieldSection?.calculateButton || "Predict Silkworm Rearing Capacity"}
                   </>
                 )}
               </button>
 
               {error && (
                 <div
+                  role="alert"
                   style={{
                     maxWidth: '560px',
                     margin: '16px auto 0 auto',
@@ -286,10 +344,10 @@ export default function YieldPredictionPage() {
             </div>
           </div>
 
-          {/* Genuine Yield Result Display */}
-          <YieldPrediction yieldResult={yieldResult} t={t} />
+          {/* Silkworm Rearing Capacity Result Display */}
+          <YieldPrediction yieldResult={capacityResult} t={t} />
 
-          {/* Model Notice */}
+          {/* Scientific Basis & ML Status Notice */}
           <div
             style={{
               marginTop: '30px',
@@ -302,8 +360,8 @@ export default function YieldPredictionPage() {
               lineHeight: 1.6
             }}
           >
-            <strong style={{ color: '#F7D070' }}>Benchmark Regression Model Notice: </strong>
-            Yield estimates are computed using a benchmark-trained Scikit-Learn linear regression model calibrated on published Central Silk Board sericulture agronomic standards. Factors such as disease outbreaks, severe silkworm flacherie, or leaf preservation quality may cause actual field harvest to deviate from theoretical estimates.
+            <strong style={{ color: '#F7D070' }}>{t.yieldSection?.regressionNoticeTitle || "User-Defined Calculation & ML Readiness Notice: "}</strong>
+            {t.yieldSection?.regressionNoticeDesc || "Recommendations follow the active user-defined calculation rule: floor(min((Leaf kg / 1,100) × 50,000, (Shed Area sq ft / 400) × 50,000)). This rule is not yet independently validated with field cocoon harvest data, and no supervised ML model was trained on synthetic records."}
           </div>
         </div>
       </main>
@@ -319,4 +377,3 @@ export default function YieldPredictionPage() {
     </div>
   );
 }
-

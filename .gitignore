@@ -49,11 +49,24 @@ htmlcov/
 .tox/
 
 # Secrets & Environment Variables
+.env
+.env.local
+.env.*.local
 backend/.env
+backend/.env.local
 *.env
 
 # Datasets & Local Artifacts
 SILKMITRA_DATA/
+/SilkmitraAi/
+backend/app/data/backups/
+backend/app/data/*.db
+backend/app/data/collected_samples/images/*.jpg
+backend/app/data/farmer_history/*.json
+backend/app/ml/disease_svm_calibrated_candidate.joblib
+data/metadata/mulberry_48d_features_aligned.npz
+playwright-report/
+test-results/
 *.log
 scratch/
 runs/
@@ -61,7 +74,11 @@ yolov8n.pt
 
 # Keep examples
 !.env.example
+!.env.production.example
+!.env.staging.example
 !backend/.env.example
+!backend/.env.production.example
+!backend/.env.staging.example
 
 # Operating System & IDE
 .DS_Store

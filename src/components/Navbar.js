@@ -27,10 +27,11 @@ export default function Navbar({ lang: propLang, setLang: propSetLang, t: propT,
   // Editorial navigation structure matching Vantara-inspired layout
   const navItems = [
     { id: 'home', label: t.nav?.home || 'Home', href: isHome ? '#home' : '/' },
+    { id: 'dashboard', label: t.nav?.dashboard || 'Dashboard', href: isHome ? '#dashboard' : '/#dashboard' },
     { id: 'our-story', label: t.nav?.ourStory || 'Our Story', href: isHome ? '#our-story' : '/#our-story' },
     { id: 'leaf-analysis', label: t.nav?.leafAnalysis || 'Leaf Analysis', href: isHome ? '#leaf-analysis' : '/leaf-analysis' },
     { id: 'climate-analysis', label: t.nav?.climate || t.nav?.climateAnalysis || 'Climate', href: isHome ? '#climate-analysis' : '/climate-analysis' },
-    { id: 'yield-prediction', label: t.nav?.yield || t.nav?.yieldPrediction || 'Yield Prediction', href: isHome ? '#yield-prediction' : '/yield-prediction' }
+    { id: 'yield-prediction', label: t.nav?.rearingCapacity || t.nav?.yield || 'Rearing Capacity', href: isHome ? '#yield-prediction' : '/yield-prediction' }
   ];
 
   // Sync active section based on route when not on homepage
@@ -243,7 +244,7 @@ export default function Navbar({ lang: propLang, setLang: propSetLang, t: propT,
                 minWidth: '54px',
                 justifyContent: 'center'
               }}
-              title="Change Language"
+              title={t.nav?.selectLanguage || "Change Language"}
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8BC34A" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="12" cy="12" r="10" />
@@ -324,7 +325,8 @@ export default function Navbar({ lang: propLang, setLang: propSetLang, t: propT,
 
           {/* Backend 8001 Connection Pill */}
           <div
-            title={backendStatus ? "FastAPI Sericulture Backend Connected (Port 8001)" : "Backend Disconnected"}
+            className="backend-status-pill"
+            title={backendStatus ? (t.nav?.backendConnected || "FastAPI Sericulture Backend Connected (Port 8001)") : (t.nav?.backendDisconnected || "Backend Disconnected")}
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -349,14 +351,14 @@ export default function Navbar({ lang: propLang, setLang: propSetLang, t: propT,
                 boxShadow: backendStatus ? '0 0 6px #8BC34A' : 'none'
               }}
             />
-            <span className="status-num-label">{backendStatus ? '8001' : 'Off'}</span>
+            <span className="status-num-label">{backendStatus ? '8001' : (t.nav?.offlineShort || 'Off')}</span>
           </div>
 
           {/* Mobile Hamburger Toggle */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle Navigation Menu"
+            aria-label={t.nav?.toggleMenu || "Toggle Navigation Menu"}
             className="mobile-nav-toggle"
             style={{
               padding: '6px',
@@ -442,6 +444,20 @@ export default function Navbar({ lang: propLang, setLang: propSetLang, t: propT,
           }
           .status-num-label {
             display: none !important;
+          }
+        }
+
+        @media (max-width: 480px) {
+          :global(.floating-nav-header) {
+            width: calc(100% - 16px) !important;
+            top: 10px !important;
+          }
+          :global(.nav-island) {
+            padding: 6px 12px !important;
+            gap: 6px !important;
+          }
+          .backend-status-pill {
+            padding: 4px 6px !important;
           }
         }
       `}</style>

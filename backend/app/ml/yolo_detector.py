@@ -92,21 +92,28 @@ def detect_foliar_regions(pil_img: Image.Image, conf_threshold: float = 0.20) ->
                     "box_normalized": norm_box,
                     "confidence": round(conf, 4),
                     "class_id": cls_id,
-                    "class_name": cls_name
+                    "class_name": "Candidate Foliar ROI",
+                    "raw_proposal_class": cls_name
                 })
 
                 if conf > max_conf:
                     max_conf = conf
-                    dominant_class = cls_name
+
+        if detected_boxes:
+            dominant_class = "Candidate Foliar Region (General Plant ROI Model — Stage 1 Only)"
 
         return {
             "model_available": True,
             "detected_boxes": detected_boxes,
             "box_count": len(detected_boxes),
             "dominant_lesion": dominant_class,
-            "highest_confidence": round(max_conf, 4),
-            "model_architecture": "YOLOv8n (3.2M params, Ultralytics)",
-            "pipeline_stage": "Stage 1 Lesion Spatial Localization"
+            "highest_confidence": round(max_conf, 4) if detected_boxes else 0.0,
+            "model_architecture": "YOLOv8n (3.2M params, Ultralytics) — Stage 1 ROI Proposer",
+            "pipeline_stage": "Stage 1 Lesion Spatial Localization",
+            "training_dataset_context": (
+                "Trained on general plant foliar lesion benchmark (17 non-mulberry classes, 1,896 images). "
+                "General crop labels are suppressed; Stage 1 proposes spatial candidate ROIs only while Stage 2 48-D SVM performs mulberry disease classification."
+            ),
         }
 
     except Exception as e:

@@ -1,5 +1,6 @@
 'use client';
 import { useRef } from 'react';
+import { validateLeafImageFile } from './ImageUpload';
 
 export default function ImagePreview({ file, previewUrl, onRemove, onReplace, t }) {
   const replaceInputRef = useRef(null);
@@ -14,8 +15,16 @@ export default function ImagePreview({ file, previewUrl, onRemove, onReplace, t 
 
   const handleFileChange = (e) => {
     if (e.target.files && e.target.files.length > 0) {
-      onReplace(e.target.files[0]);
+      const selected = e.target.files[0];
+      const err = validateLeafImageFile(selected, t);
+      if (err) {
+        // Trigger parent validation error banner cleanly instead of uploading invalid file
+        onReplace(null, err);
+      } else {
+        onReplace(selected, null);
+      }
     }
+    e.target.value = '';
   };
 
   return (
@@ -63,7 +72,7 @@ export default function ImagePreview({ file, previewUrl, onRemove, onReplace, t 
           {previewUrl && (
             <img
               src={previewUrl}
-              alt="Uploaded mulberry leaf preview"
+              alt={t?.leafSection?.previewAlt || "Uploaded mulberry leaf preview"}
               style={{
                 width: '100%',
                 height: '100%',

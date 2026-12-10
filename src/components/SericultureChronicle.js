@@ -87,7 +87,7 @@ export default function SericultureChronicle({ t }) {
     ? t.sericultureChronicle.stages.map((st, idx) => ({
         ...st,
         image: images[idx] || fallbackStages[idx]?.image,
-        alt: fallbackStages[idx]?.alt || st.title
+        alt: st.alt || fallbackStages[idx]?.alt || st.title
       }))
     : fallbackStages;
 
@@ -111,8 +111,8 @@ export default function SericultureChronicle({ t }) {
         style={{
           position: 'absolute',
           top: '20%',
-          right: '-10%',
-          width: '500px',
+          right: '0',
+          width: 'min(500px, 100vw)',
           height: '500px',
           background: 'radial-gradient(circle, rgba(229, 184, 66, 0.08) 0%, transparent 70%)',
           pointerEvents: 'none',
@@ -124,8 +124,8 @@ export default function SericultureChronicle({ t }) {
         style={{
           position: 'absolute',
           bottom: '10%',
-          left: '-10%',
-          width: '500px',
+          left: '0',
+          width: 'min(500px, 100vw)',
           height: '500px',
           background: 'radial-gradient(circle, rgba(111, 191, 98, 0.06) 0%, transparent 70%)',
           pointerEvents: 'none',
@@ -214,7 +214,7 @@ export default function SericultureChronicle({ t }) {
               }}
             >
               <span style={{ fontSize: '0.72rem', opacity: activeStage === idx ? 0.9 : 0.6 }}>{st.chapter}</span>
-              <span>{st.id ? st.id.toUpperCase() : `STAGE ${idx + 1}`}</span>
+              <span>{st.shortLabel || (st.id ? st.id.toUpperCase() : `STAGE ${idx + 1}`)}</span>
             </button>
           ))}
         </div>
@@ -231,7 +231,7 @@ export default function SericultureChronicle({ t }) {
               background: 'rgba(11, 36, 24, 0.85)',
               boxShadow: '0 24px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(229, 184, 66, 0.1)',
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 360px), 1fr))',
               alignItems: 'stretch'
             }}
           >
@@ -398,7 +398,7 @@ export default function SericultureChronicle({ t }) {
                     borderColor: 'rgba(229, 184, 66, 0.35)'
                   }}
                 >
-                  {t.sericultureChronicle?.estimateHarvestCta || "Estimate Cocoon Yield ↗"}
+                  {t.sericultureChronicle?.estimateHarvestCta || "Calculate Rearing Capacity ↗"}
                 </a>
               </div>
             </div>

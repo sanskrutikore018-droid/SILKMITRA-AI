@@ -20,9 +20,13 @@ export default function LeafAnalysisPage() {
   const [apiError, setApiError] = useState(null);
 
   useEffect(() => {
+    let active = true;
     checkBackendHealth().then((res) => {
-      setBackendOnline(res.isOnline);
+      if (active) setBackendOnline(res.isOnline);
     });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const handleImageSelected = (file, err) => {
@@ -40,6 +44,12 @@ export default function LeafAnalysisPage() {
     setPreviewUrl(file ? URL.createObjectURL(file) : null);
   };
 
+  useEffect(() => {
+    return () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
+
   const handleRemove = () => {
     setSelectedFile(null);
     if (previewUrl) URL.revokeObjectURL(previewUrl);
@@ -56,12 +66,13 @@ export default function LeafAnalysisPage() {
     }
     setIsAnalyzing(true);
     setApiError(null);
+    setAnalysisResult(null);
     try {
       const data = await uploadAndAnalyzeLeaf(selectedFile);
       setAnalysisResult(data);
     } catch (err) {
       console.error("Leaf analysis failed:", err);
-      setApiError(err.message || "Failed to analyze leaf image.");
+      setApiError(translateBackend(err.message) || t.leafSection?.analyzeFailed || "Failed to analyze leaf image.");
     } finally {
       setIsAnalyzing(false);
     }
@@ -105,7 +116,7 @@ export default function LeafAnalysisPage() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
               gap: '32px',
               alignItems: 'start'
             }}
@@ -145,7 +156,7 @@ export default function LeafAnalysisPage() {
                   file={selectedFile}
                   previewUrl={previewUrl}
                   onRemove={handleRemove}
-                  onReplace={(file) => handleImageSelected(file, null)}
+                  onReplace={(file, err) => handleImageSelected(file, err || null)}
                   t={t}
                 />
               )}
@@ -206,6 +217,7 @@ export default function LeafAnalysisPage() {
 
               {apiError && (
                 <div
+                  role="alert"
                   style={{
                     marginTop: '16px',
                     padding: '12px 16px',
@@ -312,7 +324,7 @@ export default function LeafAnalysisPage() {
                         </div>
                       </div>
 
-                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))', gap: '10px' }}>
+                      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 110px), 1fr))', gap: '10px' }}>
                         <div style={{ background: 'rgba(0, 0, 0, 0.25)', padding: '10px', borderRadius: '6px' }}>
                           <div style={{ fontSize: '0.7rem', color: '#A4D49A' }}>{t?.leafSection?.diagnosticConfidence || "Confidence"}</div>
                           <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#FAF8F0' }}>
@@ -334,31 +346,31 @@ export default function LeafAnalysisPage() {
                   )}
 
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
-                    <h3 style={{ fontSize: '1.25rem', color: '#F4F4E9' }}>Computed Botanical Features</h3>
-                    <span className="chip chip-success">Pillow &amp; NumPy CV</span>
+                    <h3 style={{ fontSize: '1.25rem', color: '#F4F4E9' }}>{t.leafSection?.visualFeaturesComputed || "Computed Botanical Features"}</h3>
+                    <span className="chip chip-success">{t.leafSection?.pillowCvChip || "Pillow & NumPy CV"}</span>
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginBottom: '24px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 140px), 1fr))', gap: '16px', marginBottom: '24px' }}>
                     <div style={{ background: 'rgba(7, 27, 18, 0.75)', padding: '18px', borderRadius: 'var(--radius-sm)', textAlign: 'center' }}>
-                      <div style={{ fontSize: '0.74rem', color: '#A7C99A', fontWeight: 700, letterSpacing: '0.05em' }}>GREEN COVERAGE RATIO</div>
+                      <div style={{ fontSize: '0.74rem', color: '#A7C99A', fontWeight: 700, letterSpacing: '0.05em' }}>{t.leafSection?.greenCoverageRatio || "GREEN COVERAGE RATIO"}</div>
                       <div style={{ fontSize: '2rem', fontWeight: 800, color: '#6FBF62', marginTop: '4px' }}>
                         {analysisResult.vegetation_indices.green_leaf_coverage_ratio}%
                       </div>
-                      <div style={{ fontSize: '0.74rem', color: '#BAC8B7', marginTop: '4px' }}>Chlorophyll presence across leaf area</div>
+                      <div style={{ fontSize: '0.74rem', color: '#BAC8B7', marginTop: '4px' }}>{t.leafSection?.chlorophyllAreaDesc || "Chlorophyll presence across leaf area"}</div>
                     </div>
 
                     <div style={{ background: 'rgba(7, 27, 18, 0.75)', padding: '18px', borderRadius: 'var(--radius-sm)', textAlign: 'center' }}>
-                      <div style={{ fontSize: '0.74rem', color: '#A7C99A', fontWeight: 700, letterSpacing: '0.05em' }}>EXCESS GREEN INDEX (ExG)</div>
+                      <div style={{ fontSize: '0.74rem', color: '#A7C99A', fontWeight: 700, letterSpacing: '0.05em' }}>{t.leafSection?.excessGreenIndex || "EXCESS GREEN INDEX (ExG)"}</div>
                       <div style={{ fontSize: '2rem', fontWeight: 800, color: '#F4F4E9', marginTop: '4px' }}>
                         {analysisResult.vegetation_indices.excess_green_index > 0 ? `+${analysisResult.vegetation_indices.excess_green_index}` : analysisResult.vegetation_indices.excess_green_index}
                       </div>
-                      <div style={{ fontSize: '0.74rem', color: '#BAC8B7', marginTop: '4px' }}>Normalized reflectance: 2G - R - B</div>
+                      <div style={{ fontSize: '0.74rem', color: '#BAC8B7', marginTop: '4px' }}>{t.leafSection?.normalizedReflectanceDesc || "Normalized reflectance: 2G - R - B"}</div>
                     </div>
                   </div>
 
                   {analysisResult.dominant_colors && (
                     <div style={{ marginBottom: '22px' }}>
-                      <div style={{ fontSize: '0.82rem', color: '#A7C99A', fontWeight: 700, marginBottom: '8px' }}>Dominant Surface Pigments:</div>
+                      <div style={{ fontSize: '0.82rem', color: '#A7C99A', fontWeight: 700, marginBottom: '8px' }}>{t.leafSection?.dominantSurfacePigments || "Dominant Surface Pigments:"}</div>
                       <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                         {analysisResult.dominant_colors.map((c, i) => (
                           <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '6px 12px', background: 'rgba(0,0,0,0.35)', borderRadius: '6px', border: '1px solid rgba(255,255,255,0.08)' }}>
@@ -371,17 +383,17 @@ export default function LeafAnalysisPage() {
                   )}
 
                   <div style={{ padding: '16px 20px', background: 'rgba(23, 77, 53, 0.35)', borderRadius: 'var(--radius-sm)', border: '1px solid rgba(164, 212, 154, 0.25)', marginBottom: '20px' }}>
-                    <div style={{ fontSize: '0.8rem', color: '#A7C99A', fontWeight: 700, marginBottom: '4px' }}>OBSERVATION &amp; MORPHOLOGY:</div>
+                    <div style={{ fontSize: '0.8rem', color: '#A7C99A', fontWeight: 700, marginBottom: '4px' }}>{t.leafSection?.observationMorphology || "OBSERVATION & MORPHOLOGY:"}</div>
                     <div style={{ fontSize: '0.92rem', color: '#F4F4E9', lineHeight: 1.6 }}>
-                      {translateBackend(analysisResult.observations?.[0]) || "Uniform chlorophyll distribution across leaf blade. Suitable for silkworm feeding."}
+                      {translateBackend(analysisResult.observations?.[0]) || t.leafSection?.uniformChlorophyllDesc || "Uniform chlorophyll distribution across leaf blade. Suitable for silkworm feeding."}
                     </div>
                   </div>
 
                   {analysisResult.validation && (
                     <div style={{ fontSize: '0.76rem', color: '#8EA696', display: 'flex', gap: '16px', flexWrap: 'wrap' }}>
-                      <span>Resolution: {analysisResult.validation.width}x{analysisResult.validation.height}</span>
-                      <span>Format: {analysisResult.validation.format}</span>
-                      <span>File Size: {(analysisResult.validation.file_size_bytes / 1024).toFixed(1)} KB</span>
+                      <span>{t.leafSection?.resolutionLabel || "Resolution"}: {analysisResult.validation.width}x{analysisResult.validation.height}</span>
+                      <span>{t.leafSection?.formatLabel || "Format"}: {analysisResult.validation.format}</span>
+                      <span>{t.leafSection?.fileSizeLabel || "File Size"}: {(analysisResult.validation.file_size_bytes / 1024).toFixed(1)} KB</span>
                     </div>
                   )}
                 </div>
@@ -400,9 +412,9 @@ export default function LeafAnalysisPage() {
                     <circle cx="9" cy="9" r="2" />
                     <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
                   </svg>
-                  <h4 style={{ color: '#F4F4E9', fontSize: '1.15rem', marginBottom: '8px' }}>Awaiting Leaf Image</h4>
+                  <h4 style={{ color: '#F4F4E9', fontSize: '1.15rem', marginBottom: '8px' }}>{t.leafSection?.awaitingImage || "Awaiting Leaf Image"}</h4>
                   <p style={{ fontSize: '0.92rem', maxWidth: '380px', margin: '0 auto', color: '#BAC8B7', lineHeight: 1.55 }}>
-                    Select or drop a top-down mulberry leaf photo on the left to extract authentic chlorophyll and surface discoloration indices.
+                    {t.leafSection?.awaitingImageDesc || "Select or drop a top-down mulberry leaf photo on the left to extract authentic chlorophyll and surface discoloration indices."}
                   </p>
                 </div>
               )}
@@ -420,8 +432,8 @@ export default function LeafAnalysisPage() {
                   lineHeight: 1.55
                 }}
               >
-                <strong style={{ color: '#F7D070' }}>Preliminary Image Analysis Notice: </strong>
-                This feature evaluates visual chlorophyll reflectance and surface discoloration indices using computer vision. It provides non-invasive decision support and cannot replace laboratory pathology or certified diagnosis by a Sericulture Extension Officer (SEO).
+                <strong style={{ color: '#F7D070' }}>{t.leafSection?.preliminaryNoticeTitle || "Preliminary Image Analysis Notice: "}</strong>
+                {t.leafSection?.preliminaryNoticeDesc || "This feature evaluates visual chlorophyll reflectance and surface discoloration indices using computer vision. It provides non-invasive decision support and cannot replace laboratory pathology or certified diagnosis by a Sericulture Extension Officer (SEO)."}
               </div>
             </div>
           </div>

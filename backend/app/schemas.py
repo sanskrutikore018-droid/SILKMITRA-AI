@@ -3,7 +3,7 @@ Pydantic Schemas for SILKMITRA AI
 Strict typing, transparent validation, and clear documentation.
 """
 from typing import Optional, List, Dict, Any
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 # --- Health Schemas ---
 class HealthResponse(BaseModel):
@@ -14,6 +14,15 @@ class HealthResponse(BaseModel):
     services: Dict[str, str]
 
 # --- Leaf Image Analysis Schemas ---
+class ImageQualityAssessment(BaseModel):
+    blur_score: float = Field(description="Laplacian variance (>60 indicates sharp focus, <60 indicates blur)")
+    is_blurry: bool = Field(description="True if image focus is insufficient for reliable visual texture analysis")
+    brightness_mean: float = Field(description="Mean pixel luminance across grayscale (0-255)")
+    lighting_status: str = Field(description="'Optimal Lighting', 'Under-exposed / Too Dark', or 'Over-exposed / Glare'")
+    contrast_score: float = Field(description="Standard deviation of pixel luminance (>25 optimal, <25 low contrast)")
+    quality_rating: str = Field(description="'Good', 'Fair', or 'Poor / Degraded'")
+    quality_warnings: List[str] = []
+
 class ImageValidationResult(BaseModel):
     is_valid: bool
     filename: str
@@ -56,6 +65,7 @@ class DiseaseDiagnosis(BaseModel):
     model_accuracy: float = 0.9721
     known_limitations: List[str] = []
     recommended_next_action: Optional[str] = None
+    quality_warning: Optional[str] = Field(None, description="Warning if blur, underexposure or poor lighting is detected")
 
 class YoloLesionDetection(BaseModel):
     model_available: bool = False
@@ -77,6 +87,8 @@ class LeafAnalysisResponse(BaseModel):
     disease_diagnosis: Optional[DiseaseDiagnosis] = None
     yolo_detection: Optional[YoloLesionDetection] = None
     auxiliary_features: Optional[Dict[str, Any]] = None
+    image_quality: Optional[ImageQualityAssessment] = None
+    multiple_symptoms: Optional[Dict[str, Any]] = None
     processing_status: str
     analysis_mode: str
     observations: List[str]
@@ -121,7 +133,48 @@ class ClimateResponse(BaseModel):
     message: str
     provider_status: str
 
-# --- Yield Prediction Schemas ---
+# --- Silkworm Rearing Capacity Prediction Schemas ---
+class RearingCapacityRequest(BaseModel):
+    mulberry_leaf_quantity_kg: float = Field(..., gt=0, le=100000, description="Available fresh mulberry leaf harvest in kg")
+    rearing_space_sqft: float = Field(..., gt=0, le=100000, description="Available rearing shed area in sq ft")
+    silkworm_breed: Optional[str] = Field("Crossbreed (PM x CSR2)", description="Silkworm breed context (does not modify the active capacity formula)")
+    leaf_freshness_index: Optional[float] = Field(0.88, ge=0.0, le=1.0, description="Optional leaf freshness metadata")
+    temperature_c: Optional[float] = Field(None, ge=10.0, le=45.0, description="Optional rearing room temperature in °C")
+    humidity_pct: Optional[float] = Field(None, ge=20.0, le=100.0, description="Optional rearing room relative humidity in %")
+
+    @field_validator("silkworm_breed")
+    @classmethod
+    def validate_supported_breed(cls, v: Optional[str]) -> str:
+        val = (v or "Crossbreed (PM x CSR2)").strip()
+        if not val:
+            return "Crossbreed (PM x CSR2)"
+        return val
+
+class RearingCapacityResponse(BaseModel):
+    success: bool
+    recommended_silkworm_count: int = Field(..., description="Primary whole-number output: floor(min(leaf_limited_capacity, space_limited_capacity))")
+    leaf_limited_capacity: int = Field(..., description="Silkworms supported by mulberry leaf harvest: floor((leaf_kg / 1100) * 50000)")
+    space_limited_capacity: int = Field(..., description="Silkworms supported by rearing shed area: floor((shed_area_sqft / 400) * 50000)")
+    limiting_factor: str = Field(..., description="Limiting constraint ('Mulberry Leaf Harvest', 'Rearing Shed Area', or 'Balanced (Leaf & Shed Area Aligned)')")
+    breed_used: str = Field(..., description="Selected breed context (retained for display; does not alter capacity formula)")
+    calculation_explanation: List[str] = Field(..., description="Step-by-step calculation breakdown")
+    is_scientifically_validated: bool = Field(False, description="False until independently validated on multi-farm field harvest data")
+    is_ml_trained: bool = Field(False, description="False because rule-based formula is active (no synthetic ML trained)")
+    # Backward-compatible aliases & supplementary fields
+    recommended_silkworms: int = Field(..., description="Alias of recommended_silkworm_count")
+    equivalent_dfls: Optional[float] = Field(None, description="Optional legacy alias (null in user-defined worm formula)")
+    leaf_supported_silkworms: int = Field(..., description="Alias of leaf_limited_capacity")
+    space_supported_silkworms: int = Field(..., description="Alias of space_limited_capacity")
+    limiting_resource: str = Field(..., description="Alias of limiting_factor")
+    limiting_resource_code: str = Field(..., description="'leaf', 'space', or 'balanced'")
+    inputs_summary: Dict[str, Any]
+    calculation_metadata: Dict[str, Any]
+    explanation: List[str]
+    climate_advisory: Optional[str] = None
+    assumptions_and_limitations: List[str]
+    disclaimer: str
+
+# --- Legacy Yield Prediction Schemas (preserved for historical record compatibility) ---
 class YieldPredictionRequest(BaseModel):
     mulberry_leaf_quantity_kg: float = Field(..., gt=0, le=10000, description="Fresh mulberry leaf available in kg")
     rearing_space_sqft: Optional[float] = Field(None, gt=0, le=5000, description="Rearing tray/bed floor area in sq ft")
@@ -148,23 +201,37 @@ class YieldPredictionResponse(BaseModel):
 
 # --- Rearing Recommendation Schemas ---
 class RecommendationRequest(BaseModel):
-    mulberry_leaf_quantity_kg: Optional[float] = Field(None, gt=0, le=10000, description="Mulberry leaf quantity in kg")
-    rearing_space_sqft: Optional[float] = Field(None, gt=0, le=5000, description="Rearing space in sq ft")
+    mulberry_leaf_quantity_kg: Optional[float] = Field(None, gt=0, le=100000, description="Mulberry leaf harvest quantity in kg")
+    rearing_space_sqft: Optional[float] = Field(None, gt=0, le=100000, description="Rearing shed area in sq ft")
     temperature_c: Optional[float] = Field(None, ge=10.0, le=45.0, description="Ambient or rearing temperature in °C")
     humidity_pct: Optional[float] = Field(None, ge=20.0, le=100.0, description="Ambient or rearing humidity %")
     leaf_coverage_ratio: Optional[float] = Field(None, ge=0.0, le=1.0, description="Calculated greenness ratio from image")
     target_breed: Optional[str] = Field("Crossbreed (PM x CSR2)", description="Intended breed: 'Crossbreed (PM x CSR2)' or 'Bivoltine Double Hybrid (CSR2 x CSR4)'")
+    rearing_method: Optional[str] = Field("Shoot Rearing", description="Method: 'Shoot Rearing' or 'Tray Rearing (Leaf Plucking)'")
+    rearing_stage: Optional[str] = Field("Complete Cycle", description="'Complete Cycle', 'Chawki Only (1st-2nd Instar)', or 'Late Age Only (3rd-5th Instar)'")
 
 class RecommendationResponse(BaseModel):
     success: bool
     status: str
-    recommended_capacity_dfls: Optional[int] = Field(None, description="Recommended Disease-Free Layings (DFLs)")
-    estimated_larvae_count: Optional[int] = Field(None, description="Approximate larvae count (~45,000 per 100 DFLs)")
+    recommended_silkworm_count: Optional[int] = Field(None, description="Primary whole-number recommendation: recommended silkworm population")
+    leaf_limited_capacity: Optional[int] = Field(None, description="Silkworms supported by mulberry leaf quantity alone")
+    space_limited_capacity: Optional[int] = Field(None, description="Silkworms supported by rearing bed floor space alone")
+    limiting_factor: Optional[str] = Field(None, description="Limiting resource factor")
+    calculation_explanation: List[str] = Field(default_factory=list, description="Step-by-step calculation breakdown")
+    is_scientifically_validated: bool = Field(False, description="False until independently validated on multi-farm field harvest data")
+    is_ml_trained: bool = Field(False, description="False because rule-based formula is active (no synthetic ML trained)")
+    recommended_capacity_dfls: Optional[int] = Field(None, description="Deprecated legacy DFL field (null under worm formula)")
+    estimated_larvae_count: Optional[int] = Field(None, description="Alias of recommended_silkworm_count")
     breed_used: Optional[str] = "Crossbreed (PM x CSR2)"
-    leaf_norm_per_dfl_kg: Optional[float] = 11.5
-    space_norm_per_dfl_sqft: Optional[float] = 4.5
+    rearing_method_used: Optional[str] = "User-Defined Capacity Rule"
+    rearing_stage_used: Optional[str] = "Complete Cycle"
+    leaf_norm_per_dfl_kg: Optional[float] = None
+    space_norm_per_dfl_sqft: Optional[float] = None
     chawki_leaf_kg: Optional[float] = Field(None, description="Chawki stage (1st-2nd instar) feed requirement (~4% of total leaf)")
     late_age_leaf_kg: Optional[float] = Field(None, description="Late age stage (4th-5th instar) feed requirement (~87% of total leaf)")
+    stage_feed_breakdown: Optional[Dict[str, float]] = None
+    stage_space_breakdown: Optional[Dict[str, float]] = None
+    feeding_frequency: Optional[str] = None
     suggested_action: str
     primary_bottleneck: str
     inputs_used: Dict[str, Any]
@@ -236,4 +303,63 @@ class ExpertVerificationResponse(BaseModel):
     sample_id: str
     message: str
     updated_record: CollectedSampleRecord
+
+# --- Sericulture AI Assistant Schemas ---
+class AssistantChatRequest(BaseModel):
+    message: str = Field(..., description="Farmer natural language inquiry")
+    language: Optional[str] = Field("en", description="'en', 'hi', 'kn', or 'mr'")
+    farm_context: Optional[Dict[str, Any]] = Field(None, description="Optional active state: leaf condition, climate, DFL count")
+
+class AssistantChatResponse(BaseModel):
+    success: bool
+    answer: str = Field(description="Clear, simple answer tailored for farmers")
+    topic: str = Field(description="Recognized sericulture topic or pathology")
+    category: str = Field(description="Topic category (Pathology, Microclimate, Rearing, Pest/Vector, Hygiene)")
+    why_explanation: str = Field(description="Underlying biological or agronomic reason")
+    practical_steps: List[str] = Field(description="Actionable to-do steps for the farmer")
+    official_sources: List[str] = Field(description="Authoritative Central Silk Board / CSRTI citations")
+    csb_reference: Optional[str] = None
+    requires_expert_consultation: bool = False
+    expert_trigger_reason: Optional[str] = None
+    disclaimer: str = "Guidance based on verified Central Silk Board bulletins. For chemical or bio-spray interventions, always verify safe feeding waiting periods with your local Sericulture Extension Officer."
+
+# --- Integrated Sericulture Decision Engine Schemas ---
+class DecisionEngineRequest(BaseModel):
+    leaf_analysis: Optional[Dict[str, Any]] = None
+    climate_data: Optional[Dict[str, Any]] = None
+    rearing_capacity: Optional[Dict[str, Any]] = None
+    yield_prediction: Optional[Dict[str, Any]] = None
+    farm_params: Optional[Dict[str, Any]] = None
+
+class CrossModuleInsight(BaseModel):
+    source_modules: str = Field(description="Modules connected (e.g. 'Leaf Analysis -> Rearing Capacity')")
+    impact: str = Field(description="Agronomic impact on farm operations")
+    reasoning: str = Field(description="Biological / mathematical rationale")
+
+class DecisionEngineResponse(BaseModel):
+    success: bool
+    overall_status: str = Field(description="'Optimal', 'Caution', or 'Action Required'")
+    status_color: str = Field(description="HEX code (#8BC34A, #F5A623, #E74C3C)")
+    executive_summary: str = Field(description="Concise, plain-language synthesis for the farmer")
+    immediate_actions: List[str] = Field(description="Top priority actions to perform today")
+    cross_module_insights: List[CrossModuleInsight] = Field(description="Coupled insights connecting leaf, weather, and rearing")
+    farmer_checklist: List[str] = Field(description="Step-by-step to-do checklist for this rearing stage")
+    expert_escalation_needed: bool = False
+    expert_escalation_guidance: Optional[str] = None
+    explainable_reasoning: List[str] = []
+    limitations: List[str] = []
+
+class SessionComparisonResponse(BaseModel):
+    success: bool
+    session_1: FarmerSessionRecord
+    session_2: FarmerSessionRecord
+    differences: Dict[str, Any]
+    summary_trajectory: str
+    provenance_labels: Dict[str, str] = {
+        "inputs": "Farmer Manual Input",
+        "climate": "External Meteorological Retrieval (Open-Meteo)",
+        "leaf_diagnosis": "AI Model Inference (48-D SVM)",
+        "yield_prediction": "AI Regressor (Random Forest Benchmark)"
+    }
+
 

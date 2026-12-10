@@ -1,0 +1,1031 @@
+{
+  "data_provenance": "SYNTHETIC BENCHMARK ONLY (0 real farm records)",
+  "production_recommendation": "RETAIN ARCHIVED/EXPERIMENTAL STATUS; do NOT deploy as real-world farm yield predictor until real farmer harvest data >= 30+ independent farms is collected.",
+  "validation_audit": {
+    "exists": true,
+    "path": "C:\\Users\\Sanskruti kore\\OneDrive\\Desktop\\SilkmitraAi\\backend\\app\\data\\sample_yield_data.csv",
+    "total_rows": 80,
+    "columns": [
+      "mulberry_leaf_quantity_kg",
+      "rearing_space_sqft",
+      "leaf_freshness_index",
+      "temperature_c",
+      "humidity_pct",
+      "breed_bivoltine",
+      "cocoon_yield_kg"
+    ],
+    "has_data_source_column": false,
+    "real_farm_rows": 0,
+    "synthetic_or_unverified_rows": 80,
+    "duplicate_rows": 0,
+    "error_count": 0,
+    "warning_count": 1,
+    "implausible_ratio_warnings": 0,
+    "valid_for_real_training": false,
+    "issues_preview": [
+      {
+        "row_index": -1,
+        "severity": "WARNING",
+        "column": "data_source",
+        "message": "Missing 'data_source' provenance column; rows cannot be verified as authentic real-farm harvests."
+      }
+    ]
+  },
+  "split_sizes": {
+    "total": 80,
+    "train": 64,
+    "test": 16
+  },
+  "unscaled_ols_coefficients": {
+    "mulberry_leaf_quantity_kg": 0.06926,
+    "rearing_space_sqft": 0.00638,
+    "leaf_freshness_index": 29.04673,
+    "temperature_c": -3.40622,
+    "humidity_pct": -0.48494,
+    "breed_bivoltine": 11.60363
+  },
+  "unscaled_ols_intercept": 93.9951,
+  "model_comparison": {
+    "LinearRegression_OLS": {
+      "train_mae": 2.5956,
+      "test_mae": 2.6246,
+      "test_rmse": 3.5968,
+      "test_r2": 0.9885,
+      "cv5_mae_mean": 2.8695,
+      "cv5_rmse_mean": 3.8755,
+      "cv5_r2_mean": 0.985,
+      "residual_summary": {
+        "mean": -1.1841,
+        "std": 3.3964,
+        "min": -8.9768,
+        "max": 7.875
+      },
+      "error_by_breed": {
+        "Crossbreed": {
+          "count": 9,
+          "mae": 2.105,
+          "rmse": 3.1571
+        },
+        "Bivoltine": {
+          "count": 7,
+          "mae": 3.2926,
+          "rmse": 4.0934
+        }
+      },
+      "test_actual_vs_pred": [
+        {
+          "actual": 33.5,
+          "predicted": 36.6,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 34.2,
+          "predicted": 34.31,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 26.5,
+          "predicted": 18.63,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 52.4,
+          "predicted": 55.57,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 113.6,
+          "predicted": 111.21,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 78.9,
+          "predicted": 83.0,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 121.8,
+          "predicted": 122.37,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 112.5,
+          "predicted": 113.87,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 69.5,
+          "predicted": 68.8,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 41.5,
+          "predicted": 50.48,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 99.8,
+          "predicted": 100.59,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 86.5,
+          "predicted": 88.72,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 76.5,
+          "predicted": 75.94,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 112.0,
+          "predicted": 114.4,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 88.4,
+          "predicted": 89.46,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 135.2,
+          "predicted": 137.79,
+          "breed": "Crossbreed"
+        }
+      ]
+    },
+    "Ridge_alpha1": {
+      "train_mae": 2.6758,
+      "test_mae": 2.086,
+      "test_rmse": 3.2947,
+      "test_r2": 0.9903,
+      "cv5_mae_mean": 2.802,
+      "cv5_rmse_mean": 3.9186,
+      "cv5_r2_mean": 0.9834,
+      "residual_summary": {
+        "mean": -0.3702,
+        "std": 3.2738,
+        "min": -8.6901,
+        "max": 8.2776
+      },
+      "error_by_breed": {
+        "Crossbreed": {
+          "count": 9,
+          "mae": 1.7152,
+          "rmse": 2.9575
+        },
+        "Bivoltine": {
+          "count": 7,
+          "mae": 2.5626,
+          "rmse": 3.6831
+        }
+      },
+      "test_actual_vs_pred": [
+        {
+          "actual": 33.5,
+          "predicted": 35.26,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 34.2,
+          "predicted": 33.94,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 26.5,
+          "predicted": 18.22,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 52.4,
+          "predicted": 54.37,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 113.6,
+          "predicted": 110.52,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 78.9,
+          "predicted": 79.38,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 121.8,
+          "predicted": 121.84,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 112.5,
+          "predicted": 113.7,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 69.5,
+          "predicted": 70.52,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 41.5,
+          "predicted": 50.19,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 99.8,
+          "predicted": 101.28,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 86.5,
+          "predicted": 86.59,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 76.5,
+          "predicted": 75.27,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 112.0,
+          "predicted": 111.13,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 88.4,
+          "predicted": 88.97,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 135.2,
+          "predicted": 137.56,
+          "breed": "Crossbreed"
+        }
+      ]
+    },
+    "Lasso_alpha01": {
+      "train_mae": 2.5607,
+      "test_mae": 2.5557,
+      "test_rmse": 3.4232,
+      "test_r2": 0.9896,
+      "cv5_mae_mean": 2.7985,
+      "cv5_rmse_mean": 3.8161,
+      "cv5_r2_mean": 0.9854,
+      "residual_summary": {
+        "mean": -0.9304,
+        "std": 3.2943,
+        "min": -7.9855,
+        "max": 7.4781
+      },
+      "error_by_breed": {
+        "Crossbreed": {
+          "count": 9,
+          "mae": 2.18,
+          "rmse": 3.2033
+        },
+        "Bivoltine": {
+          "count": 7,
+          "mae": 3.0388,
+          "rmse": 3.6867
+        }
+      },
+      "test_actual_vs_pred": [
+        {
+          "actual": 33.5,
+          "predicted": 35.96,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 34.2,
+          "predicted": 32.9,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 26.5,
+          "predicted": 19.02,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 52.4,
+          "predicted": 55.33,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 113.6,
+          "predicted": 110.84,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 78.9,
+          "predicted": 84.0,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 121.8,
+          "predicted": 122.29,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 112.5,
+          "predicted": 113.59,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 69.5,
+          "predicted": 69.31,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 41.5,
+          "predicted": 49.49,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 99.8,
+          "predicted": 101.09,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 86.5,
+          "predicted": 88.25,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 76.5,
+          "predicted": 75.23,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 112.0,
+          "predicted": 114.1,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 88.4,
+          "predicted": 88.75,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 135.2,
+          "predicted": 137.56,
+          "breed": "Crossbreed"
+        }
+      ]
+    },
+    "RandomForest_d6_n100": {
+      "train_mae": 2.6762,
+      "test_mae": 5.8223,
+      "test_rmse": 6.6305,
+      "test_r2": 0.9609,
+      "cv5_mae_mean": 7.2551,
+      "cv5_rmse_mean": 9.0183,
+      "cv5_r2_mean": 0.9134,
+      "residual_summary": {
+        "mean": -1.1154,
+        "std": 6.536,
+        "min": -11.2203,
+        "max": 9.6055
+      },
+      "error_by_breed": {
+        "Crossbreed": {
+          "count": 9,
+          "mae": 5.6933,
+          "rmse": 6.5585
+        },
+        "Bivoltine": {
+          "count": 7,
+          "mae": 5.9883,
+          "rmse": 6.722
+        }
+      },
+      "test_actual_vs_pred": [
+        {
+          "actual": 33.5,
+          "predicted": 35.03,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 34.2,
+          "predicted": 39.31,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 26.5,
+          "predicted": 33.77,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 52.4,
+          "predicted": 48.73,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 113.6,
+          "predicted": 105.15,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 78.9,
+          "predicted": 88.93,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 121.8,
+          "predicted": 127.12,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 112.5,
+          "predicted": 115.86,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 69.5,
+          "predicted": 80.72,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 41.5,
+          "predicted": 44.23,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 99.8,
+          "predicted": 90.72,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 86.5,
+          "predicted": 76.89,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 76.5,
+          "predicted": 76.68,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 112.0,
+          "predicted": 105.14,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 88.4,
+          "predicted": 94.14,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 135.2,
+          "predicted": 138.21,
+          "breed": "Crossbreed"
+        }
+      ]
+    },
+    "RandomForest_d10_n200": {
+      "train_mae": 2.5775,
+      "test_mae": 5.8894,
+      "test_rmse": 6.7662,
+      "test_r2": 0.9593,
+      "cv5_mae_mean": 7.2223,
+      "cv5_rmse_mean": 8.9513,
+      "cv5_r2_mean": 0.9146,
+      "residual_summary": {
+        "mean": -1.2587,
+        "std": 6.6481,
+        "min": -11.429,
+        "max": 9.9625
+      },
+      "error_by_breed": {
+        "Crossbreed": {
+          "count": 9,
+          "mae": 5.9063,
+          "rmse": 6.8472
+        },
+        "Bivoltine": {
+          "count": 7,
+          "mae": 5.8677,
+          "rmse": 6.6607
+        }
+      },
+      "test_actual_vs_pred": [
+        {
+          "actual": 33.5,
+          "predicted": 34.06,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 34.2,
+          "predicted": 40.06,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 26.5,
+          "predicted": 33.41,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 52.4,
+          "predicted": 48.06,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 113.6,
+          "predicted": 105.16,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 78.9,
+          "predicted": 90.33,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 121.8,
+          "predicted": 128.12,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 112.5,
+          "predicted": 115.86,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 69.5,
+          "predicted": 80.66,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 41.5,
+          "predicted": 44.97,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 99.8,
+          "predicted": 90.83,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 86.5,
+          "predicted": 76.54,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 76.5,
+          "predicted": 76.79,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 112.0,
+          "predicted": 106.67,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 88.4,
+          "predicted": 93.48,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 135.2,
+          "predicted": 137.94,
+          "breed": "Crossbreed"
+        }
+      ]
+    },
+    "ExtraTrees_n200": {
+      "train_mae": 0.0,
+      "test_mae": 2.132,
+      "test_rmse": 2.6434,
+      "test_r2": 0.9938,
+      "cv5_mae_mean": 3.8211,
+      "cv5_rmse_mean": 5.5238,
+      "cv5_r2_mean": 0.9642,
+      "residual_summary": {
+        "mean": -0.7268,
+        "std": 2.5415,
+        "min": -5.0375,
+        "max": 4.245
+      },
+      "error_by_breed": {
+        "Crossbreed": {
+          "count": 9,
+          "mae": 2.2411,
+          "rmse": 2.8455
+        },
+        "Bivoltine": {
+          "count": 7,
+          "mae": 1.9918,
+          "rmse": 2.3582
+        }
+      },
+      "test_actual_vs_pred": [
+        {
+          "actual": 33.5,
+          "predicted": 35.22,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 34.2,
+          "predicted": 37.57,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 26.5,
+          "predicted": 31.54,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 52.4,
+          "predicted": 51.11,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 113.6,
+          "predicted": 112.91,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 78.9,
+          "predicted": 78.61,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 121.8,
+          "predicted": 124.56,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 112.5,
+          "predicted": 113.93,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 69.5,
+          "predicted": 74.43,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 41.5,
+          "predicted": 43.96,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 99.8,
+          "predicted": 99.35,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 86.5,
+          "predicted": 83.41,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 76.5,
+          "predicted": 75.31,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 112.0,
+          "predicted": 107.76,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 88.4,
+          "predicted": 88.92,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 135.2,
+          "predicted": 135.84,
+          "breed": "Crossbreed"
+        }
+      ]
+    },
+    "GradientBoosting_n100": {
+      "train_mae": 0.7656,
+      "test_mae": 6.2016,
+      "test_rmse": 6.9861,
+      "test_r2": 0.9566,
+      "cv5_mae_mean": 5.9528,
+      "cv5_rmse_mean": 7.7714,
+      "cv5_r2_mean": 0.9372,
+      "residual_summary": {
+        "mean": 0.1615,
+        "std": 6.9842,
+        "min": -10.0776,
+        "max": 12.8287
+      },
+      "error_by_breed": {
+        "Crossbreed": {
+          "count": 9,
+          "mae": 6.0622,
+          "rmse": 6.5463
+        },
+        "Bivoltine": {
+          "count": 7,
+          "mae": 6.3807,
+          "rmse": 7.5138
+        }
+      },
+      "test_actual_vs_pred": [
+        {
+          "actual": 33.5,
+          "predicted": 35.35,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 34.2,
+          "predicted": 40.54,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 26.5,
+          "predicted": 34.36,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 52.4,
+          "predicted": 49.3,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 113.6,
+          "predicted": 102.84,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 78.9,
+          "predicted": 85.41,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 121.8,
+          "predicted": 123.9,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 112.5,
+          "predicted": 114.95,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 69.5,
+          "predicted": 79.58,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 41.5,
+          "predicted": 44.43,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 99.8,
+          "predicted": 91.46,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 86.5,
+          "predicted": 73.67,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 76.5,
+          "predicted": 71.81,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 112.0,
+          "predicted": 107.15,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 88.4,
+          "predicted": 96.61,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 135.2,
+          "predicted": 128.87,
+          "breed": "Crossbreed"
+        }
+      ]
+    },
+    "SVR_Linear_C10": {
+      "train_mae": 2.4465,
+      "test_mae": 2.1557,
+      "test_rmse": 3.2071,
+      "test_r2": 0.9909,
+      "cv5_mae_mean": 2.5687,
+      "cv5_rmse_mean": 3.6367,
+      "cv5_r2_mean": 0.9867,
+      "residual_summary": {
+        "mean": -0.7706,
+        "std": 3.1131,
+        "min": -8.586,
+        "max": 6.3463
+      },
+      "error_by_breed": {
+        "Crossbreed": {
+          "count": 9,
+          "mae": 1.6143,
+          "rmse": 2.5216
+        },
+        "Bivoltine": {
+          "count": 7,
+          "mae": 2.8518,
+          "rmse": 3.9159
+        }
+      },
+      "test_actual_vs_pred": [
+        {
+          "actual": 33.5,
+          "predicted": 36.6,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 34.2,
+          "predicted": 34.61,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 26.5,
+          "predicted": 20.15,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 52.4,
+          "predicted": 55.42,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 113.6,
+          "predicted": 109.88,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 78.9,
+          "predicted": 82.57,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 121.8,
+          "predicted": 121.66,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 112.5,
+          "predicted": 113.18,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 69.5,
+          "predicted": 70.25,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 41.5,
+          "predicted": 50.09,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 99.8,
+          "predicted": 99.96,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 86.5,
+          "predicted": 87.42,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 76.5,
+          "predicted": 75.62,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 112.0,
+          "predicted": 112.46,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 88.4,
+          "predicted": 88.98,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 135.2,
+          "predicted": 136.28,
+          "breed": "Crossbreed"
+        }
+      ]
+    },
+    "SVR_RBF_C50": {
+      "train_mae": 0.6282,
+      "test_mae": 2.7705,
+      "test_rmse": 4.0117,
+      "test_r2": 0.9857,
+      "cv5_mae_mean": 2.1609,
+      "cv5_rmse_mean": 3.1909,
+      "cv5_r2_mean": 0.9907,
+      "residual_summary": {
+        "mean": -2.23,
+        "std": 3.3348,
+        "min": -9.9322,
+        "max": 1.7085
+      },
+      "error_by_breed": {
+        "Crossbreed": {
+          "count": 9,
+          "mae": 2.2169,
+          "rmse": 3.6339
+        },
+        "Bivoltine": {
+          "count": 7,
+          "mae": 3.4822,
+          "rmse": 4.4507
+        }
+      },
+      "test_actual_vs_pred": [
+        {
+          "actual": 33.5,
+          "predicted": 43.31,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 34.2,
+          "predicted": 37.25,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 26.5,
+          "predicted": 36.43,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 52.4,
+          "predicted": 55.25,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 113.6,
+          "predicted": 115.05,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 78.9,
+          "predicted": 77.19,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 121.8,
+          "predicted": 120.83,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 112.5,
+          "predicted": 113.29,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 69.5,
+          "predicted": 71.9,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 41.5,
+          "predicted": 45.01,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 99.8,
+          "predicted": 99.26,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 86.5,
+          "predicted": 89.98,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 76.5,
+          "predicted": 76.47,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 112.0,
+          "predicted": 114.74,
+          "breed": "Bivoltine"
+        },
+        {
+          "actual": 88.4,
+          "predicted": 88.07,
+          "breed": "Crossbreed"
+        },
+        {
+          "actual": 135.2,
+          "predicted": 134.46,
+          "breed": "Crossbreed"
+        }
+      ]
+    }
+  }
+}

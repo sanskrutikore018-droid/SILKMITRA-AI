@@ -1,7 +1,35 @@
 [
   {
-    "session_id": "SES_a76ce44d8b",
-    "timestamp": "2026-11-27 05:27 UTC",
+    "session_id": "SES_2f70df2ccd",
+    "timestamp": "2026-12-10 08:38 UTC",
+    "session_type": "rearing_capacity",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)"
+    },
+    "outcome_summary": {
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Balanced (Leaf & Shed Area Aligned)"
+    },
+    "notes": "New formula record"
+  },
+  {
+    "session_id": "SES_be7b104e60",
+    "timestamp": "2026-12-10 08:38 UTC",
+    "session_type": "yield_estimate",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400
+    },
+    "outcome_summary": {
+      "cocoon_yield_kg": 72.5
+    },
+    "notes": "Legacy test record"
+  },
+  {
+    "session_id": "SES_4507d136f6",
+    "timestamp": "2026-12-10 08:38 UTC",
     "session_type": "rearing_recommendation",
     "inputs_summary": {
       "leaf_kg": 1150,
@@ -14,8 +42,62 @@
     "notes": "Automated pytest verification"
   },
   {
-    "session_id": "SES_db560d4547",
-    "timestamp": "2026-11-27 05:26 UTC",
+    "session_id": "SES_321e404136",
+    "timestamp": "2026-12-10 08:38 UTC",
+    "session_type": "leaf_diagnosis",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1200
+    },
+    "outcome_summary": {
+      "leaf_condition": "Healthy",
+      "recommended_dfls": 100
+    },
+    "notes": "Session 2"
+  },
+  {
+    "session_id": "SES_a7cbf7d492",
+    "timestamp": "2026-12-10 08:38 UTC",
+    "session_type": "leaf_diagnosis",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1000
+    },
+    "outcome_summary": {
+      "leaf_condition": "Leaf Rust",
+      "recommended_dfls": 75
+    },
+    "notes": "Session 1"
+  },
+  {
+    "session_id": "SES_052ae4f174",
+    "timestamp": "2026-12-10 08:28 UTC",
+    "session_type": "rearing_capacity",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)"
+    },
+    "outcome_summary": {
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Balanced (Leaf & Shed Area Aligned)"
+    },
+    "notes": "New formula record"
+  },
+  {
+    "session_id": "SES_580ce60cf6",
+    "timestamp": "2026-12-10 08:28 UTC",
+    "session_type": "yield_estimate",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400
+    },
+    "outcome_summary": {
+      "cocoon_yield_kg": 72.5
+    },
+    "notes": "Legacy test record"
+  },
+  {
+    "session_id": "SES_fc5d8850b2",
+    "timestamp": "2026-12-10 08:28 UTC",
     "session_type": "rearing_recommendation",
     "inputs_summary": {
       "leaf_kg": 1150,
@@ -26,5 +108,1772 @@
       "larvae": 45000
     },
     "notes": "Automated pytest verification"
+  },
+  {
+    "session_id": "SES_222343189d",
+    "timestamp": "2026-12-10 08:27 UTC",
+    "session_type": "leaf_diagnosis",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1200
+    },
+    "outcome_summary": {
+      "leaf_condition": "Healthy",
+      "recommended_dfls": 100
+    },
+    "notes": "Session 2"
+  },
+  {
+    "session_id": "SES_da39835ff5",
+    "timestamp": "2026-12-10 08:27 UTC",
+    "session_type": "leaf_diagnosis",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1000
+    },
+    "outcome_summary": {
+      "leaf_condition": "Leaf Rust",
+      "recommended_dfls": 75
+    },
+    "notes": "Session 1"
+  },
+  {
+    "session_id": "SES_ecc261460c",
+    "timestamp": "2026-12-10 08:26 UTC",
+    "session_type": "rearing_capacity",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)"
+    },
+    "outcome_summary": {
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Balanced (Leaf & Shed Area Aligned)"
+    },
+    "notes": "New formula record"
+  },
+  {
+    "session_id": "SES_d1f22603ba",
+    "timestamp": "2026-12-10 08:26 UTC",
+    "session_type": "yield_estimate",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400
+    },
+    "outcome_summary": {
+      "cocoon_yield_kg": 72.5
+    },
+    "notes": "Legacy test record"
+  },
+  {
+    "session_id": "SES_49629f9d61",
+    "timestamp": "2026-12-10 08:26 UTC",
+    "session_type": "rearing_recommendation",
+    "inputs_summary": {
+      "leaf_kg": 1150,
+      "breed": "Crossbreed"
+    },
+    "outcome_summary": {
+      "recommended_dfls": 100,
+      "larvae": 45000
+    },
+    "notes": "Automated pytest verification"
+  },
+  {
+    "session_id": "SES_c789b7e47f",
+    "timestamp": "2026-12-10 08:26 UTC",
+    "session_type": "leaf_diagnosis",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1200
+    },
+    "outcome_summary": {
+      "leaf_condition": "Healthy",
+      "recommended_dfls": 100
+    },
+    "notes": "Session 2"
+  },
+  {
+    "session_id": "SES_c01a4880b8",
+    "timestamp": "2026-12-10 08:26 UTC",
+    "session_type": "leaf_diagnosis",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1000
+    },
+    "outcome_summary": {
+      "leaf_condition": "Leaf Rust",
+      "recommended_dfls": 75
+    },
+    "notes": "Session 1"
+  },
+  {
+    "session_id": "SES_07b0faac4b",
+    "timestamp": "2026-12-10 08:25 UTC",
+    "session_type": "rearing_capacity",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)"
+    },
+    "outcome_summary": {
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Balanced (Leaf & Shed Area Aligned)"
+    },
+    "notes": "New formula record"
+  },
+  {
+    "session_id": "SES_20dac9081d",
+    "timestamp": "2026-12-10 08:25 UTC",
+    "session_type": "yield_estimate",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400
+    },
+    "outcome_summary": {
+      "cocoon_yield_kg": 72.5
+    },
+    "notes": "Legacy test record"
+  },
+  {
+    "session_id": "SES_e8cff87e36",
+    "timestamp": "2026-12-10 08:25 UTC",
+    "session_type": "rearing_recommendation",
+    "inputs_summary": {
+      "leaf_kg": 1150,
+      "breed": "Crossbreed"
+    },
+    "outcome_summary": {
+      "recommended_dfls": 100,
+      "larvae": 45000
+    },
+    "notes": "Automated pytest verification"
+  },
+  {
+    "session_id": "SES_ddebc3823b",
+    "timestamp": "2026-12-10 08:24 UTC",
+    "session_type": "leaf_diagnosis",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1200
+    },
+    "outcome_summary": {
+      "leaf_condition": "Healthy",
+      "recommended_dfls": 100
+    },
+    "notes": "Session 2"
+  },
+  {
+    "session_id": "SES_f14402acde",
+    "timestamp": "2026-12-10 08:24 UTC",
+    "session_type": "leaf_diagnosis",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1000
+    },
+    "outcome_summary": {
+      "leaf_condition": "Leaf Rust",
+      "recommended_dfls": 75
+    },
+    "notes": "Session 1"
+  },
+  {
+    "session_id": "SES_ded0f0ae2f",
+    "timestamp": "2026-12-10 06:42 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "500",
+      "rearing_space_sqft": "800",
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Erode"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Healthy",
+      "leaf_confidence": 0.6771,
+      "temperature_c": 29,
+      "humidity_pct": 50,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Mulberry Leaf Harvest",
+      "recommended_silkworms_count": 22727,
+      "limiting_resource": "Mulberry Leaf Harvest"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_0adbe36978",
+    "timestamp": "2026-12-10 06:42 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "500",
+      "rearing_space_sqft": "800",
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Mandya"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Healthy",
+      "leaf_confidence": 0.6771,
+      "temperature_c": 27.8,
+      "humidity_pct": 38,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Mulberry Leaf Harvest",
+      "recommended_silkworms_count": 22727,
+      "limiting_resource": "Mulberry Leaf Harvest"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_404c7e577b",
+    "timestamp": "2026-12-10 06:42 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "500",
+      "rearing_space_sqft": "800",
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Ramanagara"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Healthy",
+      "leaf_confidence": 0.6771,
+      "temperature_c": 29.1,
+      "humidity_pct": 28,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Mulberry Leaf Harvest",
+      "recommended_silkworms_count": 22727,
+      "limiting_resource": "Mulberry Leaf Harvest"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_66b5ab9a55",
+    "timestamp": "2026-12-10 06:42 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "500",
+      "rearing_space_sqft": "800",
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Salem"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Healthy",
+      "leaf_confidence": 0.6771,
+      "temperature_c": 29.4,
+      "humidity_pct": 45,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Mulberry Leaf Harvest",
+      "recommended_silkworms_count": 22727,
+      "limiting_resource": "Mulberry Leaf Harvest"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_6bd92f9245",
+    "timestamp": "2026-12-10 06:42 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "500",
+      "rearing_space_sqft": "800",
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Anantapur"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Healthy",
+      "leaf_confidence": 0.6771,
+      "temperature_c": 30.6,
+      "humidity_pct": 31,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Mulberry Leaf Harvest",
+      "recommended_silkworms_count": 22727,
+      "limiting_resource": "Mulberry Leaf Harvest"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_cbf708a234",
+    "timestamp": "2026-12-10 06:41 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "500",
+      "rearing_space_sqft": "800",
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Mysuru"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Healthy",
+      "leaf_confidence": 0.6771,
+      "temperature_c": 28,
+      "humidity_pct": 34,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Mulberry Leaf Harvest",
+      "recommended_silkworms_count": 22727,
+      "limiting_resource": "Mulberry Leaf Harvest"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_301b14b77b",
+    "timestamp": "2026-12-10 06:41 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "500",
+      "rearing_space_sqft": "800",
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Pune"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Healthy",
+      "leaf_confidence": 0.6771,
+      "temperature_c": 30.3,
+      "humidity_pct": 32,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Mulberry Leaf Harvest",
+      "recommended_silkworms_count": 22727,
+      "limiting_resource": "Mulberry Leaf Harvest"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_d8f10b8d89",
+    "timestamp": "2026-12-10 06:39 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "500",
+      "rearing_space_sqft": "800",
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Pune"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.5045,
+      "temperature_c": 30.3,
+      "humidity_pct": 32,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Mulberry Leaf Harvest",
+      "recommended_silkworms_count": 22727,
+      "limiting_resource": "Mulberry Leaf Harvest"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_691b0f7ed4",
+    "timestamp": "2026-12-10 06:36 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "500",
+      "rearing_space_sqft": "800",
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Pune"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Not Scanned",
+      "leaf_confidence": null,
+      "temperature_c": 30.3,
+      "humidity_pct": 32,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Mulberry Leaf Harvest",
+      "recommended_silkworms_count": 22727,
+      "limiting_resource": "Mulberry Leaf Harvest"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_ac62bc72ac",
+    "timestamp": "2026-12-10 06:29 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "500",
+      "rearing_space_sqft": "800",
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Pune"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.5489,
+      "temperature_c": 30.3,
+      "humidity_pct": 32,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Mulberry Leaf Harvest",
+      "recommended_silkworms_count": 22727,
+      "limiting_resource": "Mulberry Leaf Harvest"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_9b7ffe9023",
+    "timestamp": "2026-12-10 06:28 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "1150",
+      "rearing_space_sqft": "450",
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Mysuru"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Not Scanned",
+      "leaf_confidence": null,
+      "temperature_c": 27.2,
+      "humidity_pct": 36,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Mulberry Leaf Harvest",
+      "recommended_silkworms_count": 52272,
+      "limiting_resource": "Mulberry Leaf Harvest"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_b34ad3f27a",
+    "timestamp": "2026-12-10 06:28 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "1150",
+      "rearing_space_sqft": "450",
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Mysuru"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.4941,
+      "temperature_c": 27.2,
+      "humidity_pct": 36,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Mulberry Leaf Harvest",
+      "recommended_silkworms_count": 52272,
+      "limiting_resource": "Mulberry Leaf Harvest"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_e9084a6305",
+    "timestamp": "2026-12-10 06:28 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "1150",
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Mysuru"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.4941,
+      "temperature_c": 27.2,
+      "humidity_pct": 36,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Balanced",
+      "recommended_silkworms_count": null,
+      "limiting_resource": null
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_998fde17b7",
+    "timestamp": "2026-12-10 06:28 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Ramanagara"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.4941,
+      "temperature_c": 28.7,
+      "humidity_pct": 30,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Balanced (Leaf & Shed Area Aligned)",
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Balanced (Leaf & Shed Area Aligned)"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_e6894a1d60",
+    "timestamp": "2026-12-10 06:27 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": "800",
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Pune"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.5489,
+      "temperature_c": 30.3,
+      "humidity_pct": 32,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Balanced",
+      "recommended_silkworms_count": null,
+      "limiting_resource": null
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_33279a739c",
+    "timestamp": "2026-12-10 06:27 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "2200",
+      "rearing_space_sqft": "800",
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Pune"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.5489,
+      "temperature_c": 30.3,
+      "humidity_pct": 32,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Balanced (Leaf & Shed Area Aligned)",
+      "recommended_silkworms_count": 100000,
+      "limiting_resource": "Balanced (Leaf & Shed Area Aligned)"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_0dc59010aa",
+    "timestamp": "2026-12-10 06:27 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": "800",
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Pune"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.5489,
+      "temperature_c": 30.3,
+      "humidity_pct": 32,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Balanced",
+      "recommended_silkworms_count": null,
+      "limiting_resource": null
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_41f18b3f8d",
+    "timestamp": "2026-12-10 06:27 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "1100",
+      "rearing_space_sqft": "800",
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Pune"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.5489,
+      "temperature_c": 30.3,
+      "humidity_pct": 32,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Mulberry Leaf Harvest",
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Mulberry Leaf Harvest"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_27ba63268c",
+    "timestamp": "2026-12-10 06:27 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "1100",
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Pune"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.5489,
+      "temperature_c": 30.3,
+      "humidity_pct": 32,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Balanced",
+      "recommended_silkworms_count": null,
+      "limiting_resource": null
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_28b73a45ac",
+    "timestamp": "2026-12-10 06:27 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "1100",
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Pune"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.5489,
+      "temperature_c": 30.3,
+      "humidity_pct": 32,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Balanced (Leaf & Shed Area Aligned)",
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Balanced (Leaf & Shed Area Aligned)"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_369022b656",
+    "timestamp": "2026-12-10 06:27 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Pune"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.5489,
+      "temperature_c": 30.3,
+      "humidity_pct": 32,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Balanced",
+      "recommended_silkworms_count": null,
+      "limiting_resource": null
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_cba5f7c48d",
+    "timestamp": "2026-12-10 06:27 UTC",
+    "session_type": "rearing_capacity",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)"
+    },
+    "outcome_summary": {
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Balanced (Leaf & Shed Area Aligned)"
+    },
+    "notes": "New formula record"
+  },
+  {
+    "session_id": "SES_6f125894f6",
+    "timestamp": "2026-12-10 06:27 UTC",
+    "session_type": "yield_estimate",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400
+    },
+    "outcome_summary": {
+      "cocoon_yield_kg": 72.5
+    },
+    "notes": "Legacy test record"
+  },
+  {
+    "session_id": "SES_2a846a3565",
+    "timestamp": "2026-12-10 06:27 UTC",
+    "session_type": "rearing_recommendation",
+    "inputs_summary": {
+      "leaf_kg": 1150,
+      "breed": "Crossbreed"
+    },
+    "outcome_summary": {
+      "recommended_dfls": 100,
+      "larvae": 45000
+    },
+    "notes": "Automated pytest verification"
+  },
+  {
+    "session_id": "SES_5d8731a907",
+    "timestamp": "2026-12-10 06:27 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "3600",
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Pune"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.5489,
+      "temperature_c": 30.3,
+      "humidity_pct": 32,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Rearing Shed Area",
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Rearing Shed Area"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_00209f7db2",
+    "timestamp": "2026-12-10 06:26 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Pune"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.5489,
+      "temperature_c": 30.3,
+      "humidity_pct": 32,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Balanced",
+      "recommended_silkworms_count": null,
+      "limiting_resource": null
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_af9df2fea9",
+    "timestamp": "2026-12-10 06:26 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "2200",
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Pune"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.5489,
+      "temperature_c": 30.3,
+      "humidity_pct": 32,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Rearing Shed Area",
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Rearing Shed Area"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_78e916ce97",
+    "timestamp": "2026-12-10 06:26 UTC",
+    "session_type": "leaf_diagnosis",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1200
+    },
+    "outcome_summary": {
+      "leaf_condition": "Healthy",
+      "recommended_dfls": 100
+    },
+    "notes": "Session 2"
+  },
+  {
+    "session_id": "SES_145c720bf3",
+    "timestamp": "2026-12-10 06:26 UTC",
+    "session_type": "leaf_diagnosis",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1000
+    },
+    "outcome_summary": {
+      "leaf_condition": "Leaf Rust",
+      "recommended_dfls": 75
+    },
+    "notes": "Session 1"
+  },
+  {
+    "session_id": "SES_35ef96080b",
+    "timestamp": "2026-12-10 06:26 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Mysuru"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.4941,
+      "temperature_c": 27.2,
+      "humidity_pct": 36,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Balanced (Leaf & Shed Area Aligned)",
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Balanced (Leaf & Shed Area Aligned)"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_d05f5ee11b",
+    "timestamp": "2026-12-10 06:26 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Pune"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.5489,
+      "temperature_c": 30.3,
+      "humidity_pct": 32,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Balanced",
+      "recommended_silkworms_count": null,
+      "limiting_resource": null
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_05982e1dcd",
+    "timestamp": "2026-12-10 06:26 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Chikkaballapura"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.5489,
+      "temperature_c": 26.9,
+      "humidity_pct": 28,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Balanced",
+      "recommended_silkworms_count": null,
+      "limiting_resource": null
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_2817ba378b",
+    "timestamp": "2026-12-10 06:25 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Mysuru"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.4941,
+      "temperature_c": 27.2,
+      "humidity_pct": 36,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Balanced (Leaf & Shed Area Aligned)",
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Balanced (Leaf & Shed Area Aligned)"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_5318ca326b",
+    "timestamp": "2026-12-10 06:25 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Ramanagara"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.5489,
+      "temperature_c": 28.7,
+      "humidity_pct": 30,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Balanced",
+      "recommended_silkworms_count": null,
+      "limiting_resource": null
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_3f3f87c9a8",
+    "timestamp": "2026-12-10 06:13 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "1150",
+      "rearing_space_sqft": "450",
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Mysuru"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Not Scanned",
+      "leaf_confidence": null,
+      "temperature_c": 27.2,
+      "humidity_pct": 36,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Mulberry Leaf Harvest",
+      "recommended_silkworms_count": 52272,
+      "limiting_resource": "Mulberry Leaf Harvest"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_e049fbab8c",
+    "timestamp": "2026-12-10 06:13 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "1150",
+      "rearing_space_sqft": "450",
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Mysuru"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.4941,
+      "temperature_c": 27.2,
+      "humidity_pct": 36,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Mulberry Leaf Harvest",
+      "recommended_silkworms_count": 52272,
+      "limiting_resource": "Mulberry Leaf Harvest"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_7f21656584",
+    "timestamp": "2026-12-10 06:13 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Ramanagara"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.4941,
+      "temperature_c": 28.7,
+      "humidity_pct": 30,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Balanced (Leaf & Shed Area Aligned)",
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Balanced (Leaf & Shed Area Aligned)"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_7e84ad8ba3",
+    "timestamp": "2026-12-10 06:09 UTC",
+    "session_type": "rearing_capacity",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)"
+    },
+    "outcome_summary": {
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Balanced (Leaf & Shed Area Aligned)"
+    },
+    "notes": "New formula record"
+  },
+  {
+    "session_id": "SES_9245d2fdb4",
+    "timestamp": "2026-12-10 06:09 UTC",
+    "session_type": "yield_estimate",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400
+    },
+    "outcome_summary": {
+      "cocoon_yield_kg": 72.5
+    },
+    "notes": "Legacy test record"
+  },
+  {
+    "session_id": "SES_aff1b27a8d",
+    "timestamp": "2026-12-10 06:09 UTC",
+    "session_type": "rearing_recommendation",
+    "inputs_summary": {
+      "leaf_kg": 1150,
+      "breed": "Crossbreed"
+    },
+    "outcome_summary": {
+      "recommended_dfls": 100,
+      "larvae": 45000
+    },
+    "notes": "Automated pytest verification"
+  },
+  {
+    "session_id": "SES_6d50ba8376",
+    "timestamp": "2026-12-10 06:09 UTC",
+    "session_type": "leaf_diagnosis",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1200
+    },
+    "outcome_summary": {
+      "leaf_condition": "Healthy",
+      "recommended_dfls": 100
+    },
+    "notes": "Session 2"
+  },
+  {
+    "session_id": "SES_4347127fc4",
+    "timestamp": "2026-12-10 06:09 UTC",
+    "session_type": "leaf_diagnosis",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1000
+    },
+    "outcome_summary": {
+      "leaf_condition": "Leaf Rust",
+      "recommended_dfls": 75
+    },
+    "notes": "Session 1"
+  },
+  {
+    "session_id": "SES_a6890ff3b4",
+    "timestamp": "2026-12-05 04:24 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Ramanagara"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.5448,
+      "temperature_c": 24.7,
+      "humidity_pct": 62,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Balanced (Leaf & Shed Area Aligned)",
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Balanced (Leaf & Shed Area Aligned)"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_a9c1bacce3",
+    "timestamp": "2026-12-05 04:24 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Ramanagara"
+    },
+    "outcome_summary": {
+      "overall_status": "Optimal",
+      "leaf_condition": "Healthy",
+      "leaf_confidence": 0.95,
+      "temperature_c": 24.7,
+      "humidity_pct": 62,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Balanced (Leaf & Shed Area Aligned)",
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Balanced (Leaf & Shed Area Aligned)"
+    },
+    "notes": "Integrated dashboard audit (Optimal)"
+  },
+  {
+    "session_id": "SES_e9e79ef83e",
+    "timestamp": "2026-12-05 04:23 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Ramanagara"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.5616,
+      "temperature_c": 24.7,
+      "humidity_pct": 62,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Balanced (Leaf & Shed Area Aligned)",
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Balanced (Leaf & Shed Area Aligned)"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_4b5c8c7eda",
+    "timestamp": "2026-12-05 04:20 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Ramanagara"
+    },
+    "outcome_summary": {
+      "overall_status": "Optimal",
+      "leaf_condition": "Healthy",
+      "leaf_confidence": 0.95,
+      "temperature_c": 24.7,
+      "humidity_pct": 62,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Balanced (Leaf & Shed Area Aligned)",
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Balanced (Leaf & Shed Area Aligned)"
+    },
+    "notes": "Integrated dashboard audit (Optimal)"
+  },
+  {
+    "session_id": "SES_c890aa3f2d",
+    "timestamp": "2026-12-02 05:46 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "500",
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Bivoltine (FC1 x FC2)",
+      "location": "Ramanagara"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.5489,
+      "temperature_c": 27.6,
+      "humidity_pct": 52,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Mulberry Leaf Harvest",
+      "recommended_silkworms_count": 22727,
+      "limiting_resource": "Mulberry Leaf Harvest"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_c67b150b90",
+    "timestamp": "2026-12-02 05:46 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "500",
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Bivoltine (FC1 x FC2)",
+      "location": "Ramanagara"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.5489,
+      "temperature_c": 27.6,
+      "humidity_pct": 52,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Balanced",
+      "recommended_silkworms_count": null,
+      "limiting_resource": null
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_28b7019a2a",
+    "timestamp": "2026-12-02 05:46 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "500",
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Ramanagara"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.5489,
+      "temperature_c": 27.6,
+      "humidity_pct": 52,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Mulberry Leaf Harvest",
+      "recommended_silkworms_count": 22727,
+      "limiting_resource": "Mulberry Leaf Harvest"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_ff9eb84096",
+    "timestamp": "2026-12-02 05:46 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Ramanagara"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.5489,
+      "temperature_c": 27.6,
+      "humidity_pct": 52,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Balanced",
+      "recommended_silkworms_count": null,
+      "limiting_resource": null
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_400bd4d205",
+    "timestamp": "2026-12-02 05:46 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Ramanagara"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.5489,
+      "temperature_c": 27.6,
+      "humidity_pct": 52,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Balanced (Leaf & Shed Area Aligned)",
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Balanced (Leaf & Shed Area Aligned)"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_de844fd6dd",
+    "timestamp": "2026-12-02 05:44 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Ramanagara"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Uncertain / Inconclusive",
+      "leaf_confidence": 0.5489,
+      "temperature_c": 27.6,
+      "humidity_pct": 52,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Balanced",
+      "recommended_silkworms_count": null,
+      "limiting_resource": null
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_31b03f1728",
+    "timestamp": "2026-12-02 05:40 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "1150",
+      "rearing_space_sqft": "450",
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Mysuru"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Healthy",
+      "leaf_confidence": 0.95,
+      "temperature_c": 27.6,
+      "humidity_pct": 50,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Mulberry Leaf Harvest",
+      "recommended_silkworms_count": 52272,
+      "limiting_resource": "Mulberry Leaf Harvest"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_5ee8da0f84",
+    "timestamp": "2026-12-02 04:30 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "1100",
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Ramanagara"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Leaf Spot",
+      "leaf_confidence": 0.6187,
+      "temperature_c": 25.5,
+      "humidity_pct": 62,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Balanced (Leaf & Shed Area Aligned)",
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Balanced (Leaf & Shed Area Aligned)"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_bb60517b18",
+    "timestamp": "2026-12-02 04:28 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "1100",
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Ramanagara"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Leaf Spot",
+      "leaf_confidence": 0.6187,
+      "temperature_c": 24.9,
+      "humidity_pct": 65,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Balanced (Leaf & Shed Area Aligned)",
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Balanced (Leaf & Shed Area Aligned)"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_557172e391",
+    "timestamp": "2026-12-02 04:16 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "1100",
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Ramanagara"
+    },
+    "outcome_summary": {
+      "overall_status": "Optimal",
+      "leaf_condition": "Healthy",
+      "leaf_confidence": 0.95,
+      "temperature_c": 24.9,
+      "humidity_pct": 65,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Balanced (Leaf & Shed Area Aligned)",
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Balanced (Leaf & Shed Area Aligned)"
+    },
+    "notes": "Integrated dashboard audit (Optimal)"
+  },
+  {
+    "session_id": "SES_6e99fbfdc0",
+    "timestamp": "2026-12-02 04:08 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "1150",
+      "rearing_space_sqft": "450",
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Mysuru"
+    },
+    "outcome_summary": {
+      "overall_status": "Optimal",
+      "leaf_condition": "Healthy",
+      "leaf_confidence": 0.95,
+      "temperature_c": 24.3,
+      "humidity_pct": 65,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Mulberry Leaf Harvest",
+      "recommended_silkworms_count": 52272,
+      "limiting_resource": "Mulberry Leaf Harvest"
+    },
+    "notes": "Integrated dashboard audit (Optimal)"
+  },
+  {
+    "session_id": "SES_77f1a77d6b",
+    "timestamp": "2026-12-02 04:07 UTC",
+    "session_type": "rearing_capacity",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)"
+    },
+    "outcome_summary": {
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Balanced (Leaf & Shed Area Aligned)"
+    },
+    "notes": "New formula record"
+  },
+  {
+    "session_id": "SES_f7409e5fcd",
+    "timestamp": "2026-12-02 04:07 UTC",
+    "session_type": "yield_estimate",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400
+    },
+    "outcome_summary": {
+      "cocoon_yield_kg": 72.5
+    },
+    "notes": "Legacy test record"
+  },
+  {
+    "session_id": "SES_8b776364f7",
+    "timestamp": "2026-12-02 04:07 UTC",
+    "session_type": "rearing_recommendation",
+    "inputs_summary": {
+      "leaf_kg": 1150,
+      "breed": "Crossbreed"
+    },
+    "outcome_summary": {
+      "recommended_dfls": 100,
+      "larvae": 45000
+    },
+    "notes": "Automated pytest verification"
+  },
+  {
+    "session_id": "SES_cf419f27fb",
+    "timestamp": "2026-12-02 04:06 UTC",
+    "session_type": "leaf_diagnosis",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1200
+    },
+    "outcome_summary": {
+      "leaf_condition": "Healthy",
+      "recommended_dfls": 100
+    },
+    "notes": "Session 2"
+  },
+  {
+    "session_id": "SES_b7ace3f4d7",
+    "timestamp": "2026-12-02 04:06 UTC",
+    "session_type": "leaf_diagnosis",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1000
+    },
+    "outcome_summary": {
+      "leaf_condition": "Leaf Rust",
+      "recommended_dfls": 75
+    },
+    "notes": "Session 1"
+  },
+  {
+    "session_id": "SES_aebbe80675",
+    "timestamp": "2026-12-01 17:45 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "1150",
+      "rearing_space_sqft": "450",
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Mysuru"
+    },
+    "outcome_summary": {
+      "overall_status": "Optimal",
+      "leaf_condition": "Healthy",
+      "leaf_confidence": 0.95,
+      "temperature_c": 22.2,
+      "humidity_pct": 71,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Mulberry Leaf Harvest",
+      "recommended_silkworms_count": 52272,
+      "limiting_resource": "Mulberry Leaf Harvest"
+    },
+    "notes": "Integrated dashboard audit (Optimal)"
+  },
+  {
+    "session_id": "SES_0b8b95f51d",
+    "timestamp": "2026-12-01 17:44 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "1150",
+      "rearing_space_sqft": "450",
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Mysuru"
+    },
+    "outcome_summary": {
+      "overall_status": "Optimal",
+      "leaf_condition": "Healthy",
+      "leaf_confidence": 0.95,
+      "temperature_c": 22.2,
+      "humidity_pct": 71,
+      "recommended_dfls": null,
+      "primary_bottleneck": "Mulberry Leaf Harvest",
+      "recommended_silkworms_count": 52272,
+      "limiting_resource": "Mulberry Leaf Harvest"
+    },
+    "notes": "Integrated dashboard audit (Optimal)"
+  },
+  {
+    "session_id": "SES_e97458fd05",
+    "timestamp": "2026-12-01 17:44 UTC",
+    "session_type": "rearing_capacity",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)"
+    },
+    "outcome_summary": {
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Balanced (Leaf & Shed Area Aligned)"
+    },
+    "notes": "New formula record"
+  },
+  {
+    "session_id": "SES_761d6c5768",
+    "timestamp": "2026-12-01 17:44 UTC",
+    "session_type": "yield_estimate",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400
+    },
+    "outcome_summary": {
+      "cocoon_yield_kg": 72.5
+    },
+    "notes": "Legacy test record"
+  },
+  {
+    "session_id": "SES_0910ad34a6",
+    "timestamp": "2026-12-01 17:44 UTC",
+    "session_type": "rearing_recommendation",
+    "inputs_summary": {
+      "leaf_kg": 1150,
+      "breed": "Crossbreed"
+    },
+    "outcome_summary": {
+      "recommended_dfls": 100,
+      "larvae": 45000
+    },
+    "notes": "Automated pytest verification"
+  },
+  {
+    "session_id": "SES_a599b66b45",
+    "timestamp": "2026-12-01 17:43 UTC",
+    "session_type": "leaf_diagnosis",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1200
+    },
+    "outcome_summary": {
+      "leaf_condition": "Healthy",
+      "recommended_dfls": 100
+    },
+    "notes": "Session 2"
+  },
+  {
+    "session_id": "SES_b5e84f02b1",
+    "timestamp": "2026-12-01 17:43 UTC",
+    "session_type": "leaf_diagnosis",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1000
+    },
+    "outcome_summary": {
+      "leaf_condition": "Leaf Rust",
+      "recommended_dfls": 75
+    },
+    "notes": "Session 1"
+  },
+  {
+    "session_id": "SES_e1d0811b41",
+    "timestamp": "2026-12-01 17:25 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Ramanagara"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Healthy",
+      "leaf_confidence": 0.95,
+      "temperature_c": 21.5,
+      "humidity_pct": 75,
+      "recommended_dfls": 100,
+      "primary_bottleneck": "Balanced (Leaf & Shed Area Aligned)",
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Balanced (Leaf & Shed Area Aligned)"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_e063890d99",
+    "timestamp": "2026-12-01 17:24 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "20000",
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Ramanagara"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Healthy",
+      "leaf_confidence": 0.95,
+      "temperature_c": 21.5,
+      "humidity_pct": 75,
+      "recommended_dfls": 100,
+      "primary_bottleneck": "Rearing Shed Area",
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Rearing Shed Area"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_c7b14f200e",
+    "timestamp": "2026-12-01 17:14 UTC",
+    "session_type": "rearing_capacity",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400,
+      "silkworm_breed": "Crossbreed (PM x CSR2)"
+    },
+    "outcome_summary": {
+      "recommended_silkworms_count": 50000,
+      "limiting_resource": "Balanced (Leaf & Shed Area Aligned)"
+    },
+    "notes": "New formula record"
+  },
+  {
+    "session_id": "SES_98235cce3a",
+    "timestamp": "2026-12-01 17:14 UTC",
+    "session_type": "yield_estimate",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1100,
+      "rearing_space_sqft": 400
+    },
+    "outcome_summary": {
+      "cocoon_yield_kg": 72.5
+    },
+    "notes": "Legacy test record"
+  },
+  {
+    "session_id": "SES_547419671e",
+    "timestamp": "2026-12-01 17:14 UTC",
+    "session_type": "rearing_recommendation",
+    "inputs_summary": {
+      "leaf_kg": 1150,
+      "breed": "Crossbreed"
+    },
+    "outcome_summary": {
+      "recommended_dfls": 100,
+      "larvae": 45000
+    },
+    "notes": "Automated pytest verification"
+  },
+  {
+    "session_id": "SES_2e577768c7",
+    "timestamp": "2026-12-01 17:13 UTC",
+    "session_type": "leaf_diagnosis",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1200
+    },
+    "outcome_summary": {
+      "leaf_condition": "Healthy",
+      "recommended_dfls": 100
+    },
+    "notes": "Session 2"
+  },
+  {
+    "session_id": "SES_617cda8491",
+    "timestamp": "2026-12-01 17:13 UTC",
+    "session_type": "leaf_diagnosis",
+    "inputs_summary": {
+      "leaf_quantity_kg": 1000
+    },
+    "outcome_summary": {
+      "leaf_condition": "Leaf Rust",
+      "recommended_dfls": 75
+    },
+    "notes": "Session 1"
+  },
+  {
+    "session_id": "SES_cfddbe3021",
+    "timestamp": "2026-12-01 16:52 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "10",
+      "rearing_space_sqft": "40",
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Erode"
+    },
+    "outcome_summary": {
+      "overall_status": "Optimal",
+      "leaf_condition": "Healthy",
+      "leaf_confidence": 0.95,
+      "temperature_c": 25.1,
+      "humidity_pct": 77,
+      "recommended_dfls": 1,
+      "primary_bottleneck": "Mulberry Leaf Availability",
+      "recommended_silkworms_count": 391,
+      "limiting_resource": "Mulberry Leaf Availability"
+    },
+    "notes": "Integrated dashboard audit (Optimal)"
+  },
+  {
+    "session_id": "SES_d812136cd2",
+    "timestamp": "2026-12-01 16:52 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "10000",
+      "rearing_space_sqft": "400",
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Erode"
+    },
+    "outcome_summary": {
+      "overall_status": "Optimal",
+      "leaf_condition": "Healthy",
+      "leaf_confidence": 0.95,
+      "temperature_c": 25.1,
+      "humidity_pct": 77,
+      "recommended_dfls": 88,
+      "primary_bottleneck": "Rearing Bed Space (Overcrowding Risk)",
+      "recommended_silkworms_count": 40000,
+      "limiting_resource": "Rearing Bed Floor Space"
+    },
+    "notes": "Integrated dashboard audit (Optimal)"
+  },
+  {
+    "session_id": "SES_faa973982f",
+    "timestamp": "2026-12-01 16:52 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "10000",
+      "rearing_space_sqft": "400",
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Salem"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Healthy",
+      "leaf_confidence": 0.95,
+      "temperature_c": 20.9,
+      "humidity_pct": 44,
+      "recommended_dfls": 88,
+      "primary_bottleneck": "Rearing Bed Space (Overcrowding Risk)",
+      "recommended_silkworms_count": 40000,
+      "limiting_resource": "Rearing Bed Floor Space"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
+  },
+  {
+    "session_id": "SES_962d9db087",
+    "timestamp": "2026-12-01 16:52 UTC",
+    "session_type": "integrated_dashboard",
+    "inputs_summary": {
+      "leaf_quantity_kg": "10000",
+      "rearing_space_sqft": "400",
+      "silkworm_breed": "Crossbreed (PM x CSR2)",
+      "location": "Pune"
+    },
+    "outcome_summary": {
+      "overall_status": "Caution",
+      "leaf_condition": "Healthy",
+      "leaf_confidence": 0.95,
+      "temperature_c": 19.4,
+      "humidity_pct": 89,
+      "recommended_dfls": 88,
+      "primary_bottleneck": "Rearing Bed Space (Overcrowding Risk)",
+      "recommended_silkworms_count": 40000,
+      "limiting_resource": "Rearing Bed Floor Space"
+    },
+    "notes": "Integrated dashboard audit (Caution)"
   }
 ]

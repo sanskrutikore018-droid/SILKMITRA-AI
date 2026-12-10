@@ -40,7 +40,7 @@ export default function FeatureCards({ t }) {
           <line x1="6" y1="20" x2="6" y2="16" />
         </svg>
       ),
-      tag: t.features?.tagMl || "Scikit-Learn ML",
+      tag: t.features?.tagMl || "Capacity Formula",
       accent: "#F7D070",
       href: "#yield-prediction"
     },
@@ -90,7 +90,7 @@ export default function FeatureCards({ t }) {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
             gap: '24px'
           }}
         >

@@ -165,14 +165,14 @@ def predict_leaf_disease(pil_img: Image.Image) -> Optional[Dict[str, Any]]:
             "Leaf Rust": {
                 "status": "Leaf Rust (Cerotelium fici) Detected",
                 "safe_for_silkworms": False,
-                "action": "Segregate and prune affected foliage. Spray 0.2% Carbendazim (Bavistin) or 0.2% Mancozeb as recommended by CSB. Observe 5-7 days safe waiting period before harvesting leaves for silkworms.",
-                "next_action": "Do not feed infected foliage to silkworms. Isolate affected garden blocks and observe safe pesticide waiting period."
+                "action": "Segregate and prune affected foliage. Spray 0.1-0.2% Carbendazim (Bavistin; safe waiting period: 5-7 days) or 0.2% Mancozeb (Dithane M-45; safe waiting period: 10 days) as recommended by CSB/CSRTI before harvesting leaves for silkworms.",
+                "next_action": "Do not feed infected foliage to silkworms. Isolate affected garden blocks and observe chemical-specific CSB waiting periods (5-7 days Carbendazim; 10 days Mancozeb)."
             },
             "Leaf Spot": {
                 "status": "Cercospora Leaf Spot Detected",
                 "safe_for_silkworms": False,
-                "action": "Remove and burn severely infected leaves. Apply 0.1% Carbendazim (Bavistin) solution. Observe 5-day safe waiting period before feeding leaves to silkworms.",
-                "next_action": "Do not feed spotted leaves. Maintain proper garden drainage and observe 5-day waiting period after spray."
+                "action": "Remove and burn severely infected leaves. Apply 0.1% Carbendazim (Bavistin) solution. Observe 5-7 days safe waiting period (or 15 days if mixed with 0.01% Plantomycin) before feeding leaves to silkworms.",
+                "next_action": "Do not feed spotted leaves. Maintain proper garden drainage and observe 5-7 days waiting period after Carbendazim spray (10 days after Mancozeb)."
             }
         }
         

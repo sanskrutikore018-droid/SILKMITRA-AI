@@ -12,9 +12,13 @@ export default function AboutPage() {
   const [backendOnline, setBackendOnline] = useState(false);
 
   useEffect(() => {
+    let active = true;
     checkBackendHealth().then((res) => {
-      setBackendOnline(res.isOnline);
+      if (active) setBackendOnline(res.isOnline);
     });
+    return () => {
+      active = false;
+    };
   }, []);
 
   return (
@@ -65,7 +69,7 @@ export default function AboutPage() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
               gap: '30px',
               marginBottom: '40px'
             }}
@@ -119,11 +123,11 @@ export default function AboutPage() {
                 <h3 style={{ fontSize: '1.25rem', color: '#F4F4E9' }}>{t.aboutSection?.techStackTitle || "Implemented Technologies"}</h3>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '0.86rem', color: '#BAC8B7' }}>
-                <div><strong style={{ color: '#F4F4E9' }}>Backend:</strong> FastAPI (Python 3.14) running RESTful microservices.</div>
-                <div><strong style={{ color: '#F4F4E9' }}>Computer Vision:</strong> YOLOv8 foliar lesion localization &amp; 48-D SVM clinical diagnosis.</div>
-                <div><strong style={{ color: '#F4F4E9' }}>Machine Learning:</strong> Scikit-Learn regression trained on sericulture benchmark datasets.</div>
-                <div><strong style={{ color: '#F4F4E9' }}>Meteorology:</strong> Open-Meteo live API integration for district &amp; GPS weather.</div>
-                <div><strong style={{ color: '#F4F4E9' }}>Frontend:</strong> Next.js 16 with Webpack, modern CSS, and multilingual support.</div>
+                <div><strong style={{ color: '#F4F4E9' }}>{t.aboutSection?.techTitleBackend || "Backend:"}</strong> {t.aboutSection?.techBackend || "FastAPI (Python 3.14) running RESTful microservices."}</div>
+                <div><strong style={{ color: '#F4F4E9' }}>{t.aboutSection?.techTitleCV || "Computer Vision:"}</strong> {t.aboutSection?.techCV || "YOLOv8 foliar lesion localization & 48-D SVM clinical diagnosis."}</div>
+                <div><strong style={{ color: '#F4F4E9' }}>{t.aboutSection?.techTitleML || "Agronomic Intelligence:"}</strong> {t.aboutSection?.techML || "CSB/CSRTI resource-constrained silkworm rearing capacity engine & 48-D foliar SVM classifier."}</div>
+                <div><strong style={{ color: '#F4F4E9' }}>{t.aboutSection?.techTitleMeteorology || "Meteorology:"}</strong> {t.aboutSection?.techMeteorology || "Open-Meteo live API integration for district & GPS weather."}</div>
+                <div><strong style={{ color: '#F4F4E9' }}>{t.aboutSection?.techTitleFrontend || "Frontend:"}</strong> {t.aboutSection?.techFrontend || "Next.js 16 with Webpack, modern CSS, and multilingual support."}</div>
               </div>
             </div>
 

@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Navbar from '../components/Navbar';
 import HeroSection from '../components/HeroSection';
 import AboutSection from '../components/AboutSection';
@@ -9,18 +9,15 @@ import ImageUpload from '../components/ImageUpload';
 import ImagePreview from '../components/ImagePreview';
 import ClimateCard from '../components/ClimateCard';
 import YieldPrediction from '../components/YieldPrediction';
-import RearingRecommendation from '../components/RearingRecommendation';
-import ExplanationPanel from '../components/ExplanationPanel';
 import YoloVisualization from '../components/YoloVisualization';
+import FarmerDashboard from '../components/FarmerDashboard';
 import Footer from '../components/Footer';
 import { useLanguage } from '../context/LanguageContext';
 import {
   checkBackendHealth,
   uploadAndAnalyzeLeaf,
   fetchClimateData,
-  fetchYieldPrediction,
-  fetchRecommendations,
-  getApiBaseUrl
+  fetchRearingCapacity
 } from '../lib/api';
 
 export default function Home() {
@@ -28,7 +25,6 @@ export default function Home() {
 
   // Backend connection status
   const [backendOnline, setBackendOnline] = useState(false);
-  const [activePort, setActivePort] = useState('8001');
 
   // Image Upload state
   const [selectedFile, setSelectedFile] = useState(null);
@@ -36,8 +32,8 @@ export default function Home() {
   const [fileError, setFileError] = useState(null);
 
   // Farm Parameters Form State
-  const [leafQuantityKg, setLeafQuantityKg] = useState(1150);
-  const [rearingSpaceSqft, setRearingSpaceSqft] = useState(450);
+  const [leafQuantityKg, setLeafQuantityKg] = useState(1100);
+  const [rearingSpaceSqft, setRearingSpaceSqft] = useState(400);
   const [silkwormBreed, setSilkwormBreed] = useState('Crossbreed (PM x CSR2)');
   const [locationName, setLocationName] = useState('Ramanagara');
   const [gpsCoords, setGpsCoords] = useState(null);
@@ -55,25 +51,30 @@ export default function Home() {
 
   const [isAnalyzingAll, setIsAnalyzingAll] = useState(false);
 
+  // Synchronous re-entrancy guards prevent rapid double-clicks / duplicate concurrent calls
+  const isAnalyzingLeafRef = useRef(false);
+  const isFetchingClimateRef = useRef(false);
+  const isPredictingRef = useRef(false);
+  const isAnalyzingAllRef = useRef(false);
+
   // Result States
   const [leafResult, setLeafResult] = useState(null);
   const [climateResult, setClimateResult] = useState(null);
   const [yieldResult, setYieldResult] = useState(null);
-  const [recommendationResult, setRecommendationResult] = useState(null);
 
   // Check backend health on mount and fetch initial climate for Ramanagara
   useEffect(() => {
     let isMounted = true;
     let pollInterval = null;
+    const controller = new AbortController();
 
     const verifyHealth = async () => {
       try {
         const res = await checkBackendHealth();
         if (isMounted) {
           setBackendOnline(res.isOnline);
-          if (res.port) setActivePort(res.port);
           if (res.isOnline) {
-            fetchClimateData({ location: 'Ramanagara' })
+            fetchClimateData({ location: 'Ramanagara', signal: controller.signal })
               .then((data) => {
                 if (isMounted) setClimateResult(data);
               })
@@ -92,6 +93,7 @@ export default function Home() {
 
     return () => {
       isMounted = false;
+      controller.abort();
       if (pollInterval) clearInterval(pollInterval);
     };
   }, []);
@@ -119,6 +121,12 @@ export default function Home() {
     setLeafResult(null);
   };
 
+  useEffect(() => {
+    return () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
+
   // Browser Geolocation
   const handleDetectGPS = () => {
     if (!navigator.geolocation) {
@@ -133,7 +141,7 @@ export default function Home() {
         setGpsCoords({ lat, lon });
         setGpsStatus(`${t.climateSection?.gpsAcquired || "GPS Acquired:"} ${lat.toFixed(2)}°N, ${lon.toFixed(2)}°E`);
         // Refresh climate data with genuine coordinates
-        handleFetchClimate({ lat, lon });
+        handleFetchClimate({ coords: { lat, lon } });
       },
       (error) => {
         console.warn("GPS Permission or access error:", error);
@@ -146,93 +154,118 @@ export default function Home() {
 
   // 1. Dedicated Leaf Analysis Action
   const handleAnalyzeLeafOnly = async () => {
+    if (isAnalyzingLeafRef.current) return null;
     if (!selectedFile) {
-      setLeafError("Please select or drop a mulberry leaf image first.");
-      return;
+      setLeafError(t.leafSection?.selectImageFirst || "Please select or drop a mulberry leaf image first.");
+      return null;
     }
+    isAnalyzingLeafRef.current = true;
     setIsAnalyzingLeaf(true);
     setLeafError(null);
+    setLeafResult(null);
     try {
       const result = await uploadAndAnalyzeLeaf(selectedFile);
       setLeafResult(result);
+      return result;
     } catch (err) {
       console.error("Leaf analysis error:", err);
-      setLeafError(err.message || "Failed to analyze leaf image.");
+      setLeafError(translateBackend(err.message) || t.leafSection?.analyzeFailed || "Failed to analyze leaf image.");
+      return null;
     } finally {
+      isAnalyzingLeafRef.current = false;
       setIsAnalyzingLeaf(false);
     }
   };
 
   // 2. Dedicated Climate Sync Action
-  const handleFetchClimate = async (coords = null) => {
+  const handleFetchClimate = async ({ coords = null, locationOverride = null, clearGps = false } = {}) => {
+    if (isFetchingClimateRef.current) return null;
+    isFetchingClimateRef.current = true;
     setIsLoadingClimate(true);
     setClimateError(null);
     try {
+      const targetLat = clearGps ? null : (coords?.lat ?? gpsCoords?.lat);
+      const targetLon = clearGps ? null : (coords?.lon ?? gpsCoords?.lon);
       const result = await fetchClimateData({
-        location: coords ? null : locationName,
-        lat: coords?.lat ?? gpsCoords?.lat,
-        lon: coords?.lon ?? gpsCoords?.lon
+        location: coords ? null : (locationOverride || locationName),
+        lat: targetLat,
+        lon: targetLon
       });
       setClimateResult(result);
+      return result;
     } catch (err) {
       console.error("Climate retrieval error:", err);
-      setClimateError(err.message || "Failed to retrieve climate data.");
+      setClimateError(translateBackend(err.message) || t.climateSection?.fetchFailed || "Failed to retrieve climate data.");
+      return null;
     } finally {
+      isFetchingClimateRef.current = false;
       setIsLoadingClimate(false);
     }
   };
 
-  // 3. Dedicated Yield Prediction & Rearing Guidance Action
-  const handlePredictYieldOnly = async () => {
+  // 3. Silkworm Rearing Capacity Prediction Action (Single Request, Single Source of Truth)
+  const handlePredictYieldOnly = async ({ climateOverride = null, leafOverride = null } = {}) => {
+    if (isPredictingRef.current) return;
+
+    const qty = parseFloat(leafQuantityKg);
+    const space = parseFloat(rearingSpaceSqft);
+
+    // Clear stale prediction before validating or requesting
+    setYieldResult(null);
+
+    if (Number.isNaN(qty) || qty <= 0 || qty > 100000) {
+      setYieldError(t.yieldSection?.invalidLeafQty || "Please enter a valid mulberry leaf quantity between 1 and 100,000 kg.");
+      return;
+    }
+    if (Number.isNaN(space) || space <= 0 || space > 100000) {
+      setYieldError(t.yieldSection?.invalidFloorSpace || "Please enter a valid rearing shed floor area between 1 and 100,000 sq ft.");
+      return;
+    }
+
+    isPredictingRef.current = true;
     setIsPredictingYield(true);
     setYieldError(null);
     try {
-      const tempVal = climateResult?.data?.temperature_c ?? 25.0;
-      const humVal = climateResult?.data?.relative_humidity_pct ?? 75.0;
+      const activeClimate = climateOverride || climateResult;
+      const activeLeaf = leafOverride || leafResult;
+      const tempVal = activeClimate?.data?.temperature_c ?? 25.0;
+      const humVal = activeClimate?.data?.relative_humidity_pct ?? 75.0;
 
-      const yieldPayload = {
-        mulberry_leaf_quantity_kg: parseFloat(leafQuantityKg) || 1000.0,
-        rearing_space_sqft: rearingSpaceSqft ? parseFloat(rearingSpaceSqft) : null,
-        leaf_freshness_index: leafResult
-          ? Math.min(1.0, leafResult.vegetation_indices.green_leaf_coverage_ratio / 100 + 0.1)
+      const capacityPayload = {
+        mulberry_leaf_quantity_kg: qty,
+        rearing_space_sqft: space,
+        leaf_freshness_index: activeLeaf
+          ? Math.min(1.0, activeLeaf.vegetation_indices.green_leaf_coverage_ratio / 100 + 0.1)
           : 0.88,
         temperature_c: tempVal,
         humidity_pct: humVal,
         silkworm_breed: silkwormBreed
       };
-      const yieldRes = await fetchYieldPrediction(yieldPayload);
-      setYieldResult(yieldRes);
 
-      // Recommendations
-      const recomPayload = {
-        mulberry_leaf_quantity_kg: parseFloat(leafQuantityKg) || null,
-        rearing_space_sqft: rearingSpaceSqft ? parseFloat(rearingSpaceSqft) : null,
-        temperature_c: tempVal,
-        humidity_pct: humVal,
-        leaf_coverage_ratio: leafResult?.vegetation_indices?.green_leaf_coverage_ratio
-          ? leafResult.vegetation_indices.green_leaf_coverage_ratio / 100
-          : null,
-        target_breed: silkwormBreed
-      };
-      const recomRes = await fetchRecommendations(recomPayload);
-      setRecommendationResult(recomRes);
+      const capacityRes = await fetchRearingCapacity(capacityPayload);
+      setYieldResult(capacityRes);
     } catch (err) {
-      console.error("Yield prediction error:", err);
-      setYieldError(err.message || "Failed to generate yield prediction.");
+      console.error("Rearing capacity prediction error:", err);
+      setYieldResult(null);
+      setYieldError(translateBackend(err.message) || t.yieldSection?.predictFailed || "Failed to calculate silkworm rearing capacity.");
     } finally {
+      isPredictingRef.current = false;
       setIsPredictingYield(false);
     }
   };
 
   // 4. Run Complete Integrated Pipeline
   const handleRunCompleteAnalysis = async () => {
+    if (isAnalyzingAllRef.current || isPredictingRef.current) return;
+    isAnalyzingAllRef.current = true;
     setIsAnalyzingAll(true);
     try {
+      let freshLeaf = leafResult;
       if (selectedFile) {
-        await handleAnalyzeLeafOnly();
+        freshLeaf = await handleAnalyzeLeafOnly();
       }
-      await handleFetchClimate();
-      await handlePredictYieldOnly();
+      const freshClimate = await handleFetchClimate();
+      await handlePredictYieldOnly({ climateOverride: freshClimate, leafOverride: freshLeaf });
 
       setTimeout(() => {
         document.getElementById('yield-prediction')?.scrollIntoView({ behavior: 'smooth' });
@@ -240,6 +273,7 @@ export default function Home() {
     } catch (err) {
       console.error("Complete analysis error:", err);
     } finally {
+      isAnalyzingAllRef.current = false;
       setIsAnalyzingAll(false);
     }
   };
@@ -296,15 +330,49 @@ export default function Home() {
               <line x1="12" y1="16" x2="12.01" y2="16" />
             </svg>
             <div style={{ fontSize: '0.9rem', lineHeight: 1.5 }}>
-              <strong style={{ color: '#FAF8F0' }}>FastAPI Backend Connecting: </strong>
+              <strong style={{ color: '#FAF8F0' }}>{t.workspace?.fastApiConnecting || "FastAPI Backend Connecting:"} </strong>
               {t.workspace?.backendOffline || "Please ensure the FastAPI backend is running on port 8001."}
-              <div style={{ fontSize: '0.8rem', marginTop: '4px', color: '#D4EDDA' }}>
-                Command: <code>python -m uvicorn app.main:app --host 127.0.0.1 --port 8001 --reload</code>
-              </div>
+              {process.env.NODE_ENV !== 'production' && (
+                <div style={{ fontSize: '0.8rem', marginTop: '4px', color: '#D4EDDA' }}>
+                  Command: <code>python -m uvicorn app.main:app --host 127.0.0.1 --port 8001 --reload</code>
+                </div>
+              )}
             </div>
           </div>
         </div>
       )}
+
+      {/* =========================================================================
+          SECTION 3: INTELLIGENT SERICULTURE DECISION SUPPORT DASHBOARD
+          ========================================================================= */}
+      <section
+        id="dashboard"
+        className="section"
+        style={{
+          background: 'linear-gradient(180deg, #0D2818 0%, #07170E 100%)',
+          position: 'relative',
+          paddingTop: '40px'
+        }}
+      >
+        <div className="container">
+          <FarmerDashboard
+            lang={lang}
+            t={t}
+            leafResult={leafResult}
+            climateResult={climateResult}
+            recommendationResult={null}
+            yieldResult={yieldResult}
+            farmParams={{
+              leafQuantityKg,
+              rearingSpaceSqft,
+              silkwormBreed,
+              locationName
+            }}
+            onRunAnalysis={handleRunCompleteAnalysis}
+            isAnalyzing={isAnalyzingAll}
+          />
+        </div>
+      </section>
 
       {/* =========================================================================
           SECTION 4: INTERACTIVE LEAF ANALYSIS EXPERIENCE
@@ -334,7 +402,7 @@ export default function Home() {
                 color: '#D4EDDA'
               }}
             >
-              SECTION 02 • MULBERRY LEAF ANALYSIS
+              {t.leafSection?.badge || "SECTION 02 • MULBERRY LEAF ANALYSIS"}
             </div>
             <h2>{t.leafSection?.heading || "Let SILKMITRA Examine Your Mulberry Leaf"}</h2>
             <p>{t.leafSection?.supportingText || "Upload a clear image of a mulberry leaf to begin visual analysis."}</p>
@@ -387,7 +455,7 @@ export default function Home() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
               gap: '30px',
               alignItems: 'start',
               marginBottom: '35px'
@@ -420,7 +488,7 @@ export default function Home() {
                     {t.leafSection?.heading || "Mulberry Leaf Photograph"}
                   </h3>
                   <div style={{ fontSize: '0.78rem', color: '#A4D49A' }}>
-                    Chlorophyll reflectance, HSV spectrum & discoloration index
+                    {t.leafSection?.spectrumDesc || "Chlorophyll reflectance, HSV spectrum & discoloration index"}
                   </div>
                 </div>
               </div>
@@ -436,7 +504,7 @@ export default function Home() {
                   file={selectedFile}
                   previewUrl={previewUrl}
                   onRemove={handleImageRemove}
-                  onReplace={(file) => handleImageSelected(file, null)}
+                  onReplace={(file, err) => handleImageSelected(file, err || null)}
                   t={t}
                 />
               )}
@@ -461,7 +529,7 @@ export default function Home() {
                       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ animation: 'spin 1s linear infinite' }}>
                         <path d="M21 12a9 9 0 1 1-6.219-8.56" />
                       </svg>
-                      Extracting Leaf Pigments...
+                      {t.leafSection?.extractingPigments || "Extracting Leaf Pigments..."}
                     </>
                   ) : (
                     <>
@@ -470,7 +538,7 @@ export default function Home() {
                         <line x1="12" y1="8" x2="12" y2="12" />
                         <line x1="12" y1="16" x2="12.01" y2="16" />
                       </svg>
-                      Analyze Leaf Color & Health
+                      {t.leafSection?.analyzeBtn || "Analyze Leaf Color & Health"}
                     </>
                   )}
                 </button>
@@ -478,6 +546,7 @@ export default function Home() {
 
               {leafError && (
                 <div
+                  role="alert"
                   style={{
                     marginTop: '12px',
                     padding: '10px 14px',
@@ -509,19 +578,19 @@ export default function Home() {
                   )}
                   <div className="glass-panel" style={{ borderLeft: '4px solid #8BC34A' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
-                    <h3 style={{ fontSize: '1.2rem', color: '#FAF8F0' }}>Visual Features Computed</h3>
-                    <span className="chip chip-success">Pillow & NumPy CV</span>
+                    <h3 style={{ fontSize: '1.2rem', color: '#FAF8F0' }}>{t.leafSection?.visualFeaturesComputed || "Visual Features Computed"}</h3>
+                    <span className="chip chip-success">{t.leafSection?.pillowCvChip || "Pillow & NumPy CV"}</span>
                   </div>
 
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px', marginBottom: '16px' }}>
                     <div style={{ background: 'rgba(7, 23, 14, 0.55)', padding: '14px', borderRadius: 'var(--radius-sm)', textAlign: 'center' }}>
-                      <div style={{ fontSize: '0.72rem', color: '#A4D49A', fontWeight: 700 }}>GREEN COVERAGE</div>
+                      <div style={{ fontSize: '0.72rem', color: '#A4D49A', fontWeight: 700 }}>{t.leafSection?.greenCoverage || "GREEN COVERAGE"}</div>
                       <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#8BC34A' }}>
                         {leafResult.vegetation_indices.green_leaf_coverage_ratio}%
                       </div>
                     </div>
                     <div style={{ background: 'rgba(7, 23, 14, 0.55)', padding: '14px', borderRadius: 'var(--radius-sm)', textAlign: 'center' }}>
-                      <div style={{ fontSize: '0.72rem', color: '#A4D49A', fontWeight: 700 }}>EXG INDEX</div>
+                      <div style={{ fontSize: '0.72rem', color: '#A4D49A', fontWeight: 700 }}>{t.leafSection?.exgIndex || "EXG INDEX"}</div>
                       <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#FAF8F0' }}>
                         {leafResult.vegetation_indices.excess_green_index > 0 ? `+${leafResult.vegetation_indices.excess_green_index}` : leafResult.vegetation_indices.excess_green_index}
                       </div>
@@ -530,7 +599,7 @@ export default function Home() {
 
                   {leafResult.dominant_colors && (
                     <div style={{ marginBottom: '16px' }}>
-                      <div style={{ fontSize: '0.78rem', color: '#A4D49A', fontWeight: 700, marginBottom: '6px' }}>Dominant Pigments:</div>
+                      <div style={{ fontSize: '0.78rem', color: '#A4D49A', fontWeight: 700, marginBottom: '6px' }}>{t.leafSection?.dominantPigments || "Dominant Pigments:"}</div>
                       <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                         {leafResult.dominant_colors.map((c, i) => (
                           <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '4px 8px', background: 'rgba(0,0,0,0.3)', borderRadius: '4px' }}>
@@ -543,8 +612,8 @@ export default function Home() {
                   )}
 
                   <div style={{ fontSize: '0.82rem', color: '#D4EDDA', lineHeight: 1.5 }}>
-                    <strong>Observation: </strong>
-                    {leafResult.observations?.[0] || "Uniform chlorophyll distribution across leaf blade."}
+                    <strong>{t.leafSection?.observationLabel || "Observation:"} </strong>
+                    {translateBackend(leafResult.observations?.[0]) || (t.leafSection?.uniformChlorophyllDesc || "Uniform chlorophyll distribution across leaf blade.")}
                   </div>
                 </div>
                 </>
@@ -563,9 +632,9 @@ export default function Home() {
                     <circle cx="9" cy="9" r="2" />
                     <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
                   </svg>
-                  <h4 style={{ color: '#FAF8F0', marginBottom: '6px' }}>Awaiting Leaf Image</h4>
+                  <h4 style={{ color: '#FAF8F0', marginBottom: '6px' }}>{t.leafSection?.awaitingImage || "Awaiting Leaf Image"}</h4>
                   <p style={{ fontSize: '0.86rem' }}>
-                    Select an image on the left and click &ldquo;Analyze Leaf Color &amp; Health&rdquo; to compute chlorophyll indices.
+                    {t.leafSection?.awaitingImageDesc || "Select an image on the left and click 'Analyze Leaf Color & Health' to compute chlorophyll indices."}
                   </p>
                 </div>
               )}
@@ -602,7 +671,7 @@ export default function Home() {
                 color: '#D4EDDA'
               }}
             >
-              SECTION 03 • ENVIRONMENTAL CLIMATE ANALYSIS
+              {t.climateSection?.badge || "SECTION 03 • ENVIRONMENTAL CLIMATE ANALYSIS"}
             </div>
             <h2>{t.climateSection?.heading || "Environmental Climate Dashboard"}</h2>
             <p>{t.climateSection?.supportingText || "Live meteorological observations and microclimate suitability for sericulture."}</p>
@@ -623,15 +692,16 @@ export default function Home() {
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexWrap: 'wrap', flex: 1 }}>
               <label style={{ fontSize: '0.9rem', fontWeight: 600, color: '#FAF8F0' }}>
-                Select District / Station:
+                {t.climateSection?.selectDistrict || "Select District / Station:"}
               </label>
               <select
                 value={locationName}
                 onChange={(e) => {
-                  setLocationName(e.target.value);
+                  const newLoc = e.target.value;
+                  setLocationName(newLoc);
                   setGpsCoords(null);
                   setGpsStatus('');
-                  handleFetchClimate();
+                  handleFetchClimate({ locationOverride: newLoc, clearGps: true });
                 }}
                 style={{
                   padding: '10px 18px',
@@ -641,18 +711,19 @@ export default function Home() {
                   color: '#FAF8F0',
                   fontSize: '0.92rem',
                   outline: 'none',
-                  cursor: 'pointer'
+                  cursor: 'pointer',
+                  maxWidth: '100%'
                 }}
               >
                 {sericultureDistricts.map((d) => (
                   <option key={d.value} value={d.value}>
-                    {d.label}
+                    {lang === 'en' ? d.label : translateBackend(d.value)}
                   </option>
                 ))}
               </select>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
               <button
                 type="button"
                 onClick={handleDetectGPS}
@@ -674,6 +745,40 @@ export default function Home() {
               </button>
             </div>
           </div>
+
+          {gpsStatus && (
+            <div
+              role="status"
+              style={{
+                marginBottom: '16px',
+                padding: '10px 16px',
+                backgroundColor: 'rgba(47, 118, 81, 0.25)',
+                border: '1px solid rgba(164, 212, 154, 0.35)',
+                borderRadius: 'var(--radius-sm)',
+                color: '#D4EDDA',
+                fontSize: '0.84rem'
+              }}
+            >
+              {gpsStatus}
+            </div>
+          )}
+
+          {climateError && (
+            <div
+              role="alert"
+              style={{
+                marginBottom: '16px',
+                padding: '12px 16px',
+                backgroundColor: 'rgba(217, 83, 79, 0.2)',
+                border: '1px solid rgba(217, 83, 79, 0.4)',
+                borderRadius: 'var(--radius-sm)',
+                color: '#FFBABA',
+                fontSize: '0.86rem'
+              }}
+            >
+              {climateError}
+            </div>
+          )}
 
           {/* Genuine Climate Card Display */}
           <ClimateCard climateResult={climateResult} t={t} />
@@ -710,10 +815,10 @@ export default function Home() {
                 color: '#D4EDDA'
               }}
             >
-              SECTION 04 • MULBERRY LEAF YIELD PREDICTION
+              {t.yieldSection?.badge || "SECTION 04 • SILKWORM REARING CAPACITY"}
             </div>
-            <h2>{t.yieldSection?.heading || "Understand Your Mulberry Yield"}</h2>
-            <p>{t.yieldSection?.supportingText || "Explore yield estimates using the data and models available in SILKMITRA AI."}</p>
+            <h2>{t.yieldSection?.heading || "How Many Silkworms Should I Rear?"}</h2>
+            <p>{t.yieldSection?.supportingText || "Calculate the recommended silkworm population based on your available mulberry leaves, rearing floor space, and silkworm breed."}</p>
           </div>
 
           {/* Farm Inputs Panel for Yield Regression */}
@@ -727,7 +832,7 @@ export default function Home() {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))',
                 gap: '24px',
                 marginBottom: '26px'
               }}
@@ -735,15 +840,19 @@ export default function Home() {
               {/* Leaf Biomass */}
               <div>
                 <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, marginBottom: '8px', color: '#FAF8F0' }}>
-                  Available Mulberry Leaf (kg):
+                  {t.yieldSection?.availableLeafLabel || "Available Mulberry Leaf (kg):"}
                 </label>
                 <input
                   type="number"
                   value={leafQuantityKg}
-                  onChange={(e) => setLeafQuantityKg(e.target.value)}
-                  placeholder="e.g. 1150"
-                  min="10"
-                  max="10000"
+                  onChange={(e) => {
+                    setLeafQuantityKg(e.target.value);
+                    setYieldResult(null);
+                    setYieldError(null);
+                  }}
+                  placeholder={t.yieldSection?.egLeafPlaceholder || "e.g. 1100"}
+                  min="1"
+                  max="100000"
                   style={{
                     width: '100%',
                     padding: '12px 16px',
@@ -757,22 +866,26 @@ export default function Home() {
                   }}
                 />
                 <div style={{ fontSize: '0.76rem', color: '#A4D49A', marginTop: '4px' }}>
-                  Total fresh leaf biomass estimated for the upcoming 25-30 day rearing cycle.
+                  {t.yieldSection?.biomassHelp || "Total fresh mulberry leaf harvest available for 1 rearing cycle (1,100 kg reference baseline)."}
                 </div>
               </div>
 
               {/* Bed Space */}
               <div>
                 <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, marginBottom: '8px', color: '#FAF8F0' }}>
-                  Rearing Bed Floor Space (sq ft):
+                  {t.yieldSection?.floorSpaceLabel || "Rearing Shed Floor Area (sq ft):"}
                 </label>
                 <input
                   type="number"
                   value={rearingSpaceSqft}
-                  onChange={(e) => setRearingSpaceSqft(e.target.value)}
-                  placeholder="e.g. 450"
-                  min="10"
-                  max="5000"
+                  onChange={(e) => {
+                    setRearingSpaceSqft(e.target.value);
+                    setYieldResult(null);
+                    setYieldError(null);
+                  }}
+                  placeholder={t.yieldSection?.egSpacePlaceholder || "e.g. 400"}
+                  min="1"
+                  max="100000"
                   style={{
                     width: '100%',
                     padding: '12px 16px',
@@ -786,18 +899,22 @@ export default function Home() {
                   }}
                 />
                 <div style={{ fontSize: '0.76rem', color: '#A4D49A', marginTop: '4px' }}>
-                  Bed tray area (standard benchmark is ~450 sq ft per 100 DFLs).
+                  {t.yieldSection?.floorSpaceHelp || "Total available rearing shed floor area in sq ft (400 sq ft reference baseline)."}
                 </div>
               </div>
 
               {/* Silkworm Breed */}
               <div>
                 <label style={{ display: 'block', fontSize: '0.88rem', fontWeight: 600, marginBottom: '8px', color: '#FAF8F0' }}>
-                  Silkworm Breed:
+                  {t.yieldSection?.breedLabel || "Silkworm Breed:"}
                 </label>
                 <select
                   value={silkwormBreed}
-                  onChange={(e) => setSilkwormBreed(e.target.value)}
+                  onChange={(e) => {
+                    setSilkwormBreed(e.target.value);
+                    setYieldResult(null);
+                    setYieldError(null);
+                  }}
                   style={{
                     width: '100%',
                     padding: '12px 16px',
@@ -811,20 +928,21 @@ export default function Home() {
                     cursor: 'pointer'
                   }}
                 >
-                  <option value="Crossbreed (PM x CSR2)">Crossbreed (PM x CSR2) — Hardy & Popular</option>
-                  <option value="Bivoltine (FC1 x FC2)">Bivoltine (FC1 x FC2) — High Grade Silk</option>
+                  <option value="Crossbreed (PM x CSR2)">{t.yieldSection?.breedCrossbreed || "Crossbreed (PM x CSR2) — Hardy & Popular"}</option>
+                  <option value="Bivoltine (FC1 x FC2)">{t.yieldSection?.breedBivoltine || "Bivoltine (FC1 x FC2) — High Grade Silk"}</option>
+                  <option value="Bivoltine Double Hybrid (CSR2 x CSR4)">{t.yieldSection?.breedCsr || "Bivoltine Double Hybrid (CSR2 x CSR4)"}</option>
                 </select>
                 <div style={{ fontSize: '0.76rem', color: '#A4D49A', marginTop: '4px' }}>
-                  Target hybrid commercial strain.
+                  {t.yieldSection?.breedHelp || "Stored for record context; breed selection does not alter this active capacity formula."}
                 </div>
               </div>
             </div>
 
-            {/* Trigger Button: Predict Yield & Recommendations */}
+            {/* Trigger Button: Predict Silkworm Rearing Capacity */}
             <div style={{ textAlign: 'center' }}>
               <button
                 type="button"
-                onClick={handlePredictYieldOnly}
+                onClick={() => handlePredictYieldOnly()}
                 disabled={isPredictingYield}
                 className="btn btn-primary"
                 style={{
@@ -842,20 +960,21 @@ export default function Home() {
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ animation: 'spin 1s linear infinite' }}>
                       <path d="M21 12a9 9 0 1 1-6.219-8.56" />
                     </svg>
-                    Executing Machine Learning Regression...
+                    {t.yieldSection?.executingRegression || "Calculating Resource Capacity..."}
                   </>
                 ) : (
                   <>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                       <polygon points="5 3 19 12 5 21 5 3" />
                     </svg>
-                    Calculate Cocoon Yield &amp; Rearing Capacity
+                    {t.yieldSection?.calculateBtn || "Predict Silkworm Rearing Capacity"}
                   </>
                 )}
               </button>
 
               {yieldError && (
                 <div
+                  role="alert"
                   style={{
                     maxWidth: '560px',
                     margin: '16px auto 0 auto',
@@ -873,17 +992,8 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Yield Result Display */}
+          {/* Single Source of Truth Rearing Capacity Display (No Duplicate Cards) */}
           <YieldPrediction yieldResult={yieldResult} t={t} />
-
-          {/* Rearing Capacity & Explanations */}
-          <RearingRecommendation recommendationResult={recommendationResult} t={t} />
-
-          <ExplanationPanel
-            recommendationResult={recommendationResult}
-            leafResult={leafResult}
-            t={t}
-          />
         </div>
       </section>
 

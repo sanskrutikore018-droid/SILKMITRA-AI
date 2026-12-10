@@ -1,6 +1,23 @@
 'use client';
 import { useState, useRef } from 'react';
 
+export function validateLeafImageFile(file, t) {
+  const MAX_SIZE = 5 * 1024 * 1024;
+  const ALLOWED = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+
+  if (!file || !ALLOWED.includes((file.type || '').toLowerCase())) {
+    return t?.leafSection?.validationUnsupported || t?.workspace?.validationUnsupported || "Unsupported file format. Please upload a clear JPEG, PNG, or WebP photo of your mulberry leaf.";
+  }
+
+  if (file.size > MAX_SIZE) {
+    return t?.leafSection?.validationSizeExceeded
+      ? `${t.leafSection.validationSizeExceeded} (${(file.size / (1024 * 1024)).toFixed(1)} MB)`
+      : `Image exceeds the 5 MB limit (${(file.size / (1024 * 1024)).toFixed(1)} MB). Please select a compressed photo.`;
+  }
+
+  return null;
+}
+
 export default function ImageUpload({ onImageSelected, error, t }) {
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef(null);
@@ -27,27 +44,16 @@ export default function ImageUpload({ onImageSelected, error, t }) {
     if (e.target.files && e.target.files.length > 0) {
       handleFile(e.target.files[0]);
     }
+    // Reset value so selecting the same filename after Remove still triggers onChange
+    e.target.value = '';
   };
 
   const handleFile = (file) => {
-    // 5MB limit
-    const MAX_SIZE = 5 * 1024 * 1024;
-    const ALLOWED = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
-
-    if (!ALLOWED.includes(file.type.toLowerCase())) {
-      const unsuppMsg = t?.leafSection?.validationUnsupported || t?.workspace?.validationUnsupported || "Unsupported file format. Please upload a clear JPEG, PNG, or WebP photo of your mulberry leaf.";
-      onImageSelected(null, unsuppMsg);
+    const err = validateLeafImageFile(file, t);
+    if (err) {
+      onImageSelected(null, err);
       return;
     }
-
-    if (file.size > MAX_SIZE) {
-      const sizeMsg = t?.leafSection?.validationSizeExceeded
-        ? `${t.leafSection.validationSizeExceeded} (${(file.size / (1024 * 1024)).toFixed(1)} MB)`
-        : `Image exceeds the 5 MB limit (${(file.size / (1024 * 1024)).toFixed(1)} MB). Please select a compressed photo.`;
-      onImageSelected(null, sizeMsg);
-      return;
-    }
-
     onImageSelected(file, null);
   };
 
@@ -172,7 +178,7 @@ export default function ImageUpload({ onImageSelected, error, t }) {
             }}
             onClick={() => fileInputRef.current?.click()}
           >
-            {t?.workspace?.browseButton || t?.leafSection?.browseButton || "📁 Choose from Gallery"}
+            {t?.workspace?.browseButton || t?.leafSection?.browseButton || "Browse Device Files"}
           </button>
         </div>
 

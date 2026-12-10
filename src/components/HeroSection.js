@@ -124,7 +124,7 @@ export default function HeroSection({ t, backendStatus }) {
           {activeHotspot === 1 && (
             <div className="hotspot-tooltip">
               <span className="tooltip-dot" />
-              <strong>Bombyx mori (5th Instar)</strong> — {t.hero?.silkwormTooltip || "Feeding on Fresh Mulberry Leaf"}
+              <strong>{t.hero?.bombyxInstar || "Bombyx mori (5th Instar)"}</strong> — {t.hero?.silkwormTooltip || "Feeding on Fresh Mulberry Leaf"}
             </div>
           )}
         </div>

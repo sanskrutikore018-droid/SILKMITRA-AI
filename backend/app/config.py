@@ -23,14 +23,28 @@ class Settings(BaseModel):
         if origin.strip()
     ]
     
-    # Image constraints
-    max_upload_size_bytes: int = 5 * 1024 * 1024  # 5 MB
+    # Image constraints (allow high-resolution mobile & DSLR field photographs up to 15 MB)
+    max_upload_size_bytes: int = 15 * 1024 * 1024  # 15 MB
     allowed_mime_types: list[str] = ["image/jpeg", "image/png", "image/webp"]
     allowed_extensions: list[str] = [".jpg", ".jpeg", ".png", ".webp"]
     
     # Climate Provider
     weather_provider: str = os.getenv("WEATHER_PROVIDER", "open-meteo")
     openweathermap_api_key: str = os.getenv("OPENWEATHERMAP_API_KEY", "")
+    
+    # Database and Cloud Storage
+    database_url: str = os.getenv("DATABASE_URL", "")
+    
+    # Security & Admin Access
+    expert_secret_key: str = os.getenv("EXPERT_SECRET_KEY", "silkmitra_expert_dev_key")
+    rate_limit_per_minute: int = int(os.getenv("RATE_LIMIT_PER_MINUTE", "60"))
+    rate_limit_rearing_capacity_rpm: int = int(os.getenv("RATE_LIMIT_REARING_CAPACITY_RPM", "60"))
+    rate_limit_recommendations_rpm: int = int(os.getenv("RATE_LIMIT_RECOMMENDATIONS_RPM", "60"))
+    rate_limit_assistant_rpm: int = int(os.getenv("RATE_LIMIT_ASSISTANT_RPM", "45"))
+    rate_limit_leaf_analysis_rpm: int = int(os.getenv("RATE_LIMIT_LEAF_ANALYSIS_RPM", "40"))
+    rate_limit_climate_rpm: int = int(os.getenv("RATE_LIMIT_CLIMATE_RPM", "90"))
+    rate_limit_dashboard_sync_rpm: int = int(os.getenv("RATE_LIMIT_DASHBOARD_SYNC_RPM", "120"))
+    enable_docs: bool = os.getenv("ENABLE_DOCS", "true" if os.getenv("APP_ENV", "development") != "production" else "false").lower() == "true"
     
     # File Paths
     data_dir: Path = BASE_DIR / "app" / "data"

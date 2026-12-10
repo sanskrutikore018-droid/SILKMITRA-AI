@@ -7,7 +7,7 @@ import { useLanguage } from '../../context/LanguageContext';
 import { checkBackendHealth, fetchClimateData } from '../../lib/api';
 
 export default function ClimateAnalysisPage() {
-  const { lang, setLang, t } = useLanguage();
+  const { lang, setLang, t, translateBackend } = useLanguage();
   const [backendOnline, setBackendOnline] = useState(false);
 
   const [locationName, setLocationName] = useState('Ramanagara');
@@ -45,19 +45,24 @@ export default function ClimateAnalysisPage() {
       setClimateResult(data);
     } catch (err) {
       console.error("Failed to load climate data:", err);
-      setError(err.message || "Failed to retrieve live climate observations.");
+      setError(translateBackend(err.message) || t.climateSection?.fetchFailed || "Failed to retrieve live climate observations.");
     } finally {
       setIsLoading(false);
     }
   };
 
   useEffect(() => {
+    let active = true;
     checkBackendHealth().then((res) => {
+      if (!active) return;
       setBackendOnline(res.isOnline);
       if (res.isOnline) {
         loadClimate(null, 'Ramanagara');
       }
     });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const handleDetectGPS = () => {
@@ -151,12 +156,13 @@ export default function ClimateAnalysisPage() {
                   color: '#F4F4E9',
                   fontSize: '0.94rem',
                   outline: 'none',
-                  cursor: 'pointer'
+                  cursor: 'pointer',
+                  maxWidth: '100%'
                 }}
               >
                 {sericultureDistricts.map((d) => (
                   <option key={d.value} value={d.value}>
-                    {d.label}
+                    {lang === 'en' ? d.label : translateBackend(d.value)}
                   </option>
                 ))}
               </select>
@@ -202,13 +208,14 @@ export default function ClimateAnalysisPage() {
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" style={{ animation: isLoading ? 'spin 1s linear infinite' : 'none' }}>
                   <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
                 </svg>
-                {isLoading ? "Syncing..." : "Refresh Observations"}
+                {isLoading ? (t.climateSection?.syncing || "Syncing...") : (t.climateSection?.refreshObservations || "Refresh Observations")}
               </button>
             </div>
           </div>
 
           {error && (
             <div
+              role="alert"
               style={{
                 marginBottom: '24px',
                 padding: '14px 20px',
@@ -236,43 +243,43 @@ export default function ClimateAnalysisPage() {
             }}
           >
             <h3 style={{ fontSize: '1.25rem', color: '#F4F4E9', marginBottom: '14px' }}>
-              Central Silk Board (CSB) Microclimate Benchmarks
+              {t.climateSection?.csbBenchmarksTitle || "Central Silk Board (CSB) Microclimate Benchmarks"}
             </h3>
             <p style={{ fontSize: '0.92rem', color: '#BAC8B7', lineHeight: 1.6, marginBottom: '20px' }}>
-              Silkworms (<em>Bombyx mori</em>) are delicate poikilothermic insects. Temperature and relative humidity directly regulate digestive enzyme secretions, larval growth rate, cocoon filament length, and mortality risks.
+              {t.climateSection?.csbBenchmarksDesc || "Silkworms (Bombyx mori) are delicate poikilothermic insects. Temperature and relative humidity directly regulate digestive enzyme secretions, larval growth rate, cocoon filament length, and mortality risks."}
             </p>
 
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
                 gap: '20px'
               }}
             >
               <div style={{ background: 'rgba(7, 27, 18, 0.75)', padding: '20px', borderRadius: 'var(--radius-sm)' }}>
                 <div style={{ color: '#6FBF62', fontWeight: 700, fontSize: '0.85rem', marginBottom: '6px' }}>
-                  ✓ OPTIMAL ZONE (23°C – 28°C)
+                  {t.climateSection?.optimalZone || "✓ OPTIMAL ZONE (23°C – 28°C)"}
                 </div>
                 <div style={{ fontSize: '0.88rem', color: '#D4EDDA', lineHeight: 1.55 }}>
-                  Fosters rapid leaf consumption, high cocoon shell ratio, and lowest disease incidence. Maintain humidity at 70% – 85% during young chawki stages and 70% – 75% during 5th instar.
+                  {t.climateSection?.optimalZoneDesc || "Fosters rapid leaf consumption, high cocoon shell ratio, and lowest disease incidence. Maintain humidity at 70% – 85% during young chawki stages and 70% – 75% during 5th instar."}
                 </div>
               </div>
 
               <div style={{ background: 'rgba(7, 27, 18, 0.75)', padding: '20px', borderRadius: 'var(--radius-sm)' }}>
                 <div style={{ color: '#F7D070', fontWeight: 700, fontSize: '0.85rem', marginBottom: '6px' }}>
-                  ⚠ SUBOPTIMAL (20°C – 23°C / 28°C – 31°C)
+                  {t.climateSection?.suboptimalZone || "⚠ SUBOPTIMAL (20°C – 23°C / 28°C – 31°C)"}
                 </div>
                 <div style={{ fontSize: '0.88rem', color: '#D4EDDA', lineHeight: 1.55 }}>
-                  Sub-23°C slows metabolism and extends larval duration by 3-5 days. Above 28°C accelerates dehydration. Ensure proper cross-ventilation, wet gunny bags, or room cooling.
+                  {t.climateSection?.suboptimalZoneDesc || "Sub-23°C slows metabolism and extends larval duration by 3-5 days. Above 28°C accelerates dehydration. Ensure proper cross-ventilation, wet gunny bags, or room cooling."}
                 </div>
               </div>
 
               <div style={{ background: 'rgba(7, 27, 18, 0.75)', padding: '20px', borderRadius: 'var(--radius-sm)' }}>
                 <div style={{ color: '#D9534F', fontWeight: 700, fontSize: '0.85rem', marginBottom: '6px' }}>
-                  ✕ CRITICAL STRESS (&gt;31°C or &lt;18°C)
+                  {t.climateSection?.criticalStressZone || "✕ CRITICAL STRESS (>31°C or <18°C)"}
                 </div>
                 <div style={{ fontSize: '0.88rem', color: '#D4EDDA', lineHeight: 1.55 }}>
-                  High temperature combined with &gt;85% humidity triggers grasserie and flacherie bacterial outbreaks. Immediate thermal mitigation and bed lime dusting are mandatory.
+                  {t.climateSection?.criticalStressZoneDesc || "High temperature combined with >85% humidity triggers grasserie and flacherie bacterial outbreaks. Immediate thermal mitigation and bed lime dusting are mandatory."}
                 </div>
               </div>
             </div>

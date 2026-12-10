@@ -99,3 +99,43 @@ def test_oversized_image():
     
     response = client.post("/api/v1/leaf-analysis", files=files)
     assert response.status_code == 413
+
+
+def test_yolo_no_general_crop_label_leakage():
+    """Verify YOLO Stage-1 proposals never expose non-mulberry crop disease names."""
+    from PIL import ImageDraw
+    img = Image.new("RGB", (320, 320), color=(45, 130, 50))
+    draw = ImageDraw.Draw(img)
+    for x in range(40, 260, 45):
+        draw.ellipse((x, x, x + 28, x + 28), fill=(150, 95, 35))
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG")
+    response = client.post("/api/v1/leaf-analysis", files={"file": ("spotted.jpg", buf.getvalue(), "image/jpeg")})
+    assert response.status_code == 200
+    yolo = response.json().get("yolo_detection")
+    if yolo and yolo.get("box_count", 0) > 0:
+        forbidden = ("apple", "tomato", "corn", "squash", "potato", "grape", "bell_pepper")
+        dom = (yolo.get("dominant_lesion") or "").lower()
+        assert not any(tok in dom for tok in forbidden), f"Forbidden crop label leaked: {dom}"
+        for b in yolo.get("detected_boxes", []):
+            cname = (b.get("class_name") or "").lower()
+            assert not any(tok in cname for tok in forbidden), f"Forbidden box label leaked: {cname}"
+
+
+def test_disease_advisories_separate_fungicide_waiting_periods():
+    """Verify Carbendazim (5-7d) and Mancozeb (10d) waiting periods are cleanly separated."""
+    import json
+    from app.services.assistant_service import answer_farmer_question
+    meta_path = Path(__file__).resolve().parent.parent / "app" / "ml" / "disease_svm_meta.json"
+    with open(meta_path, "r", encoding="utf-8") as f:
+        meta = json.load(f)
+    rust_action = meta["advisories"]["Leaf Rust"]["action"].lower()
+    assert "5-7 days" in rust_action
+    assert "10 days" in rust_action
+
+    reply = answer_farmer_question("leaf rust treatment", language="en")
+    joined_steps = " ".join(reply.practical_steps).lower()
+    assert "5-7 days" in joined_steps
+    assert "10 days" in joined_steps
+
+

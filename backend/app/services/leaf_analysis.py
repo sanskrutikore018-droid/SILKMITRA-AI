@@ -13,7 +13,8 @@ from app.schemas import (
     DominantColor,
     DiseaseDiagnosis,
     YoloLesionDetection,
-    LeafAnalysisResponse
+    LeafAnalysisResponse,
+    ImageQualityAssessment
 )
 from app.ml.disease_model_loader import predict_leaf_disease, is_disease_model_available
 from app.ml.yolo_detector import detect_foliar_regions, is_yolo_model_available
@@ -91,6 +92,106 @@ def extract_dominant_colors(pixels_sample: np.ndarray, n_colors: int = 4) -> lis
         
     return dominant
 
+def assess_image_quality(img_rgb: np.ndarray) -> ImageQualityAssessment:
+    """
+    Evaluates photograph quality for sericulture foliar diagnostics:
+      - Blur detection via Laplacian variance
+      - Lighting assessment via luminance mean and contrast (standard deviation)
+      - Focus and exposure validation warnings
+    """
+    import cv2
+    gray = cv2.cvtColor(img_rgb, cv2.COLOR_RGB2GRAY)
+    
+    # 1. Blur Detection (Laplacian Variance, threshold 30.0 for botanical foliage)
+    lap = cv2.Laplacian(gray, cv2.CV_64F)
+    blur_score = round(float(lap.var()), 2)
+    is_blurry = blur_score < 30.0
+    
+    # 2. Lighting / Exposure Assessment
+    brightness = round(float(np.mean(gray)), 2)
+    contrast = round(float(np.std(gray)), 2)
+    
+    warnings = []
+    if is_blurry:
+        warnings.append(f"Image appears blurry or out of focus (sharpness score {blur_score:.1f} < 30.0). Fine foliar lesions may not be resolved clearly.")
+        
+    if brightness < 45.0:
+        lighting_status = "Under-exposed / Too Dark"
+        warnings.append(f"Low lighting detected (mean luminance {brightness:.1f}/255). Shadows may obscure chlorotic or necrotic symptoms.")
+    elif brightness > 215.0:
+        lighting_status = "Over-exposed / Glare"
+        warnings.append(f"Excessive brightness or surface glare detected (mean luminance {brightness:.1f}/255). High reflections may wash out leaf details.")
+    else:
+        lighting_status = "Optimal Lighting"
+        
+    if contrast < 24.0:
+        warnings.append(f"Low contrast detected (contrast score {contrast:.1f}). Discoloration gradients between healthy and diseased leaf tissue may be muted.")
+        
+    # Rating
+    if is_blurry and (brightness < 45.0 or brightness > 215.0 or contrast < 24.0):
+        rating = "Poor / Degraded"
+    elif is_blurry or brightness < 55.0 or brightness > 200.0 or contrast < 28.0:
+        rating = "Fair"
+    else:
+        rating = "Good"
+        
+    return ImageQualityAssessment(
+        blur_score=blur_score,
+        is_blurry=is_blurry,
+        brightness_mean=brightness,
+        lighting_status=lighting_status,
+        contrast_score=contrast,
+        quality_rating=rating,
+        quality_warnings=warnings
+    )
+
+def detect_multiple_symptoms(img_rgb: np.ndarray, hsv_arr: np.ndarray, quality_info: ImageQualityAssessment) -> dict:
+    """
+    Identifies co-occurring foliar pathology symptoms (Chlorosis, Necrosis, Rust pustules, Spotting).
+    Produces explainable visual observations.
+    """
+    h_channel = hsv_arr[:, 0]
+    s_channel = hsv_arr[:, 1]
+    v_channel = hsv_arr[:, 2]
+    total_px = len(hsv_arr)
+    
+    # Chlorosis (yellow/pale green hue 36-58 deg with sufficient saturation)
+    chlorosis_mask = (h_channel >= 36.0) & (h_channel <= 58.0) & (s_channel >= 20.0) & (v_channel >= 40.0)
+    chlorosis_ratio = round(float(np.sum(chlorosis_mask) / total_px) * 100.0, 1)
+    
+    # Necrosis (dark brown / black dead leaf tissue)
+    necrosis_mask = ((h_channel < 25.0) | (h_channel > 335.0)) & (v_channel < 38.0) & (s_channel >= 10.0)
+    necrosis_ratio = round(float(np.sum(necrosis_mask) / total_px) * 100.0, 1)
+    
+    # Rust Pustules (orange / reddish-brown clusters 15-35 deg with high saturation)
+    rust_mask = (h_channel >= 15.0) & (h_channel <= 35.0) & (s_channel >= 45.0) & (v_channel >= 28.0) & (v_channel <= 75.0)
+    rust_ratio = round(float(np.sum(rust_mask) / total_px) * 100.0, 1)
+    
+    symptoms = []
+    if chlorosis_ratio >= 10.0:
+        symptoms.append(f"Chlorotic yellowing ({chlorosis_ratio}% foliar area)")
+    if necrosis_ratio >= 3.5:
+        symptoms.append(f"Necrotic brown/black lesions ({necrosis_ratio}% foliar area)")
+    if rust_ratio >= 3.0:
+        symptoms.append(f"Rust-like reddish-brown pustules ({rust_ratio}% foliar area)")
+        
+    has_multiple = len(symptoms) >= 2
+    compound_warning = None
+    if has_multiple:
+        compound_warning = (
+            f"Multiple foliar symptoms detected: {'; '.join(symptoms)}. "
+            f"Compound patterns may indicate secondary fungal infection or combined pathology and moisture/nutrient stress."
+        )
+        
+    return {
+        "symptoms_detected": symptoms,
+        "has_multiple_symptoms": has_multiple,
+        "compound_warning": compound_warning,
+        "chlorosis_ratio": chlorosis_ratio,
+        "necrosis_ratio": necrosis_ratio,
+        "rust_pustule_ratio": rust_ratio
+    }
+
 def process_leaf_image(img: Image.Image, validation: ImageValidationResult) -> LeafAnalysisResponse:
     """
     Executes actual computer vision and statistical analysis on the PIL Image.
@@ -108,7 +209,10 @@ def process_leaf_image(img: Image.Image, validation: ImageValidationResult) -> L
     flat_pixels = np_img.reshape(-1, 3)
     total_pixels = len(flat_pixels)
     
-    # 1. Channel Statistics
+    # 1. Image Quality Assessment (Blur, Exposure, Contrast)
+    quality_info = assess_image_quality(np_img)
+    
+    # 2. Channel Statistics
     mean_rgb = [round(float(np.mean(flat_pixels[:, i])), 2) for i in range(3)]
     std_rgb = [round(float(np.std(flat_pixels[:, i])), 2) for i in range(3)]
     
@@ -247,10 +351,20 @@ def process_leaf_image(img: Image.Image, validation: ImageValidationResult) -> L
         except Exception:
             pass
 
-    # 7. Stage 2: Disease Diagnostic Classification (48-D SVM Pipeline on Full Leaf)
+    # 7. Multiple Symptom Analysis & Compound Observations
+    symptoms_info = detect_multiple_symptoms(np_img, hsv_arr, quality_info)
+    if symptoms_info.get("compound_warning"):
+        observations.append(f"MULTIPLE SYMPTOMS: {symptoms_info['compound_warning']}")
+    if quality_info.quality_warnings:
+        for qw in quality_info.quality_warnings:
+            observations.append(f"IMAGE QUALITY NOTICE: {qw}")
+
+    # 8. Stage 2: Disease Diagnostic Classification (48-D SVM Pipeline on Full Leaf)
     disease_diag = None
     diag_result = predict_leaf_disease(img)
     if diag_result is not None:
+        if quality_info.quality_warnings:
+            diag_result["quality_warning"] = quality_info.quality_warnings[0]
         disease_diag = DiseaseDiagnosis(**diag_result)
         observations.insert(0, f"DIAGNOSTIC DETECTION: {disease_diag.predicted_class} ({disease_diag.pathogen}) identified with {disease_diag.confidence_score*100:.1f}% confidence.")
         if not disease_diag.is_healthy:
@@ -280,6 +394,8 @@ def process_leaf_image(img: Image.Image, validation: ImageValidationResult) -> L
         disease_diagnosis=disease_diag,
         yolo_detection=yolo_diag,
         auxiliary_features=auxiliary_data,
+        image_quality=quality_info,
+        multiple_symptoms=symptoms_info,
         processing_status="Successfully processed visual features and disease diagnosis",
         analysis_mode=analysis_mode,
         observations=observations,

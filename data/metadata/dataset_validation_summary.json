@@ -1,0 +1,94 @@
+{
+  "kaggle_mulberry_raw_images": 1091,
+  "kaggle_mulberry_exact_duplicates_excluded": 17,
+  "kaggle_mulberry_unique_images": 1074,
+  "near_duplicate_threshold_dhash_hamming": 6,
+  "near_duplicate_edges_found": 6,
+  "cross_class_near_duplicate_edges": 0,
+  "total_grouped_clusters": 1068,
+  "multi_image_clusters": 6,
+  "cluster_size_distribution": {
+    "1": 1062,
+    "2": 6
+  },
+  "multi_class_clusters": 0,
+  "split_totals": {
+    "train": 748,
+    "val": 163,
+    "test": 163
+  },
+  "class_split_distribution": {
+    "Healthy": {
+      "train": 295,
+      "val": 64,
+      "test": 64
+    },
+    "Leaf Rust": {
+      "train": 341,
+      "val": 74,
+      "test": 74
+    },
+    "Leaf Spot": {
+      "train": 112,
+      "val": 25,
+      "test": 25
+    }
+  },
+  "leakage_verification": {
+    "cross_split_exact_sha256_overlap": 0,
+    "cross_split_near_duplicate_dhash_le_6": 0,
+    "leak_free_verified": true
+  },
+  "other_project_datasets": {
+    "collected_samples_fixtures": {
+      "exists": true,
+      "manifest_records": 53,
+      "existing_image_files": 52,
+      "dimensions_distribution": {
+        "100x100": 52
+      },
+      "provenance_classification": "automated_test_fixture (non-authentic synthetic test uploads from pytest/Playwright)"
+    },
+    "yield_benchmark_csv": {
+      "exists": true,
+      "total_rows": 80,
+      "columns": [
+        "mulberry_leaf_quantity_kg",
+        "rearing_space_sqft",
+        "leaf_freshness_index",
+        "temperature_c",
+        "humidity_pct",
+        "breed_bivoltine",
+        "cocoon_yield_kg"
+      ],
+      "breed_counts": {
+        "Crossbreed": 44,
+        "Bivoltine": 36
+      },
+      "data_source_counts": {
+        "unspecified_synthetic_benchmark": 80
+      },
+      "provenance_classification": "synthetic_benchmark_only (0 verified real-farm records)"
+    },
+    "yolo_general_plant_dataset": {
+      "exists": true,
+      "splits": {
+        "train": {
+          "images": 1328,
+          "labels": 1328
+        },
+        "val": {
+          "images": 284,
+          "labels": 284
+        },
+        "test": {
+          "images": 284,
+          "labels": 284
+        }
+      },
+      "total_images": 1896,
+      "mulberry_classes_present": 0,
+      "provenance_classification": "general_plant_disease_benchmark (PlantDoc-derived 17 non-mulberry classes)"
+    }
+  }
+}

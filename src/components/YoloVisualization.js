@@ -76,7 +76,20 @@ export default function YoloVisualization({
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+          <span
+            style={{
+              fontSize: '0.72rem',
+              fontWeight: 700,
+              padding: '4px 10px',
+              borderRadius: '999px',
+              background: 'rgba(255, 193, 7, 0.15)',
+              color: '#FFE29A',
+              border: '1px solid rgba(255, 193, 7, 0.4)'
+            }}
+          >
+            {ls.roiExperimentalBadge || "Candidate Foliar Lesions (ROI) • Experimental Computer Vision Localization"}
+          </span>
           <span
             style={{
               fontSize: '0.72rem',
@@ -88,7 +101,7 @@ export default function YoloVisualization({
               border: `1px solid ${boxCount > 0 ? 'rgba(255, 152, 0, 0.5)' : 'rgba(139, 195, 74, 0.5)'}`
             }}
           >
-            {boxCount > 0 ? `${boxCount} ${ls.regionLabel || 'Region'}${boxCount > 1 ? 's' : ''}` : (ls.noFocalLesions || 'No Focal Lesions')}
+            {boxCount > 0 ? `${boxCount} ${boxCount > 1 ? (ls.regionsLabel || 'Regions') : (ls.regionLabel || 'Region')}` : (ls.noFocalLesions || 'No Focal Lesions')}
           </span>
           <span
             style={{
@@ -101,7 +114,7 @@ export default function YoloVisualization({
               border: `1px solid ${isHealthy ? '#4CAF50' : '#E57373'}`
             }}
           >
-            SVM: {diseaseDiagnosis ? (translateBackend ? translateBackend(diseaseDiagnosis.predicted_class) : diseaseDiagnosis.predicted_class) : 'Pending'}
+            SVM: {diseaseDiagnosis ? (translateBackend ? translateBackend(diseaseDiagnosis.predicted_class) : diseaseDiagnosis.predicted_class) : (ls.pending || 'Pending')}
           </span>
         </div>
       </div>
@@ -111,7 +124,7 @@ export default function YoloVisualization({
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 290px), 1fr))',
             gap: '24px',
             alignItems: 'start'
           }}
@@ -150,7 +163,7 @@ export default function YoloVisualization({
               {imageSrc ? (
                 <img
                   src={imageSrc}
-                  alt="Uploaded mulberry leaf with YOLO bounding box overlay"
+                  alt={ls.yoloAlt || "Uploaded mulberry leaf with YOLO bounding box overlay"}
                   style={{
                     display: 'block',
                     width: '100%',
@@ -171,7 +184,7 @@ export default function YoloVisualization({
                     fontSize: '0.86rem'
                   }}
                 >
-                  Image preview unavailable
+                  {ls.previewUnavailable || "Image preview unavailable"}
                 </div>
               )}
 
@@ -297,10 +310,10 @@ export default function YoloVisualization({
               {boxCount > 0 ? (
                 <div>
                   <div style={{ fontSize: '0.92rem', color: '#FAF8F0', marginBottom: '8px' }}>
-                    Identified <strong>{boxCount} {ls.regionLabel || 'region'}{boxCount > 1 ? 's' : ''}</strong> on the foliage surface.
+                    {ls.identifiedPrefix || "Identified"} <strong>{boxCount} {boxCount > 1 ? (ls.regionsLabel || 'regions') : (ls.regionLabel || 'region')}</strong> {ls.identifiedSuffix || "on the foliage surface."}
                   </div>
                   <div style={{ fontSize: '0.78rem', color: '#D4EDDA', lineHeight: 1.5, marginBottom: '10px' }}>
-                    {ls.dominantVisual || "Dominant visual feature:"} <strong>{yoloDetection.dominant_lesion || 'Candidate Lesion'}</strong> {ls.peakConfidence || "with peak confidence of"} <strong>{((yoloDetection.highest_confidence || 0) * 100).toFixed(1)}%</strong>.
+                    {ls.dominantVisual || "Dominant visual feature:"} <strong>{translateBackend ? translateBackend(yoloDetection.dominant_lesion || 'Candidate Lesion') : (yoloDetection.dominant_lesion || 'Candidate Lesion')}</strong> {ls.peakConfidence || "with peak confidence of"} <strong>{((yoloDetection.highest_confidence || 0) * 100).toFixed(1)}%</strong>.
                   </div>
 
                   {/* List of Localized Boxes */}
@@ -326,10 +339,10 @@ export default function YoloVisualization({
                           }}
                         >
                           <div>
-                            <strong style={{ color: isSel ? '#00E676' : '#FFB74D' }}>{ls.regionLabel || 'Region'} #{i + 1}:</strong> {b.class_name}
+                            <strong style={{ color: isSel ? '#00E676' : '#FFB74D' }}>{ls.regionLabel || 'Region'} #{i + 1}:</strong> {translateBackend ? translateBackend(b.class_name) : b.class_name}
                             {roi && (
                               <span style={{ marginLeft: '8px', color: '#A4D49A', fontStyle: 'italic' }}>
-                                (➔ SVM: {roi.svm_classified_class})
+                                (➔ SVM: {translateBackend ? translateBackend(roi.svm_classified_class) : roi.svm_classified_class})
                               </span>
                             )}
                           </div>
@@ -383,7 +396,7 @@ export default function YoloVisualization({
                   </div>
 
                   <div style={{ fontSize: '0.78rem', color: '#D4EDDA', fontStyle: 'italic', marginBottom: '8px' }}>
-                    {ls.causalPathogen || "Pathogen:"} <strong>{diseaseDiagnosis.pathogen}</strong>
+                    {ls.causalPathogen || "Pathogen:"} <strong>{translateBackend ? translateBackend(diseaseDiagnosis.pathogen) : diseaseDiagnosis.pathogen}</strong>
                   </div>
 
                   <div
@@ -405,7 +418,7 @@ export default function YoloVisualization({
                 </div>
               ) : (
                 <div style={{ fontSize: '0.82rem', color: '#D4EDDA' }}>
-                  Awaiting SVM feature classification...
+                  {ls.awaitingSvm || "Awaiting SVM feature classification..."}
                 </div>
               )}
             </div>
@@ -441,7 +454,7 @@ export default function YoloVisualization({
                 style={{
                   marginTop: '16px',
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))',
                   gap: '14px',
                   animation: 'fadeIn 0.3s ease-in'
                 }}
@@ -453,10 +466,10 @@ export default function YoloVisualization({
                       {ls.lbpTextureTitle || "LBP Micro-Texture (P=8, R=1)"}
                     </div>
                     <div style={{ fontSize: '0.86rem', color: '#FAF8F0', marginTop: '4px', fontWeight: 700 }}>
-                      {auxiliaryFeatures.lbp_texture.interpretation}
+                      {translateBackend ? translateBackend(auxiliaryFeatures.lbp_texture.interpretation) : auxiliaryFeatures.lbp_texture.interpretation}
                     </div>
                     <div style={{ fontSize: '0.72rem', color: '#D4EDDA', marginTop: '4px' }}>
-                      Uniformity: {auxiliaryFeatures.lbp_texture.uniformity} • Roughness: {auxiliaryFeatures.lbp_texture.roughness_index}
+                      {ls.uniformityLabel || "Uniformity:"} {auxiliaryFeatures.lbp_texture.uniformity} • {ls.roughnessLabel || "Roughness:"} {auxiliaryFeatures.lbp_texture.roughness_index}
                     </div>
                   </div>
                 )}
@@ -468,10 +481,10 @@ export default function YoloVisualization({
                       {ls.colorHistTitle || "Multi-Channel Histograms"}
                     </div>
                     <div style={{ fontSize: '0.86rem', color: '#FAF8F0', marginTop: '4px', fontWeight: 700 }}>
-                      Peak Hue: {auxiliaryFeatures.color_histograms.peak_hue_deg}°
+                      {ls.peakHueLabel || "Peak Hue:"} {auxiliaryFeatures.color_histograms.peak_hue_deg}°
                     </div>
                     <div style={{ fontSize: '0.72rem', color: '#D4EDDA', marginTop: '4px' }}>
-                      G/R Balance: {auxiliaryFeatures.color_histograms.green_red_balance} • Hue Entropy: {auxiliaryFeatures.color_histograms.hue_entropy}
+                      {ls.grBalanceLabel || "G/R Balance:"} {auxiliaryFeatures.color_histograms.green_red_balance} • {ls.hueEntropyLabel || "Hue Entropy:"} {auxiliaryFeatures.color_histograms.hue_entropy}
                     </div>
                   </div>
                 )}
@@ -483,10 +496,10 @@ export default function YoloVisualization({
                       {ls.contourMorphTitle || "Contour Morphology"}
                     </div>
                     <div style={{ fontSize: '0.86rem', color: '#FAF8F0', marginTop: '4px', fontWeight: 700 }}>
-                      {auxiliaryFeatures.contour_morphology.shape_interpretation}
+                      {translateBackend ? translateBackend(auxiliaryFeatures.contour_morphology.shape_interpretation) : auxiliaryFeatures.contour_morphology.shape_interpretation}
                     </div>
                     <div style={{ fontSize: '0.72rem', color: '#D4EDDA', marginTop: '4px' }}>
-                      Solidity: {auxiliaryFeatures.contour_morphology.solidity} • Compactness: {auxiliaryFeatures.contour_morphology.compactness}
+                      {ls.solidityLabel || "Solidity:"} {auxiliaryFeatures.contour_morphology.solidity} • {ls.compactnessLabel || "Compactness:"} {auxiliaryFeatures.contour_morphology.compactness}
                     </div>
                   </div>
                 )}
@@ -498,10 +511,10 @@ export default function YoloVisualization({
                       {ls.opencvPreTitle || "OpenCV Preprocessing"}
                     </div>
                     <div style={{ fontSize: '0.86rem', color: '#FAF8F0', marginTop: '4px', fontWeight: 700 }}>
-                      Otsu Threshold: {auxiliaryFeatures.opencv_preprocessing.otsu_threshold}
+                      {ls.otsuLabel || "Otsu Threshold:"} {auxiliaryFeatures.opencv_preprocessing.otsu_threshold}
                     </div>
                     <div style={{ fontSize: '0.72rem', color: '#D4EDDA', marginTop: '4px' }}>
-                      Edge Density: {auxiliaryFeatures.opencv_preprocessing.edge_density} • Leaf Pixel Ratio: {auxiliaryFeatures.opencv_preprocessing.leaf_pixel_ratio}
+                      {ls.edgeDensityLabel || "Edge Density:"} {auxiliaryFeatures.opencv_preprocessing.edge_density} • {ls.leafPixelRatioLabel || "Leaf Pixel Ratio:"} {auxiliaryFeatures.opencv_preprocessing.leaf_pixel_ratio}
                     </div>
                   </div>
                 )}

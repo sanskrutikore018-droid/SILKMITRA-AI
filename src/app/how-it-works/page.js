@@ -11,9 +11,13 @@ export default function HowItWorksPage() {
   const [backendOnline, setBackendOnline] = useState(false);
 
   useEffect(() => {
+    let active = true;
     checkBackendHealth().then((res) => {
-      setBackendOnline(res.isOnline);
+      if (active) setBackendOnline(res.isOnline);
     });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const detailedSteps = [
@@ -21,37 +25,37 @@ export default function HowItWorksPage() {
       num: "01",
       title: t.howItWorks?.step1Title || "Leaf Image Acquisition",
       summary: t.howItWorks?.step1Desc || "Farmers capture a clear top-down photo of fresh mulberry leaves using a smartphone or camera.",
-      detail: "Supports JPEG, PNG, and WebP formats up to 5 MB."
+      detail: t.howItWorks?.step1Detail || "Supports JPEG, PNG, and WebP formats up to 5 MB."
     },
     {
       num: "02",
       title: t.howItWorks?.step2Title || "Pixel-Level Feature Extraction",
       summary: t.howItWorks?.step2Desc || "Non-invasive computer vision extracts Excess Green Index (ExG), green leaf coverage, and dominant color histograms.",
-      detail: "Executed via Pillow and NumPy algorithms on the FastAPI backend."
+      detail: t.howItWorks?.step2Detail || "Executed via Pillow and NumPy algorithms on the FastAPI backend."
     },
     {
       num: "03",
       title: t.howItWorks?.step3Title || "Microclimate Synchronization",
       summary: t.howItWorks?.step3Desc || "Live atmospheric temperature, humidity, wind, and precipitation are retrieved via Open-Meteo satellite feeds.",
-      detail: "Farmers can query by district or enable browser GPS detection to assess real-time silkworm thermal stress."
+      detail: t.howItWorks?.step3Detail || "Farmers can query by district or enable browser GPS detection to assess real-time silkworm thermal stress."
     },
     {
       num: "04",
-      title: t.howItWorks?.step4Title || "Machine Learning Yield Estimation",
-      summary: t.howItWorks?.step4Desc || "A benchmark regression model computes estimated fresh green cocoon production (kg).",
-      detail: "Inputs include estimated leaf biomass (kg), tray bed floor area (sq ft), silkworm breed, and ambient climate variables."
+      title: t.howItWorks?.step4Title || "Silkworm Rearing Capacity Prediction",
+      summary: t.howItWorks?.step4Desc || "Validates how many silkworms can be safely reared based on mulberry leaf biomass, rearing bed floor space, and silkworm breed.",
+      detail: t.howItWorks?.step4Detail || "Inputs include estimated leaf biomass (kg), tray bed floor area (sq ft), silkworm breed, and ambient climate variables."
     },
     {
       num: "05",
       title: t.howItWorks?.step5Title || "Explainable Agronomic Guidance",
       summary: t.howItWorks?.step5Desc || "Central Silk Board (CSB) rearing equations compute exact Disease-Free Layings (DFLs) and larvae capacity.",
-      detail: "Identifies whether your upcoming batch is constrained primarily by leaf supply or rearing tray area."
+      detail: t.howItWorks?.step5Detail || "Identifies whether your upcoming batch is constrained primarily by leaf supply or rearing tray area."
     },
     {
       num: "06",
       title: t.howItWorks?.step6Title || "Actionable Rearing Support",
       summary: t.howItWorks?.step6Desc || "Clear, transparent results are presented to help farmers optimize feed, prevent disease, and maximize silk returns.",
-      detail: "Includes clear notices separating physical sensor observations from statistical machine learning approximations."
+      detail: t.howItWorks?.step6Detail || "Includes clear notices separating physical sensor observations from statistical machine learning approximations."
     }
   ];
 
@@ -93,7 +97,7 @@ export default function HowItWorksPage() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
               gap: '24px',
               marginBottom: '40px'
             }}
@@ -116,7 +120,7 @@ export default function HowItWorksPage() {
                       {st.num}
                     </span>
                     <span style={{ fontSize: '0.72rem', color: '#A7C99A', background: 'rgba(0,0,0,0.3)', padding: '3px 10px', borderRadius: '9999px' }}>
-                      Step {i + 1}
+                      {t.howItWorks?.stepLabel || "Step"} {i + 1}
                     </span>
                   </div>
 
@@ -146,10 +150,10 @@ export default function HowItWorksPage() {
             }}
           >
             <h3 style={{ fontSize: '1.2rem', color: '#F7D070', marginBottom: '10px' }}>
-              Modular Architecture Notice
+              {t.howItWorks?.modularArchitectureTitle || "Modular Architecture Notice"}
             </h3>
             <p style={{ fontSize: '0.94rem', color: '#D4EDDA', lineHeight: 1.65 }}>
-              SILKMITRA AI is engineered with modular analytical separation. You can run <strong>Leaf Analysis</strong> solely with photographs, check <strong>Climate Observations</strong> without entering farm numbers, or calculate <strong>Yield &amp; Rearing Capacity</strong> independently using your harvest estimates. When combined, these modules provide complete decision support from egg incubation through cocoon harvest.
+              {t.howItWorks?.modularArchitectureDesc || "SILKMITRA AI is engineered with modular analytical separation. You can run Leaf Analysis solely with photographs, check Climate Observations without entering farm numbers, or calculate Yield & Rearing Capacity independently using your harvest estimates. When combined, these modules provide complete decision support from egg incubation through cocoon harvest."}
             </p>
           </div>
         </div>
