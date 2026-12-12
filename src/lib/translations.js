@@ -276,7 +276,7 @@ export const translations = {
       "locationLabel": "Sericulture District / Location",
       "useGpsButton": "📍 Detect Farm GPS",
       "detectingGps": "Detecting farm GPS coordinates...",
-      "analyzeButton": "🌿 Run Complete AI Analysis",
+      "analyzeButton": "Run Computation",
       "analyzingButton": "Analyzing Garden Inputs...",
       "backendOffline": "Backend server is currently offline. Recommendations will use client approximations.",
       "fastApiConnecting": "FastAPI Backend Connecting:",

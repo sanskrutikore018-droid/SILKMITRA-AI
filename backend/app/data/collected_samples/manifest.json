@@ -1,5 +1,37 @@
 [
   {
+    "sample_id": "SMPL_e22e5cca3e",
+    "filename": "SMPL_e22e5cca3e.jpg",
+    "farmer_reported_label": "Leaf Rust",
+    "district": "Mandya",
+    "mulberry_variety": "V1",
+    "collection_date": "2026-12-10",
+    "weather_condition": "Sunny, 26C",
+    "image_source": "Farmer Mobile Camera",
+    "consent_given": true,
+    "expert_verification_status": "pending_review",
+    "verified_label": null,
+    "expert_id": null,
+    "expert_notes": null,
+    "verification_date": null
+  },
+  {
+    "sample_id": "SMPL_d97742bd27",
+    "filename": "SMPL_d97742bd27.jpg",
+    "farmer_reported_label": "Tukra-associated symptoms",
+    "district": "Ramanagara",
+    "mulberry_variety": "Kanva-2",
+    "collection_date": "2026-12-10",
+    "weather_condition": "Humid",
+    "image_source": "Extension Survey",
+    "consent_given": true,
+    "expert_verification_status": "verified_by_expert",
+    "verified_label": "Tukra-associated symptoms",
+    "expert_id": "SEO_RAMANAGARA_04",
+    "expert_notes": "Confirmed curling of apical leaves and flattening of petiole characteristic of Maconellicoccus hirsutus mealybug infestation.",
+    "verification_date": "2026-12-10 08:54:19 UTC"
+  },
+  {
     "sample_id": "SMPL_fe9c607bc5",
     "filename": "SMPL_fe9c607bc5.jpg",
     "farmer_reported_label": "Leaf Rust",
